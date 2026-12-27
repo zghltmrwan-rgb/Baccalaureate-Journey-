@@ -2,1275 +2,554 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071326">
-<title>رحلة البكالوريا | Baccalaureate Journey</title>
+<title>رحلة البكالوريا</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --bg:#071326;
-  --panel:#101f38;
-  --panel2:#172b49;
-  --green:#258BFF;
-  --blue:#42C8FF;
-  --purple:#D9B45B;
-  --text:#F4F8FF;
-  --muted:#A5B5CC;
-  --border:#263F61;
-  --danger:#FF647C;
-  --radius:20px;
+--bg:#071326;
+--panel:#101f38;
+--panel2:#142744;
+--blue:#247bff;
+--cyan:#39d5ff;
+--gold:#e9c46a;
+--white:#f4f8ff;
+--muted:#9aacc6;
+--border:#263d5d;
 }
-
 *{box-sizing:border-box}
-
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:'Cairo',sans-serif;
-  min-height:100vh;
-  background-image:
-    radial-gradient(ellipse at top right,#164A8A55,transparent 45%),
-    radial-gradient(ellipse at bottom left,#087EA044,transparent 45%);
+margin:0;background:var(--bg);color:var(--white);
+font-family:'Cairo',sans-serif;min-height:100vh
 }
-
-button,input,textarea{font-family:inherit}
+button,input{font-family:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
-.container{max-width:1250px;margin:auto;padding:18px}
-
-.brand{display:flex;align-items:center;gap:12px}
-.logo{
-  width:50px;height:50px;border-radius:17px;
-  display:grid;place-items:center;font-size:25px;
-  background:linear-gradient(135deg,#258BFF,#42C8FF);
-  color:white;font-weight:900;
-  box-shadow:0 8px 30px #258BFF44;
+header{
+height:70px;background:#0b1930;border-bottom:1px solid var(--border);
+display:flex;align-items:center;justify-content:space-between;
+padding:0 20px;position:sticky;top:0;z-index:10
 }
-
-.brand h2{margin:0;font-size:19px}
-.brand small{color:var(--muted)}
-
-.topbar{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;margin-bottom:25px;flex-wrap:wrap;
+.logo{font-size:19px;font-weight:900}
+.logo span{color:var(--cyan)}
+.chat-top{
+background:var(--blue);color:white;padding:10px 17px;
+border-radius:13px;font-weight:800
 }
-
-.top-actions{display:flex;gap:9px}
-
-.icon-btn{
-  background:var(--panel);border:1px solid var(--border);
-  color:white;padding:12px 16px;border-radius:14px;
-}
-.icon-btn:hover{border-color:var(--blue);color:var(--blue)}
-
-.hero{
-  background:linear-gradient(120deg,#102B50,#164B83 65%,#087EAA);
-  border:1px solid #3279BA;border-radius:26px;
-  padding:28px;margin-bottom:20px;position:relative;overflow:hidden;
-}
-.hero h1{font-size:clamp(23px,4vw,36px);margin:0 0 8px}
-.hero p{color:#d3e8ff;margin:0 0 20px}
-.hero:after{
-  content:"✦";position:absolute;left:30px;top:0;
-  font-size:110px;color:#ffffff12;pointer-events:none;
-}
-
-.btn{
-  background:linear-gradient(135deg,#258BFF,#1264D8);
-  color:white;font-weight:800;padding:12px 19px;
-  border-radius:13px;transition:.2s;
-}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.btn.secondary{background:var(--panel2);color:white;border:1px solid var(--border)}
-.btn.blue{background:linear-gradient(135deg,#42C8FF,#258BFF);color:#071326}
-.btn.purple{background:linear-gradient(135deg,#F0D18A,#C99A39);color:#172238}
-.btn.danger{background:#512334;color:#ffb8c4}
-
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-
+.container{max-width:1200px;margin:auto;padding:22px}
 .card{
-  background:linear-gradient(145deg,#122440,#0D1B31);
-  border:1px solid var(--border);border-radius:var(--radius);
-  padding:19px;min-width:0;transition:.2s;
+background:var(--panel);border:1px solid var(--border);
+border-radius:19px;padding:20px;margin-bottom:17px
 }
-.card:hover{border-color:#426b9b;transform:translateY(-2px)}
-.card h3{margin:9px 0}
-.card p{color:var(--muted);font-size:13px;line-height:1.9}
-.card-icon{font-size:28px}
-.stat{font-size:29px;font-weight:900;color:var(--blue)}
-
-.section-head{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:10px;margin:25px 0 15px;flex-wrap:wrap;
-}
-.section-head h2{margin:0;font-size:21px}
+h1,h2,h3,p{margin-top:0}
 .muted{color:var(--muted)}
-
-.list{display:grid;gap:12px}
-
-.row-card{
-  background:var(--panel);border:1px solid var(--border);
-  padding:16px;border-radius:16px;display:flex;
-  justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+.primary{
+background:linear-gradient(120deg,#1768ed,#279dff);
+color:white;border-radius:12px;padding:12px 20px;font-weight:800
 }
-.row-card h3{font-size:16px;margin:0 0 4px}
-.row-card p{font-size:12px;color:var(--muted);margin:0}
-
-.tag{
-  display:inline-block;padding:4px 10px;border-radius:20px;
-  background:#173A64;color:#73C7FF;font-size:11px;
+.secondary{
+background:var(--panel2);color:white;border:1px solid var(--border);
+border-radius:12px;padding:11px 17px
 }
-
-input,textarea{
-  width:100%;padding:13px 14px;border-radius:12px;
-  background:#0b1423;border:1px solid var(--border);
-  color:white;outline:none;margin:7px 0;
+input{
+width:100%;padding:14px;border-radius:12px;
+background:#07172c;color:white;border:1px solid var(--border);
+margin:8px 0;outline:none
 }
-input:focus,textarea:focus{border-color:var(--green)}
-textarea{min-height:90px;resize:vertical}
-
-.auth-wrap{max-width:440px;margin:6vh auto;padding:18px}
-.auth-box{
-  background:linear-gradient(145deg,#131f32,#0d1727);
-  border:1px solid var(--border);padding:27px;border-radius:25px;
-  box-shadow:0 20px 70px #0006;
+.grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px
 }
-.auth-box h1{text-align:center;font-size:25px}
-.auth-box .btn{width:100%;margin-top:12px}
-.auth-subtitle{text-align:center;color:var(--muted);font-size:13px}
-.switch{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
-.switch a{color:var(--blue);cursor:pointer;font-weight:800}
-
-.notice{
-  padding:12px 15px;background:#132C49;border:1px solid #285783;
-  border-radius:13px;color:#C4E6FF;margin:12px 0;font-size:13px;
-  line-height:1.8;
+.subject{
+background:linear-gradient(145deg,#142b4d,#101e36);
+border:1px solid var(--border);border-radius:17px;
+padding:20px;cursor:pointer;transition:.2s
 }
-.error{background:#3b1d2b;border-color:#763047;color:#ffc1ce}
-.success{background:#173A64;border-color:#3477B5;color:#C5E8FF}
-
-.bottom-nav{
-  position:fixed;bottom:0;left:0;right:0;z-index:20;
-  background:#08172BEF;backdrop-filter:blur(18px);
-  border-top:1px solid var(--border);
-  display:flex;justify-content:center;gap:5px;
-  padding:9px 8px calc(9px + env(safe-area-inset-bottom));
+.subject:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.subject b{display:block;margin-bottom:7px}
+.subject small{color:var(--muted)}
+.stat{
+font-size:28px;font-weight:900;color:var(--cyan)
 }
-
-.nav-btn{
-  background:transparent;color:var(--muted);
-  padding:8px 13px;border-radius:13px;font-size:12px;
-  display:flex;flex-direction:column;align-items:center;gap:2px;
-  min-width:65px;border:1px solid transparent;
+.progress{
+height:10px;background:#263a55;border-radius:20px;overflow:hidden
 }
-.nav-btn span{font-size:19px}
-.nav-btn.active{background:#173A64;color:#65C8FF;border-color:#258BFF}
-
-.page{padding-bottom:110px}
-
-.chat-layout{display:grid;grid-template-columns:280px 1fr;gap:14px}
-.chat-list,.chat-box{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:18px;padding:14px;min-height:350px;
+.progress div{height:100%;background:linear-gradient(90deg,#247bff,#39d5ff)}
+.bottom{
+position:fixed;bottom:0;left:0;right:0;background:#0b1930;
+border-top:1px solid var(--border);display:flex;
+justify-content:space-around;padding:10px 3px;z-index:10
 }
-.chat-item{
-  padding:12px;border-radius:12px;background:var(--panel2);
-  margin:8px 0;cursor:pointer;border:1px solid transparent;
+.bottom button{
+background:transparent;color:var(--muted);
+font-size:12px;padding:7px
 }
-.chat-item.active{border-color:var(--blue)}
-
-.messages{
-  height:350px;overflow:auto;display:flex;flex-direction:column;
-  gap:10px;padding:10px 0;
+.bottom button.active{color:var(--cyan)}
+.page{padding-bottom:90px}
+.auth{
+max-width:420px;margin:9vh auto;padding:25px
 }
-.message{
-  max-width:85%;padding:10px 13px;border-radius:14px;
-  background:var(--panel2);align-self:flex-start;overflow-wrap:anywhere;
+.auth h1{text-align:center}
+.auth .primary{width:100%;margin-top:10px}
+.lesson,.exam,.notification{
+padding:15px;background:#142744;border-radius:13px;
+margin:10px 0;display:flex;justify-content:space-between;
+align-items:center;gap:10px
 }
-.message.mine{align-self:flex-end;background:#174B7D}
-.message small{display:block;color:#a9b8c9;font-size:10px;margin-top:4px}
-.chat-send{display:flex;gap:8px;align-items:center}
-.chat-send input{margin:0}
-
-.timer{text-align:center;padding:30px}
-.timer-number{font-size:65px;font-weight:900;color:var(--blue)}
-.progress-track{height:9px;background:#26334b;border-radius:20px;overflow:hidden}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#258BFF,#42C8FF)}
-.empty{text-align:center;padding:35px;color:var(--muted)}
-hr{border-color:var(--border)}
-
-@media(max-width:850px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.timer{text-align:center;font-size:65px;font-weight:900;color:var(--cyan)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.chat-message{
+padding:12px;background:#142744;border-radius:12px;margin:9px 0
 }
 @media(max-width:600px){
-  .container{padding:12px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .card{padding:13px}
-  .chat-layout{grid-template-columns:1fr}
-  .chat-list{min-height:auto}
-  .nav-btn{min-width:0;padding:7px 9px;font-size:10px}
-  .nav-btn span{font-size:17px}
-  .bottom-nav{justify-content:space-around}
-  .top-actions{width:100%}
-  .top-actions button{flex:1}
-  .hero{padding:22px 17px}
-  .card:hover{transform:none}
+.container{padding:13px}
+header{padding:0 12px}
+.logo{font-size:16px}
+.card{padding:15px}
+.timer{font-size:52px}
 }
 </style>
 </head>
 
 <body>
 
-<div id="authScreen" class="auth-wrap">
-  <div class="auth-box">
-    <div class="brand" style="justify-content:center">
-      <div class="logo">ر</div>
-      <div>
-        <h2>رحلة البكالوريا</h2>
-        <small>Baccalaureate Journey</small>
-      </div>
-    </div>
+<header>
+<div class="logo">🎓 رحلة <span>البكالوريا</span></div>
+<button class="chat-top" onclick="openChat()">💬 الدردشة</button>
+</header>
 
-    <h1 id="authTitle">تسجيل الدخول</h1>
-    <p class="auth-subtitle" id="authSubtitle">أهلاً بك مجدداً، واصل رحلتك نحو التفوق.</p>
+<section id="authPage" class="auth card">
+<h1>🎓 رحلة البكالوريا</h1>
+<p class="muted" style="text-align:center">ابدأ رحلتك نحو التفوق</p>
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="كلمة المرور">
+<button class="primary" onclick="login()">تسجيل الدخول</button>
+<button class="secondary" style="width:100%;margin-top:10px" onclick="register()">إنشاء حساب جديد</button>
+<p id="authMessage" class="muted"></p>
+</section>
 
-    <div id="signupFields" class="hidden">
-      <label>اسم الطالب</label>
-      <input id="signupName" placeholder="اكتب اسمك">
-      <label>الصف الدراسي</label>
-      <input id="signupGrade" value="تانية بكالوريا">
-      <label>تأكيد كلمة المرور</label>
-      <input id="confirmPassword" type="password" placeholder="أعد كتابة كلمة المرور">
-    </div>
+<main id="app" class="hidden page">
+<div class="container">
 
-    <label>البريد الإلكتروني</label>
-    <input id="authEmail" type="email" placeholder="example@email.com" autocomplete="email">
-
-    <label>كلمة المرور</label>
-    <input id="authPassword" type="password" placeholder="كلمة المرور" autocomplete="current-password">
-
-    <button class="btn" id="authSubmit" onclick="handleAuth()">تسجيل الدخول</button>
-
-    <div class="switch">
-      <span id="switchText">ليس لديك حساب؟</span>
-      <a onclick="toggleAuth()" id="switchLink">إنشاء حساب جديد</a>
-    </div>
-
-    <div id="authMessage"></div>
-  </div>
+<section id="homePage">
+<div class="card">
+<h2 id="welcome">أهلاً بك في رحلتك 🎓</h2>
+<p class="muted">كل يوم خطوة جديدة نحو النجاح.</p>
+<div class="grid">
+<div><div class="stat" id="completed">0</div><small>دروس مكتملة</small></div>
+<div><div class="stat" id="total">0</div><small>إجمالي الدروس</small></div>
+<div><div class="stat" id="percent">0%</div><small>نسبة التقدم</small></div>
+</div>
+<div class="progress" style="margin-top:18px"><div id="progressBar" style="width:0%"></div></div>
 </div>
 
-<div id="app" class="hidden">
-  <div class="container page">
-    <header class="topbar">
-      <div class="brand">
-        <div class="logo">ر</div>
-        <div>
-          <h2>رحلة البكالوريا</h2>
-          <small id="welcomeName">أهلاً بك في رحلتك</small>
-        </div>
-      </div>
-
-      <div class="top-actions">
-        <button class="icon-btn" onclick="showPage('notifications')">🔔 الإشعارات</button>
-        <button class="icon-btn" onclick="showPage('chat')">💬 الدردشة</button>
-      </div>
-    </header>
-
-    <main id="mainContent"></main>
-  </div>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>🏠</span>الرئيسية</button>
-    <button class="nav-btn" data-page="subjects" onclick="showPage('subjects')"><span>📚</span>المواد</button>
-    <button class="nav-btn" data-page="exams" onclick="showPage('exams')"><span>📝</span>الامتحانات</button>
-    <button class="nav-btn" data-page="progress" onclick="showPage('progress')"><span>📊</span>تقدمي</button>
-    <button class="nav-btn" data-page="chat" onclick="showPage('chat')"><span>💬</span>الدردشة</button>
-    <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><span>👤</span>حسابي</button>
-  </nav>
+<div class="card">
+<h2>موادك الدراسية 📚</h2>
+<div class="grid" id="homeSubjects"></div>
 </div>
+
+<div class="card">
+<h2>⏱️ جلسة التركيز</h2>
+<div class="timer" id="timer">25:00</div>
+<p class="muted" style="text-align:center" id="timerMode">وقت المذاكرة</p>
+<div class="actions" style="justify-content:center">
+<button class="primary" onclick="startTimer()">ابدأ</button>
+<button class="secondary" onclick="pauseTimer()">إيقاف</button>
+<button class="secondary" onclick="resetTimer()">إعادة</button>
+</div>
+</div>
+</section>
+
+<section id="subjectsPage" class="hidden">
+<div class="card">
+<h2>📚 المواد الدراسية</h2>
+<div class="grid" id="allSubjects"></div>
+</div>
+</section>
+
+<section id="lessonsPage" class="hidden">
+<div class="card">
+<button class="secondary" onclick="showPage('subjectsPage')">← رجوع</button>
+<h2 id="subjectTitle"></h2>
+<div id="lessonsList"></div>
+</div>
+</section>
+
+<section id="examsPage" class="hidden">
+<div class="card">
+<h2>📝 الامتحانات</h2>
+<div id="examsList"></div>
+</div>
+</section>
+
+<section id="notificationsPage" class="hidden">
+<div class="card">
+<h2>🔔 الإشعارات</h2>
+<div id="notificationsList"></div>
+</div>
+</section>
+
+<section id="progressPage" class="hidden">
+<div class="card">
+<h2>📈 متابعة تقدمك</h2>
+<div id="progressDetails"></div>
+</div>
+</section>
+
+<section id="chatPage" class="hidden">
+<div class="card">
+<button class="secondary" onclick="showPage('homePage')">← الرئيسية</button>
+<h2>💬 المحادثات</h2>
+<div id="conversationsList"></div>
+</div>
+</section>
+
+<section id="conversationPage" class="hidden">
+<div class="card">
+<button class="secondary" onclick="openChat()">← المحادثات</button>
+<h2>المحادثة</h2>
+<div id="messagesList"></div>
+<div style="display:flex;gap:8px">
+<input id="messageInput" maxlength="6000" placeholder="اكتب رسالتك...">
+<button class="primary" onclick="sendMessage()">➤</button>
+</div>
+</div>
+</section>
+
+<section id="friendsPage" class="hidden">
+<div class="card">
+<h2>👥 الأصدقاء</h2>
+<p class="muted">إدارة طلبات الصداقة والأصدقاء.</p>
+<div id="friendsList"></div>
+</div>
+</section>
+
+<section id="adminPage" class="hidden">
+<div class="card">
+<h2>👑 لوحة الإدارة</h2>
+<p class="muted">إدارة المنصة متاحة للحسابات المصرح لها فقط.</p>
+<div id="adminContent"></div>
+</div>
+</section>
+
+</div>
+</main>
+
+<nav class="bottom hidden" id="bottomNav">
+<button onclick="showPage('homePage',this)">🏠<br>الرئيسية</button>
+<button onclick="showPage('subjectsPage',this)">📚<br>المواد</button>
+<button onclick="showPage('examsPage',this)">📝<br>الامتحانات</button>
+<button onclick="showPage('progressPage',this)">📈<br>تقدمي</button>
+<button onclick="showPage('friendsPage',this)">👥<br>الأصدقاء</button>
+<button onclick="showPage('notificationsPage',this)">🔔<br>التنبيهات</button>
+<button onclick="logout()">🚪<br>خروج</button>
+</nav>
 
 <script>
-/* إعدادات Supabase */
-const SUPABASE_URL = "https://bsyodnlrbidwpdkfzxan.supabase.co";
-const SUPABASE_KEY = "sb_publishable_uCBhXMA5C3g9Qd2KheFsXQ_h15imKUa";
+const SUPABASE_URL="https://bsyodnlrbidwpdkfzxan.supabase.co";
+const SUPABASE_KEY="sb_publishable_uCBhXMA5C3g9Qd2KheFsXQ_h15imKUa";
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let currentUser = null;
-let profile = null;
-let isAdmin = false;
-let currentPage = "home";
-let currentConversation = null;
-let timerInterval = null;
-let timerSeconds = 1500;
-let timerMode = "study";
-let authMode = "login";
-let appStarting = false;
-let startedUserId = null;
+const subjects=[
+["التاريخ الوطني","HISTORY","🏛️"],
+["اللغة العربية","ARABIC","📖"],
+["الفيزياء","PHYSICS","⚛️"],
+["اللغة الإنجليزية","ENGLISH","🌍"],
+["البرمجة","PROGRAMMING","💻"],
+["الرياضيات","MATH","📐"],
+["الكيمياء","CHEMISTRY","🧪"],
+["إدارة الأعمال","BUSINESS","📊"],
+["المحاسبة","ACCOUNTING","🧾"],
+["علم النفس","PSYCHOLOGY","🧠"],
+["اللغة الأجنبية الثانية","SECOND_LANGUAGE","🗣️"]
+];
 
-const $ = id => document.getElementById(id);
+let currentUser=null;
+let currentConversation=null;
+let timerSeconds=1500;
+let timerInterval=null;
+let isBreak=false;
 
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
+function showPage(id,button){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
+if(button)button.classList.add('active');
 }
 
-function messageBox(text,type="notice"){
-  return `<div class="notice ${type}">${escapeHTML(text)}</div>`;
+async function login(){
+const email=document.getElementById('email').value.trim();
+const password=document.getElementById('password').value;
+const {data,error}=await db.auth.signInWithPassword({email,password});
+if(error)return authMessage(error.message);
+currentUser=data.user;
+await initialize();
 }
 
-function showAuthMessage(text,type="notice"){
-  $("authMessage").innerHTML = messageBox(text,type);
+async function register(){
+const email=document.getElementById('email').value.trim();
+const password=document.getElementById('password').value;
+if(password.length<8)return authMessage('كلمة المرور يجب أن تكون 8 أحرف على الأقل.');
+const {data,error}=await db.auth.signUp({email,password});
+if(error)return authMessage(error.message);
+authMessage('تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيد الحساب إذا طُلب منك ذلك.');
 }
 
-function toggleAuth(){
-  authMode = authMode === "login" ? "signup" : "login";
-  const signup = authMode === "signup";
-
-  $("signupFields").classList.toggle("hidden",!signup);
-  $("authTitle").textContent = signup ? "إنشاء حساب جديد" : "تسجيل الدخول";
-  $("authSubtitle").textContent = signup
-    ? "أنشئ حسابك وابدأ رحلتك الدراسية."
-    : "أهلاً بك مجدداً، واصل رحلتك نحو التفوق.";
-
-  $("authSubmit").textContent = signup ? "إنشاء الحساب" : "تسجيل الدخول";
-  $("switchText").textContent = signup ? "لديك حساب بالفعل؟" : "ليس لديك حساب؟";
-  $("switchLink").textContent = signup ? "تسجيل الدخول" : "إنشاء حساب جديد";
-  $("authPassword").autocomplete = signup ? "new-password" : "current-password";
-  $("authMessage").innerHTML = "";
+function authMessage(msg){
+document.getElementById('authMessage').textContent=msg;
 }
 
-async function handleAuth(){
-  const email = $("authEmail").value.trim();
-  const password = $("authPassword").value;
-  const signup = authMode === "signup";
-
-  if(!email || !password){
-    showAuthMessage("اكتب البريد الإلكتروني وكلمة المرور أولاً.","error");
-    return;
-  }
-
-  if(password.length < 6){
-    showAuthMessage("كلمة المرور يجب ألا تقل عن 6 أحرف.","error");
-    return;
-  }
-
-  if(signup){
-    const name = $("signupName").value.trim();
-    const confirm = $("confirmPassword").value;
-
-    if(!name){
-      showAuthMessage("اكتب اسم الطالب.","error");
-      return;
-    }
-
-    if(password !== confirm){
-      showAuthMessage("كلمتا المرور غير متطابقتين.","error");
-      return;
-    }
-  }
-
-  const button = $("authSubmit");
-  button.disabled = true;
-  button.textContent = "جاري التنفيذ...";
-
-  try{
-    let result;
-
-    if(signup){
-      const displayName = $("signupName").value.trim();
-      const grade = $("signupGrade").value.trim() || "تانية بكالوريا";
-
-      result = await db.auth.signUp({
-        email,
-        password,
-        options:{
-          data:{
-            display_name:displayName,
-            grade:grade
-          }
-        }
-      });
-
-      if(result.error) throw result.error;
-
-      if(!result.data.session){
-        showAuthMessage(
-          "تم إنشاء الحساب. راجع بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.",
-          "success"
-        );
-      }else{
-        showAuthMessage("تم إنشاء الحساب بنجاح.","success");
-      }
-
-    }else{
-      result = await db.auth.signInWithPassword({email,password});
-      if(result.error) throw result.error;
-      showAuthMessage("تم تسجيل الدخول بنجاح.","success");
-    }
-
-  }catch(error){
-    showAuthMessage(error.message || "حدث خطأ أثناء تنفيذ العملية.","error");
-  }finally{
-    button.disabled = false;
-    button.textContent = signup ? "إنشاء الحساب" : "تسجيل الدخول";
-  }
+async function logout(){
+await db.auth.signOut();
+location.reload();
 }
 
-/* تشغيل التطبيق */
-async function startApp(user){
-  if(!user) return;
-  if(startedUserId === user.id || appStarting) return;
+async function initialize(){
+document.getElementById('authPage').classList.add('hidden');
+document.getElementById('app').classList.remove('hidden');
+document.getElementById('bottomNav').classList.remove('hidden');
 
-  appStarting = true;
-  startedUserId = user.id;
-  currentUser = user;
+const {data:profile}=await db.from('profiles')
+.select('display_name').eq('id',currentUser.id).maybeSingle();
 
-  try{
-    $("authScreen").classList.add("hidden");
-    $("app").classList.remove("hidden");
+document.getElementById('welcome').textContent=
+'أهلاً '+(profile?.display_name||'بك')+' 🎓';
 
-    await loadProfile();
-
-    if(!currentUser || currentUser.id !== user.id) return;
-
-    await checkAdmin();
-    showPage("home");
-
-  }catch(error){
-    console.error(error);
-    showAuthMessage("حدث خطأ أثناء فتح المنصة: "+error.message,"error");
-    $("app").classList.add("hidden");
-    $("authScreen").classList.remove("hidden");
-    startedUserId = null;
-    currentUser = null;
-  }finally{
-    appStarting = false;
-  }
+renderSubjects();
+await loadProgress();
+await loadExams();
+await loadNotifications();
+await checkAdmin();
+showPage('homePage');
 }
 
-async function loadProfile(){
-  const {data,error} = await db.from("profiles")
-    .select("id,display_name,grade,avatar_url,is_suspended")
-    .eq("id",currentUser.id)
-    .maybeSingle();
-
-  if(error){
-    console.error("Profile:",error);
-    profile = null;
-  }else{
-    profile = data;
-  }
-
-  const name = profile?.display_name ||
-    currentUser.user_metadata?.display_name ||
-    currentUser.email?.split("@")[0] || "طالب";
-
-  $("welcomeName").textContent = "أهلاً "+name;
-
-  if(profile?.is_suspended){
-    alert("هذا الحساب موقوف حالياً. تواصل مع الإدارة.");
-    await logout();
-  }
+function renderSubjects(){
+const html=subjects.map(s=>`
+<div class="subject" onclick="loadLessons('${s[1]}','${s[0]}')">
+<h2>${s[2]}</h2><b>${s[0]}</b><small>استكشف الدروس ←</small>
+</div>`).join('');
+document.getElementById('homeSubjects').innerHTML=html;
+document.getElementById('allSubjects').innerHTML=html;
 }
 
-async function checkAdmin(){
-  const {data,error} = await db.from("admin_roles")
-    .select("role")
-    .eq("user_id",currentUser.id)
-    .maybeSingle();
+async function loadLessons(code,name){
+showPage('lessonsPage');
+document.getElementById('subjectTitle').textContent=name;
+const {data:subject,error}=await db.from('subjects')
+.select('id').eq('code',code).maybeSingle();
 
-  if(error){
-    console.warn("Admin role:",error.message);
-    isAdmin = false;
-    return;
-  }
-
-  isAdmin = ["owner","admin","moderator"].includes(data?.role);
+if(error||!subject){
+document.getElementById('lessonsList').textContent='تعذر تحميل المادة.';
+return;
 }
 
-/* التنقل */
-function showPage(page){
-  currentPage = page;
+const {data:lessons,error:e}=await db.from('lessons')
+.select('id,title,description,lesson_order')
+.eq('subject_id',subject.id).eq('is_published',true)
+.order('lesson_order');
 
-  document.querySelectorAll(".nav-btn").forEach(button=>{
-    button.classList.toggle("active",button.dataset.page === page);
-  });
+if(e)return document.getElementById('lessonsList').textContent=e.message;
 
-  const pages = {
-    home:homePage,
-    subjects:subjectsPage,
-    lessons:lessonsPage,
-    exams:examsPage,
-    progress:progressPage,
-    chat:chatPage,
-    notifications:notificationsPage,
-    profile:profilePage,
-    resources:resourcesPage,
-    timer:timerPage,
-    friends:friendsPage,
-    admin:adminPage
-  };
-
-  if(pages[page]) pages[page]();
-  else $("mainContent").innerHTML = messageBox("القسم غير متاح حالياً.","error");
-
-  window.scrollTo({top:0,behavior:"smooth"});
+document.getElementById('lessonsList').innerHTML=(lessons||[]).map(l=>`
+<div class="lesson">
+<div><b>${l.title}</b><br><small class="muted">${l.description||''}</small></div>
+<button class="primary" onclick="completeLesson('${l.id}')">تمت الدراسة ✓</button>
+</div>`).join('')||'لا توجد دروس منشورة حاليًا.';
 }
 
-/* الرئيسية */
-function homePage(){
-  $("mainContent").innerHTML = `
-  <section class="hero">
-    <h1>رحلتك نحو التفوق تبدأ هنا ✨</h1>
-    <p>نظّم مذاكرتك، تابع تقدمك، واستعد لامتحاناتك.</p>
-    <button class="btn" onclick="showPage('subjects')">ابدأ المذاكرة ←</button>
-  </section>
+async function completeLesson(id){
+const {error}=await db.from('progress').upsert({
+student_id:currentUser.id,
+lesson_id:id,
+completed:true,
+updated_at:new Date().toISOString()
+},{onConflict:'student_id,lesson_id'});
 
-  <div class="grid">
-    <div class="card">
-      <div class="card-icon">📚</div>
-      <h3>المواد الدراسية</h3>
-      <p>كل موادك ودروسك في مكان واحد.</p>
-      <button class="btn secondary" onclick="showPage('subjects')">دخول المواد</button>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">📝</div>
-      <h3>الامتحانات</h3>
-      <p>تابع الامتحانات المتاحة.</p>
-      <button class="btn secondary" onclick="showPage('exams')">عرض الامتحانات</button>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">⏱️</div>
-      <h3>مؤقت المذاكرة</h3>
-      <p>25 دقيقة مذاكرة و5 دقائق راحة.</p>
-      <button class="btn secondary" onclick="showPage('timer')">ابدأ المؤقت</button>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">📈</div>
-      <h3>متابعة التقدم</h3>
-      <p>شاهد الدروس التي أنجزتها.</p>
-      <button class="btn secondary" onclick="showPage('progress')">متابعة تقدمي</button>
-    </div>
-  </div>
-
-  <div class="section-head"><h2>⚡ الوصول السريع</h2></div>
-
-  <div class="grid">
-    <div class="card" onclick="showPage('resources')" style="cursor:pointer">
-      <div class="card-icon">📖</div><h3>الملازم والمصادر</h3>
-    </div>
-    <div class="card" onclick="showPage('chat')" style="cursor:pointer">
-      <div class="card-icon">💬</div><h3>الدردشة</h3>
-    </div>
-    <div class="card" onclick="showPage('friends')" style="cursor:pointer">
-      <div class="card-icon">👥</div><h3>الأصدقاء</h3>
-    </div>
-    <div class="card" onclick="showPage('notifications')" style="cursor:pointer">
-      <div class="card-icon">🔔</div><h3>الإشعارات</h3>
-    </div>
-  </div>
-
-  ${isAdmin?`
-  <div class="section-head">
-    <h2>🛡️ الإدارة</h2>
-    <button class="btn purple" onclick="showPage('admin')">لوحة الإدارة</button>
-  </div>`:""}
-  `;
+if(error){alert('تعذر تحديث التقدم: '+error.message);return;}
+alert('تم تسجيل إكمال الدرس.');
+await loadProgress();
 }
 
-/* المواد */
-async function subjectsPage(){
-  $("mainContent").innerHTML = `
-  <div class="section-head"><h2>📚 المواد الدراسية</h2></div>
-  <div id="subjectList" class="grid">${loading()}</div>`;
+async function loadProgress(){
+const {data,error}=await db.rpc('get_my_learning_progress');
+if(error){console.error(error);return;}
 
-  const {data,error} = await db.from("subjects").select("*").order("name");
+const total=Number(data?.total_lessons||0);
+const completed=Number(data?.completed_lessons||0);
+const percent=total?Math.round(completed/total*100):0;
 
-  if(error){
-    $("subjectList").innerHTML = messageBox(error.message,"error");
-    return;
-  }
-
-  if(!data?.length){
-    $("subjectList").innerHTML = empty("لا توجد مواد مضافة حتى الآن.");
-    return;
-  }
-
-  $("subjectList").innerHTML = data.map(s=>`
-    <div class="card">
-      <div class="card-icon">📘</div>
-      <h3>${escapeHTML(s.name)}</h3>
-      <p>${escapeHTML(s.code || "")}</p>
-      <button class="btn" onclick="openSubject('${s.id}')">عرض الدروس</button>
-    </div>
-  `).join("");
+document.getElementById('completed').textContent=completed;
+document.getElementById('total').textContent=total;
+document.getElementById('percent').textContent=percent+'%';
+document.getElementById('progressBar').style.width=percent+'%';
+document.getElementById('progressDetails').innerHTML=
+`<h2>${percent}%</h2><p>أكملت ${completed} من ${total} درس.</p>
+<div class="progress"><div style="width:${percent}%"></div></div>`;
 }
 
-async function openSubject(id){
-  $("mainContent").innerHTML = `
-  <div class="section-head">
-    <h2>📘 دروس المادة</h2>
-    <button class="btn secondary" onclick="showPage('subjects')">رجوع</button>
-  </div>
-  <div id="lessonList" class="list">${loading()}</div>`;
+async function loadExams(){
+const {data,error}=await db.from('exams')
+.select('id,title,description,duration_minutes,total_points')
+.eq('is_published',true).order('created_at',{ascending:false});
 
-  await loadLessons(id);
+if(error)return console.error(error);
+document.getElementById('examsList').innerHTML=(data||[]).map(e=>`
+<div class="exam">
+<div><b>${e.title}</b><br><small class="muted">${e.duration_minutes||0} دقيقة • ${e.total_points||0} درجة</small></div>
+<button class="primary" onclick="startExam('${e.id}')">دخول</button>
+</div>`).join('')||'لا توجد امتحانات متاحة.';
 }
 
-async function lessonsPage(){
-  $("mainContent").innerHTML = `
-  <div class="section-head"><h2>📖 الدروس</h2></div>
-  <div id="lessonList" class="list">${loading()}</div>`;
-  await loadLessons();
+async function startExam(id){
+alert('الامتحان يحتاج واجهة حل متوافقة مع صيغة RPC submit_exam الموجودة في قاعدة البيانات. لم يتم إرسال إجابات أو إظهار مفاتيح الإجابة.');
 }
 
-async function loadLessons(subjectId=null){
-  let query = db.from("lessons").select("*")
-    .eq("is_published",true).order("lesson_order");
+async function loadNotifications(){
+const {data,error}=await db.from('notifications')
+.select('id,title,body,is_read,created_at')
+.eq('user_id',currentUser.id)
+.order('created_at',{ascending:false}).limit(30);
 
-  if(subjectId) query = query.eq("subject_id",subjectId);
-
-  const {data,error} = await query;
-  const target = $("lessonList");
-  if(!target) return;
-
-  if(error){
-    target.innerHTML = messageBox(error.message,"error");
-    return;
-  }
-
-  if(!data?.length){
-    target.innerHTML = empty("لا توجد دروس منشورة حالياً.");
-    return;
-  }
-
-  target.innerHTML = data.map(l=>`
-    <div class="row-card">
-      <div>
-        <h3>${escapeHTML(l.title)}</h3>
-        <p>${escapeHTML(l.description || "درس دراسي")}</p>
-      </div>
-      <button class="btn secondary" onclick="openLesson('${l.id}')">فتح الدرس</button>
-    </div>
-  `).join("");
-}
-
-async function openLesson(id){
-  const {data,error} = await db.from("lessons")
-    .select("*").eq("id",id).single();
-
-  if(error){
-    alert(error.message);
-    return;
-  }
-
-  $("mainContent").innerHTML = `
-  <div class="section-head">
-    <h2>${escapeHTML(data.title)}</h2>
-    <button class="btn secondary" onclick="showPage('lessons')">رجوع</button>
-  </div>
-
-  <div class="card">
-    <p>${escapeHTML(data.description || "")}</p>
-    <div style="white-space:pre-wrap;line-height:2">${escapeHTML(data.content || "لا يوجد محتوى نصي لهذا الدرس.")}</div>
-    <br>
-    <button class="btn" onclick="markLesson('${data.id}')">✓ تسجيل الدرس كمكتمل</button>
-  </div>
-
-  <div class="section-head"><h2>مصادر الدرس</h2></div>
-  <div id="lessonResources" class="list">${loading()}</div>`;
-
-  await loadResources(data.id);
-}
-
-async function markLesson(lessonId){
-  const {error} = await db.from("progress").upsert({
-    student_id:currentUser.id,
-    lesson_id:lessonId,
-    completed:true,
-    updated_at:new Date().toISOString()
-  },{onConflict:"student_id,lesson_id"});
-
-  if(error){
-    alert("تعذر حفظ التقدم: "+error.message);
-    return;
-  }
-
-  alert("تم تسجيل الدرس في تقدمك.");
-}
-
-/* المصادر */
-function safeURL(url){
-  try{
-    const u = new URL(url);
-    return ["https:","http:"].includes(u.protocol) ? u.href : "#";
-  }catch{
-    return "#";
-  }
-}
-
-async function loadResources(lessonId=null){
-  let query = db.from("resources").select("*");
-
-  if(lessonId) query = query.eq("lesson_id",lessonId);
-  else query = query.is("lesson_id",null);
-
-  const {data,error} = await query.order("created_at",{ascending:false});
-
-  const target = $("lessonResources") || $("resourceList");
-  if(!target) return;
-
-  if(error){
-    target.innerHTML = messageBox(error.message,"error");
-    return;
-  }
-
-  if(!data?.length){
-    target.innerHTML = empty("لا توجد مصادر مضافة.");
-    return;
-  }
-
-  target.innerHTML = data.map(r=>`
-    <div class="row-card">
-      <div>
-        <h3>${escapeHTML(r.title)}</h3>
-        <p>${escapeHTML(r.resource_type)}</p>
-      </div>
-      <a class="btn secondary" href="${escapeHTML(safeURL(r.external_url))}" target="_blank" rel="noopener">فتح المصدر ↗</a>
-    </div>
-  `).join("");
-}
-
-async function resourcesPage(){
-  $("mainContent").innerHTML = `
-  <div class="section-head"><h2>📖 الملازم والمصادر</h2></div>
-  <div id="resourceList" class="list">${loading()}</div>`;
-  await loadResources();
-}
-
-/* الامتحانات - معاينة الأسئلة */
-async function examsPage(){
-  $("mainContent").innerHTML = `
-  <div class="section-head"><h2>📝 الامتحانات</h2></div>
-  <div id="examList" class="list">${loading()}</div>`;
-
-  const {data,error} = await db.from("exams").select("*")
-    .eq("is_published",true).order("created_at",{ascending:false});
-
-  if(error){
-    $("examList").innerHTML = messageBox(error.message,"error");
-    return;
-  }
-
-  if(!data?.length){
-    $("examList").innerHTML = empty("لا توجد امتحانات منشورة حالياً.");
-    return;
-  }
-
-  $("examList").innerHTML = data.map(e=>`
-    <div class="row-card">
-      <div>
-        <h3>${escapeHTML(e.title)}</h3>
-        <p>${escapeHTML(e.description || "")}</p>
-        <p>المدة: ${e.duration_minutes} دقيقة · الدرجة: ${e.total_points}</p>
-      </div>
-      <button class="btn" onclick="openExam('${e.id}')">عرض الأسئلة</button>
-    </div>
-  `).join("");
-}
-
-async function openExam(id){
-  const {data:exam,error} = await db.from("exams")
-    .select("*").eq("id",id).single();
-
-  if(error){
-    alert(error.message);
-    return;
-  }
-
-  const {data:questions,error:qError} = await db.from("questions")
-    .select("id,question_text,points,question_order,question_choices(id,choice_text,choice_order)")
-    .eq("exam_id",id).order("question_order");
-
-  if(qError){
-    alert(qError.message);
-    return;
-  }
-
-  $("mainContent").innerHTML = `
-  <div class="section-head">
-    <h2>${escapeHTML(exam.title)}</h2>
-    <button class="btn secondary" onclick="showPage('exams')">رجوع</button>
-  </div>
-
-  <div class="notice">هذه معاينة للأسئلة والاختيارات فقط. لم يتم تفعيل التسليم والتصحيح بعد.</div>
-
-  <div class="list">
-  ${(questions||[]).map((q,i)=>`
-    <div class="card">
-      <h3>${i+1}. ${escapeHTML(q.question_text)}</h3>
-      <p>الدرجة: ${q.points}</p>
-      ${(q.question_choices||[]).sort((a,b)=>a.choice_order-b.choice_order).map(c=>`
-        <div class="row-card"><span>${escapeHTML(c.choice_text)}</span></div>
-      `).join("")}
-    </div>
-  `).join("") || empty("لا توجد أسئلة لهذا الامتحان.")}
-  </div>`;
-}
-
-/* التقدم */
-async function progressPage(){
-  $("mainContent").innerHTML = `
-  <div class="section-head"><h2>📊 تقدمي الدراسي</h2></div>
-  <div id="progressStats" class="grid">${loading()}</div>
-  <div class="section-head"><h2>الدروس المكتملة</h2></div>
-  <div id="progressList" class="list">${loading()}</div>`;
-
-  const {data,error} = await db.from("progress")
-    .select("lesson_id,completed,updated_at,lessons(title)")
-    .eq("student_id",currentUser.id).eq("completed",true);
-
-  if(error){
-    $("progressStats").innerHTML = messageBox(error.message,"error");
-    return;
-  }
-
-  const count = data?.length || 0;
-
-  $("progressStats").innerHTML = `
-    <div class="card"><p>الدروس المكتملة</p><div class="stat">${count}</div></div>
-    <div class="card"><p>هدفك القادم</p><div class="stat">${count+1}</div></div>`;
-
-  $("progressList").innerHTML = count ? data.map(x=>`
-    <div class="row-card">
-      <div><h3>✓ ${escapeHTML(x.lessons?.title || "درس")}</h3><p>تم الإنجاز</p></div>
-      <span class="tag">مكتمل</span>
-    </div>
-  `).join("") : empty("لم تسجل أي درس مكتمل بعد.");
-}
-
-/* الإشعارات */
-async function notificationsPage(){
-  $("mainContent").innerHTML = `
-  <div class="section-head"><h2>🔔 الإشعارات</h2></div>
-  <div id="notificationList" class="list">${loading()}</div>`;
-
-  const {data,error} = await db.from("notifications").select("*")
-    .eq("user_id",currentUser.id)
-    .order("created_at",{ascending:false}).limit(50);
-
-  if(error){
-    $("notificationList").innerHTML = messageBox(error.message,"error");
-    return;
-  }
-
-  if(!data?.length){
-    $("notificationList").innerHTML = empty("لا توجد إشعارات.");
-    return;
-  }
-
-  $("notificationList").innerHTML = data.map(n=>`
-    <div class="row-card">
-      <div><h3>${escapeHTML(n.title)}</h3><p>${escapeHTML(n.body)}</p></div>
-      ${n.is_read
-        ? `<span class="tag">مقروء</span>`
-        : `<button class="btn secondary" onclick="readNotification('${n.id}')">تحديد كمقروء</button>`}
-    </div>
-  `).join("");
+if(error)return console.error(error);
+document.getElementById('notificationsList').innerHTML=(data||[]).map(n=>`
+<div class="notification">
+<div><b>${n.title}</b><p class="muted">${n.body||''}</p></div>
+${n.is_read?'':'<button class="secondary" onclick="readNotification(\''+n.id+'\')">تمت القراءة</button>'}
+</div>`).join('')||'لا توجد إشعارات.';
 }
 
 async function readNotification(id){
-  const {error} = await db.from("notifications")
-    .update({is_read:true}).eq("id",id).eq("user_id",currentUser.id);
-
-  if(error){
-    alert(error.message);
-    return;
-  }
-  notificationsPage();
+const {error}=await db.from('notifications').update({is_read:true}).eq('id',id);
+if(error)return alert(error.message);
+loadNotifications();
 }
 
-/* الدردشة */
-async function chatPage(){
-  currentConversation = null;
+async function checkAdmin(){
+const {data,error}=await db.rpc('is_admin');
+if(error){console.error(error);return;}
+if(data===true){
+document.getElementById('adminPage').classList.remove('hidden');
+document.getElementById('adminContent').innerHTML=
+'<p>تم التحقق من صلاحيات الإدارة.</p>';
+}
+}
 
-  $("mainContent").innerHTML = `
-  <div class="section-head"><h2>💬 الدردشة</h2></div>
-  <div class="notice">الدردشة النصية فقط. الحد الأقصى للرسالة 6000 حرف.</div>
+async function openChat(){
+showPage('chatPage');
+const {data,error}=await db.from('conversation_members')
+.select('conversation_id')
+.eq('user_id',currentUser.id);
 
-  <div class="chat-layout">
-    <div class="chat-list">
-      <h3>محادثاتي</h3>
-      <div id="conversationList">${loading()}</div>
-    </div>
+if(error)return alert(error.message);
+const ids=(data||[]).map(x=>x.conversation_id);
+if(!ids.length){
+document.getElementById('conversationsList').textContent='لا توجد محادثات بعد.';
+return;
+}
 
-    <div class="chat-box">
-      <h3 id="chatTitle">اختر محادثة</h3>
-      <div class="messages" id="messages">
-        <div class="empty">اختر محادثة من القائمة لعرض الرسائل.</div>
-      </div>
-      <div class="chat-send">
-        <input id="messageInput" maxlength="6000" placeholder="اكتب رسالتك..." disabled>
-        <button class="btn" id="sendMessageBtn" onclick="sendMessage()" disabled>إرسال</button>
-      </div>
-    </div>
-  </div>`;
+const {data:conversations,error:e}=await db.from('conversations')
+.select('id,conversation_type,created_at')
+.in('id',ids).order('created_at',{ascending:false});
 
-  const {data:members,error} = await db.from("conversation_members")
-    .select("conversation_id").eq("user_id",currentUser.id);
+if(e)return alert(e.message);
 
-  if(error){
-    $("conversationList").innerHTML = messageBox(error.message,"error");
-    return;
-  }
-
-  const ids = [...new Set((members||[]).map(x=>x.conversation_id))];
-
-  if(!ids.length){
-    $("conversationList").innerHTML = empty("لا توجد محادثات متاحة لحسابك.");
-    return;
-  }
-
-  const {data:convs,error:cError} = await db.from("conversations")
-    .select("id,conversation_type,created_at").in("id",ids);
-
-  if(cError){
-    $("conversationList").innerHTML = messageBox(cError.message,"error");
-    return;
-  }
-
-  $("conversationList").innerHTML = (convs||[]).map(c=>`
-    <div class="chat-item" id="conv-${c.id}" onclick="openConversation('${c.id}')">
-      💬 ${escapeHTML(c.conversation_type || "محادثة")}
-    </div>
-  `).join("");
+document.getElementById('conversationsList').innerHTML=(conversations||[]).map(c=>`
+<div class="lesson">
+<b>${c.conversation_type==='group'?'مجموعة':'محادثة'}</b>
+<button class="primary" onclick="openConversation('${c.id}')">فتح</button>
+</div>`).join('');
 }
 
 async function openConversation(id){
-  currentConversation = id;
-
-  document.querySelectorAll(".chat-item").forEach(x=>x.classList.remove("active"));
-  $("conv-"+id)?.classList.add("active");
-
-  $("chatTitle").textContent = "المحادثة";
-  $("messageInput").disabled = false;
-  $("sendMessageBtn").disabled = false;
-
-  await loadMessages();
+currentConversation=id;
+showPage('conversationPage');
+await loadMessages();
 }
 
 async function loadMessages(){
-  if(!currentConversation) return;
+const {data,error}=await db.from('messages')
+.select('id,sender_id,content,created_at')
+.eq('conversation_id',currentConversation)
+.order('created_at',{ascending:true}).limit(100);
 
-  const {data,error} = await db.from("messages")
-    .select("id,sender_id,content,created_at")
-    .eq("conversation_id",currentConversation)
-    .order("created_at",{ascending:true}).limit(100);
-
-  if(error){
-    $("messages").innerHTML = messageBox(error.message,"error");
-    return;
-  }
-
-  $("messages").innerHTML = (data||[]).map(m=>`
-    <div class="message ${m.sender_id===currentUser.id?"mine":""}">
-      ${escapeHTML(m.content)}
-      <small>${new Date(m.created_at).toLocaleString("ar-EG")}</small>
-    </div>
-  `).join("") || `<div class="empty">لا توجد رسائل بعد.</div>`;
-
-  $("messages").scrollTop = $("messages").scrollHeight;
+if(error)return alert(error.message);
+const box=document.getElementById('messagesList');
+box.innerHTML=(data||[]).map(m=>`
+<div class="chat-message">
+<b>${m.sender_id===currentUser.id?'أنت':'مشارك'}</b>
+<p>${escapeHTML(m.content)}</p>
+<small class="muted">${new Date(m.created_at).toLocaleString('ar-EG')}</small>
+</div>`).join('');
+box.scrollTop=box.scrollHeight;
 }
 
 async function sendMessage(){
-  const input = $("messageInput");
-  const content = input.value.trim();
-
-  if(!content || !currentConversation) return;
-
-  if(content.length>6000){
-    alert("الرسالة أطول من 6000 حرف.");
-    return;
-  }
-
-  $("sendMessageBtn").disabled = true;
-
-  try{
-    const {error} = await db.from("messages").insert({
-      sender_id:currentUser.id,
-      conversation_id:currentConversation,
-      content
-    });
-
-    if(error) throw error;
-
-    input.value = "";
-    await loadMessages();
-
-  }catch(error){
-    alert("لم يتم إرسال الرسالة: "+error.message);
-  }finally{
-    $("sendMessageBtn").disabled = false;
-  }
+const input=document.getElementById('messageInput');
+const content=input.value.trim();
+if(!content||content.length>6000)return;
+const {error}=await db.from('messages').insert({
+conversation_id:currentConversation,
+sender_id:currentUser.id,
+content
+});
+if(error)return alert(error.message);
+input.value='';
+await loadMessages();
 }
 
-/* الأصدقاء */
-async function friendsPage(){
-  $("mainContent").innerHTML = `
-  <div class="section-head"><h2>👥 الأصدقاء</h2></div>
-  <div class="notice">عرض طلبات الصداقة الموجودة. إرسال الطلبات وقبولها يحتاجان عمليات آمنة مخصصة في قاعدة البيانات.</div>
-  <div id="friendList" class="list">${loading()}</div>`;
-
-  const {data,error} = await db.from("friendships").select("*")
-    .or(`requester_id.eq.${currentUser.id},addressee_id.eq.${currentUser.id}`)
-    .order("created_at",{ascending:false});
-
-  if(error){
-    $("friendList").innerHTML = messageBox(error.message,"error");
-    return;
-  }
-
-  if(!data?.length){
-    $("friendList").innerHTML = empty("لا توجد طلبات صداقة حالياً.");
-    return;
-  }
-
-  $("friendList").innerHTML = data.map(f=>`
-    <div class="row-card">
-      <div><h3>طلب صداقة</h3><p>الحالة: ${escapeHTML(f.status)}</p></div>
-      <span class="tag">${f.requester_id===currentUser.id?"أرسلته":"وصلك"}</span>
-    </div>
-  `).join("");
-}
-
-/* الحساب */
-function profilePage(){
-  const displayName = profile?.display_name ||
-    currentUser.user_metadata?.display_name ||
-    currentUser.email;
-
-  $("mainContent").innerHTML = `
-  <div class="section-head"><h2>👤 حسابي</h2></div>
-  <div class="card">
-    <h3>${escapeHTML(displayName)}</h3>
-    <p>${escapeHTML(currentUser.email)}</p>
-    <p>الصف الدراسي: ${escapeHTML(profile?.grade || currentUser.user_metadata?.grade || "غير محدد")}</p>
-    <p>نوع الحساب: ${isAdmin?"إدارة":"طالب"}</p>
-    <hr>
-    <label>اسم العرض</label>
-    <input id="profileName" value="${escapeHTML(displayName)}">
-    <button class="btn" onclick="saveProfile()">حفظ التعديلات</button>
-    <br><br>
-    <button class="btn danger" onclick="logout()">تسجيل الخروج</button>
-  </div>`;
-}
-
-async function saveProfile(){
-  const name = $("profileName").value.trim();
-
-  if(!name){
-    alert("اكتب اسم العرض.");
-    return;
-  }
-
-  const {error} = await db.from("profiles")
-    .update({display_name:name}).eq("id",currentUser.id);
-
-  if(error){
-    alert("تعذر الحفظ: "+error.message);
-    return;
-  }
-
-  await loadProfile();
-  alert("تم تحديث الاسم.");
-  profilePage();
-}
-
-/* الإدارة */
-function adminPage(){
-  if(!isAdmin){
-    $("mainContent").innerHTML = messageBox("ليس لديك صلاحية دخول لوحة الإدارة.","error");
-    return;
-  }
-
-  $("mainContent").innerHTML = `
-  <div class="section-head"><h2>🛡️ لوحة الإدارة</h2></div>
-
-  <div class="grid">
-    <div class="card">
-      <div class="card-icon">📚</div>
-      <h3>إدارة الدروس</h3>
-      <p>إضافة الدروس ونشرها تتم من لوحة Supabase حالياً.</p>
-      <button class="btn secondary" onclick="showPage('subjects')">عرض المواد</button>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">📝</div>
-      <h3>الامتحانات</h3>
-      <p>إدارة الامتحانات من قاعدة البيانات حالياً.</p>
-      <button class="btn secondary" onclick="showPage('exams')">عرض الامتحانات</button>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">🔔</div>
-      <h3>الإشعارات</h3>
-      <p>عرض الإشعارات الخاصة بحسابك.</p>
-      <button class="btn secondary" onclick="showPage('notifications')">عرض الإشعارات</button>
-    </div>
-  </div>
-
-  <div class="notice">لوحة الإدارة الكاملة وإدارة المستخدمين والبلاغات والجروبات تحتاج عمليات آمنة مخصصة قبل تفعيلها.</div>`;
-}
-
-/* مؤقت بومودورو */
-function timerPage(){
-  $("mainContent").innerHTML = `
-  <div class="card timer">
-    <h2>⏱️ مؤقت المذاكرة</h2>
-    <p class="muted" id="timerModeLabel"></p>
-    <div class="timer-number" id="timerDisplay">${formatTime(timerSeconds)}</div>
-    <div class="progress-track">
-      <div class="progress-fill" id="timerProgress"></div>
-    </div>
-    <br>
-    <button class="btn" id="timerStart" onclick="startTimer()">ابدأ</button>
-    <button class="btn secondary" onclick="pauseTimer()">إيقاف مؤقت</button>
-    <button class="btn purple" onclick="resetTimer()">إعادة</button>
-    <p class="muted">25 دقيقة مذاكرة ثم 5 دقائق راحة.</p>
-  </div>`;
-
-  updateTimerUI();
-}
-
-function formatTime(seconds){
-  return String(Math.floor(seconds/60)).padStart(2,"0")+":"+
-    String(seconds%60).padStart(2,"0");
-}
-
-function updateTimerUI(){
-  if(!$("timerDisplay")) return;
-
-  $("timerDisplay").textContent = formatTime(timerSeconds);
-  $("timerModeLabel").textContent =
-    timerMode==="study"?"وقت المذاكرة":"وقت الراحة";
-
-  const total = timerMode==="study"?1500:300;
-  $("timerProgress").style.width =
-    ((total-timerSeconds)/total*100)+"%";
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
 }
 
 function startTimer(){
-  if(timerInterval) return;
-
-  $("timerStart").textContent = "يعمل الآن";
-
-  timerInterval = setInterval(()=>{
-    timerSeconds--;
-    updateTimerUI();
-
-    if(timerSeconds<=0){
-      pauseTimer();
-
-      alert(timerMode==="study"
-        ?"انتهت جلسة المذاكرة! خذ راحة 5 دقائق."
-        :"انتهت الراحة! حان وقت المذاكرة.");
-
-      timerMode = timerMode==="study"?"break":"study";
-      timerSeconds = timerMode==="study"?1500:300;
-
-      updateTimerUI();
-      if($("timerStart")) $("timerStart").textContent="ابدأ";
-    }
-  },1000);
+if(timerInterval)return;
+timerInterval=setInterval(()=>{
+timerSeconds--;
+if(timerSeconds<=0){
+clearInterval(timerInterval);timerInterval=null;
+isBreak=!isBreak;
+timerSeconds=isBreak?300:1500;
+document.getElementById('timerMode').textContent=
+isBreak?'وقت الراحة':'وقت المذاكرة';
+}
+updateTimer();
+},1000);
 }
 
 function pauseTimer(){
-  clearInterval(timerInterval);
-  timerInterval = null;
-  if($("timerStart")) $("timerStart").textContent="استكمال";
+clearInterval(timerInterval);timerInterval=null;
 }
 
 function resetTimer(){
-  pauseTimer();
-  timerMode = "study";
-  timerSeconds = 1500;
-  updateTimerUI();
-  if($("timerStart")) $("timerStart").textContent="ابدأ";
+pauseTimer();
+timerSeconds=isBreak?300:1500;
+updateTimer();
 }
 
-function loading(){
-  return `<div class="empty">⏳ جاري التحميل...</div>`;
+function updateTimer(){
+const m=Math.floor(timerSeconds/60);
+const s=timerSeconds%60;
+document.getElementById('timer').textContent=
+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 }
 
-function empty(text){
-  return `<div class="empty">${escapeHTML(text)}</div>`;
+db.auth.getSession().then(({data})=>{
+if(data.session){
+currentUser=data.session.user;
+initialize();
 }
-
-/* تسجيل الخروج */
-async function logout(){
-  pauseTimer();
-
-  try{
-    await db.auth.signOut();
-  }catch(error){
-    console.error(error);
-  }
-
-  currentUser = null;
-  profile = null;
-  isAdmin = false;
-  currentConversation = null;
-  startedUserId = null;
-
-  $("app").classList.add("hidden");
-  $("authScreen").classList.remove("hidden");
-  $("authMessage").innerHTML = "";
-}
-
-/* استعادة الجلسة ومتابعة حالة الدخول */
-db.auth.onAuthStateChange((event,session)=>{
-  if(event==="SIGNED_IN" && session?.user){
-    setTimeout(()=>startApp(session.user),0);
-  }
-
-  if(event==="SIGNED_OUT"){
-    currentUser = null;
-    profile = null;
-    isAdmin = false;
-    startedUserId = null;
-
-    $("app").classList.add("hidden");
-    $("authScreen").classList.remove("hidden");
-  }
 });
 
-/* استعادة الجلسة الموجودة عند فتح الصفحة */
-(async function restoreSession(){
-  try{
-    const {data,error} = await db.auth.getSession();
-    if(error) throw error;
-
-    if(data.session?.user){
-      await startApp(data.session.user);
-    }
-  }catch(error){
-    console.error("Session restore:",error);
-    showAuthMessage("تعذر استعادة الجلسة. حاول تسجيل الدخول مرة أخرى.","error");
-  }
-})();
+db.auth.onAuthStateChange((event,session)=>{
+if(event==='SIGNED_OUT')location.reload();
+});
 </script>
-
 </body>
 </html>
-```
