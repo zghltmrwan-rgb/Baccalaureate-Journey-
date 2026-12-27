@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080D18">
+<meta name="theme-color" content="#071326">
 <title>رحلة البكالوريا | Baccalaureate Journey</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -12,264 +12,288 @@
 
 <style>
 :root{
- --bg:#080d18;
- --panel:#111a2b;
- --panel2:#172238;
- --green:#10d6a0;
- --blue:#42baff;
- --purple:#9b78ff;
- --text:#f4f7ff;
- --muted:#91a0b9;
- --border:#26334b;
- --danger:#ff647c;
- --radius:20px;
+  --bg:#071326;
+  --panel:#101f38;
+  --panel2:#172b49;
+  --green:#258BFF;
+  --blue:#42C8FF;
+  --purple:#D9B45B;
+  --text:#F4F8FF;
+  --muted:#A5B5CC;
+  --border:#263F61;
+  --danger:#FF647C;
+  --radius:20px;
 }
+
 *{box-sizing:border-box}
+
 body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:'Cairo',sans-serif;min-height:100vh;
- background-image:
- radial-gradient(ellipse at top right,#12352e55,transparent 45%),
- radial-gradient(ellipse at bottom left,#33245c44,transparent 45%);
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Cairo',sans-serif;
+  min-height:100vh;
+  background-image:
+    radial-gradient(ellipse at top right,#164A8A55,transparent 45%),
+    radial-gradient(ellipse at bottom left,#087EA044,transparent 45%);
 }
+
 button,input,textarea{font-family:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
 .container{max-width:1250px;margin:auto;padding:18px}
+
 .brand{display:flex;align-items:center;gap:12px}
 .logo{
- width:50px;height:50px;border-radius:17px;
- display:grid;place-items:center;font-size:25px;
- background:linear-gradient(135deg,var(--green),var(--blue));
- color:#07121b;font-weight:900;
- box-shadow:0 8px 30px #10d6a044;
+  width:50px;height:50px;border-radius:17px;
+  display:grid;place-items:center;font-size:25px;
+  background:linear-gradient(135deg,#258BFF,#42C8FF);
+  color:white;font-weight:900;
+  box-shadow:0 8px 30px #258BFF44;
 }
+
 .brand h2{margin:0;font-size:19px}
 .brand small{color:var(--muted)}
+
 .topbar{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;margin-bottom:25px;flex-wrap:wrap;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin-bottom:25px;flex-wrap:wrap;
 }
+
 .top-actions{display:flex;gap:9px}
+
 .icon-btn{
- background:var(--panel);border:1px solid var(--border);
- color:white;padding:12px 16px;border-radius:14px;
+  background:var(--panel);border:1px solid var(--border);
+  color:white;padding:12px 16px;border-radius:14px;
 }
-.icon-btn:hover{border-color:var(--green);color:var(--green)}
+.icon-btn:hover{border-color:var(--blue);color:var(--blue)}
+
 .hero{
- background:linear-gradient(120deg,#123b36,#172b4c 65%,#302454);
- border:1px solid #315b60;border-radius:26px;
- padding:28px;margin-bottom:20px;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#102B50,#164B83 65%,#087EAA);
+  border:1px solid #3279BA;border-radius:26px;
+  padding:28px;margin-bottom:20px;position:relative;overflow:hidden;
 }
 .hero h1{font-size:clamp(23px,4vw,36px);margin:0 0 8px}
-.hero p{color:#c4d5e5;margin:0 0 20px}
+.hero p{color:#d3e8ff;margin:0 0 20px}
 .hero:after{
- content:"✦";position:absolute;left:30px;top:0;
- font-size:110px;color:#ffffff12;pointer-events:none;
+  content:"✦";position:absolute;left:30px;top:0;
+  font-size:110px;color:#ffffff12;pointer-events:none;
 }
+
 .btn{
- background:linear-gradient(135deg,var(--green),#00a987);
- color:#061c19;font-weight:800;padding:12px 19px;
- border-radius:13px;transition:.2s;
+  background:linear-gradient(135deg,#258BFF,#1264D8);
+  color:white;font-weight:800;padding:12px 19px;
+  border-radius:13px;transition:.2s;
 }
 .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .btn.secondary{background:var(--panel2);color:white;border:1px solid var(--border)}
-.btn.blue{background:linear-gradient(135deg,var(--blue),#397be9);color:#061522}
-.btn.purple{background:linear-gradient(135deg,var(--purple),#6846d8);color:white}
+.btn.blue{background:linear-gradient(135deg,#42C8FF,#258BFF);color:#071326}
+.btn.purple{background:linear-gradient(135deg,#F0D18A,#C99A39);color:#172238}
 .btn.danger{background:#512334;color:#ffb8c4}
+
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+
 .card{
- background:linear-gradient(145deg,var(--panel),#101a2a);
- border:1px solid var(--border);border-radius:var(--radius);
- padding:19px;min-width:0;transition:.2s;
+  background:linear-gradient(145deg,#122440,#0D1B31);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:19px;min-width:0;transition:.2s;
 }
-.card:hover{border-color:#42617c;transform:translateY(-2px)}
+.card:hover{border-color:#426b9b;transform:translateY(-2px)}
 .card h3{margin:9px 0}
 .card p{color:var(--muted);font-size:13px;line-height:1.9}
 .card-icon{font-size:28px}
-.stat{font-size:29px;font-weight:900;color:var(--green)}
+.stat{font-size:29px;font-weight:900;color:var(--blue)}
+
 .section-head{
- display:flex;justify-content:space-between;align-items:center;
- gap:10px;margin:25px 0 15px;flex-wrap:wrap;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;margin:25px 0 15px;flex-wrap:wrap;
 }
 .section-head h2{margin:0;font-size:21px}
 .muted{color:var(--muted)}
+
 .list{display:grid;gap:12px}
+
 .row-card{
- background:var(--panel);border:1px solid var(--border);
- padding:16px;border-radius:16px;display:flex;
- justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  background:var(--panel);border:1px solid var(--border);
+  padding:16px;border-radius:16px;display:flex;
+  justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
 }
 .row-card h3{font-size:16px;margin:0 0 4px}
 .row-card p{font-size:12px;color:var(--muted);margin:0}
+
 .tag{
- display:inline-block;padding:4px 10px;border-radius:20px;
- background:#123d35;color:var(--green);font-size:11px;
+  display:inline-block;padding:4px 10px;border-radius:20px;
+  background:#173A64;color:#73C7FF;font-size:11px;
 }
+
 input,textarea{
- width:100%;padding:13px 14px;border-radius:12px;
- background:#0b1423;border:1px solid var(--border);
- color:white;outline:none;margin:7px 0;
+  width:100%;padding:13px 14px;border-radius:12px;
+  background:#0b1423;border:1px solid var(--border);
+  color:white;outline:none;margin:7px 0;
 }
 input:focus,textarea:focus{border-color:var(--green)}
 textarea{min-height:90px;resize:vertical}
-.auth-wrap{
- max-width:440px;margin:6vh auto;padding:18px;
-}
+
+.auth-wrap{max-width:440px;margin:6vh auto;padding:18px}
 .auth-box{
- background:linear-gradient(145deg,#131f32,#0d1727);
- border:1px solid var(--border);
- padding:27px;border-radius:25px;
- box-shadow:0 20px 70px #0006;
+  background:linear-gradient(145deg,#131f32,#0d1727);
+  border:1px solid var(--border);padding:27px;border-radius:25px;
+  box-shadow:0 20px 70px #0006;
 }
 .auth-box h1{text-align:center;font-size:25px}
 .auth-box .btn{width:100%;margin-top:12px}
 .auth-subtitle{text-align:center;color:var(--muted);font-size:13px}
 .switch{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
-.switch a{color:var(--green);cursor:pointer;font-weight:800}
+.switch a{color:var(--blue);cursor:pointer;font-weight:800}
+
 .notice{
- padding:12px 15px;background:#152a39;border:1px solid #28536a;
- border-radius:13px;color:#b9e6ff;margin:12px 0;font-size:13px;
- line-height:1.8;
+  padding:12px 15px;background:#132C49;border:1px solid #285783;
+  border-radius:13px;color:#C4E6FF;margin:12px 0;font-size:13px;
+  line-height:1.8;
 }
 .error{background:#3b1d2b;border-color:#763047;color:#ffc1ce}
-.success{background:#12372e;border-color:#1d6952;color:#a4ffe0}
+.success{background:#173A64;border-color:#3477B5;color:#C5E8FF}
+
 .bottom-nav{
- position:fixed;bottom:0;left:0;right:0;z-index:20;
- background:#0b1423ee;backdrop-filter:blur(18px);
- border-top:1px solid var(--border);
- display:flex;justify-content:center;gap:5px;
- padding:9px 8px calc(9px + env(safe-area-inset-bottom));
+  position:fixed;bottom:0;left:0;right:0;z-index:20;
+  background:#08172BEF;backdrop-filter:blur(18px);
+  border-top:1px solid var(--border);
+  display:flex;justify-content:center;gap:5px;
+  padding:9px 8px calc(9px + env(safe-area-inset-bottom));
 }
+
 .nav-btn{
- background:transparent;color:var(--muted);
- padding:8px 13px;border-radius:13px;font-size:12px;
- display:flex;flex-direction:column;align-items:center;gap:2px;
- min-width:65px;border:1px solid transparent;
+  background:transparent;color:var(--muted);
+  padding:8px 13px;border-radius:13px;font-size:12px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  min-width:65px;border:1px solid transparent;
 }
 .nav-btn span{font-size:19px}
-.nav-btn.active{background:#123c35;color:var(--green);border-color:#1b6858}
+.nav-btn.active{background:#173A64;color:#65C8FF;border-color:#258BFF}
+
 .page{padding-bottom:110px}
+
 .chat-layout{display:grid;grid-template-columns:280px 1fr;gap:14px}
 .chat-list,.chat-box{
- background:var(--panel);border:1px solid var(--border);
- border-radius:18px;padding:14px;min-height:350px;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:18px;padding:14px;min-height:350px;
 }
 .chat-item{
- padding:12px;border-radius:12px;background:var(--panel2);
- margin:8px 0;cursor:pointer;border:1px solid transparent;
+  padding:12px;border-radius:12px;background:var(--panel2);
+  margin:8px 0;cursor:pointer;border:1px solid transparent;
 }
-.chat-item.active{border-color:var(--green)}
+.chat-item.active{border-color:var(--blue)}
+
 .messages{
- height:350px;overflow:auto;display:flex;flex-direction:column;
- gap:10px;padding:10px 0;
+  height:350px;overflow:auto;display:flex;flex-direction:column;
+  gap:10px;padding:10px 0;
 }
 .message{
- max-width:85%;padding:10px 13px;border-radius:14px;
- background:var(--panel2);align-self:flex-start;overflow-wrap:anywhere;
+  max-width:85%;padding:10px 13px;border-radius:14px;
+  background:var(--panel2);align-self:flex-start;overflow-wrap:anywhere;
 }
-.message.mine{align-self:flex-end;background:#124c40}
+.message.mine{align-self:flex-end;background:#174B7D}
 .message small{display:block;color:#a9b8c9;font-size:10px;margin-top:4px}
 .chat-send{display:flex;gap:8px;align-items:center}
 .chat-send input{margin:0}
+
 .timer{text-align:center;padding:30px}
-.timer-number{font-size:65px;font-weight:900;color:var(--green)}
+.timer-number{font-size:65px;font-weight:900;color:var(--blue)}
 .progress-track{height:9px;background:#26334b;border-radius:20px;overflow:hidden}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--blue))}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#258BFF,#42C8FF)}
 .empty{text-align:center;padding:35px;color:var(--muted)}
 hr{border-color:var(--border)}
+
 @media(max-width:850px){
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
- .container{padding:12px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .card{padding:13px}
- .chat-layout{grid-template-columns:1fr}
- .chat-list{min-height:auto}
- .nav-btn{min-width:0;padding:7px 9px;font-size:10px}
- .nav-btn span{font-size:17px}
- .bottom-nav{justify-content:space-around}
- .top-actions{width:100%}
- .top-actions button{flex:1}
+  .container{padding:12px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .card{padding:13px}
+  .chat-layout{grid-template-columns:1fr}
+  .chat-list{min-height:auto}
+  .nav-btn{min-width:0;padding:7px 9px;font-size:10px}
+  .nav-btn span{font-size:17px}
+  .bottom-nav{justify-content:space-around}
+  .top-actions{width:100%}
+  .top-actions button{flex:1}
+  .hero{padding:22px 17px}
+  .card:hover{transform:none}
 }
 </style>
 </head>
 
 <body>
 
-<!-- شاشة الحساب -->
 <div id="authScreen" class="auth-wrap">
- <div class="auth-box">
+  <div class="auth-box">
+    <div class="brand" style="justify-content:center">
+      <div class="logo">ر</div>
+      <div>
+        <h2>رحلة البكالوريا</h2>
+        <small>Baccalaureate Journey</small>
+      </div>
+    </div>
 
-  <div class="brand" style="justify-content:center">
-   <div class="logo">ر</div>
-   <div>
-    <h2>رحلة البكالوريا</h2>
-    <small>Baccalaureate Journey</small>
-   </div>
+    <h1 id="authTitle">تسجيل الدخول</h1>
+    <p class="auth-subtitle" id="authSubtitle">أهلاً بك مجدداً، واصل رحلتك نحو التفوق.</p>
+
+    <div id="signupFields" class="hidden">
+      <label>اسم الطالب</label>
+      <input id="signupName" placeholder="اكتب اسمك">
+      <label>الصف الدراسي</label>
+      <input id="signupGrade" value="تانية بكالوريا">
+      <label>تأكيد كلمة المرور</label>
+      <input id="confirmPassword" type="password" placeholder="أعد كتابة كلمة المرور">
+    </div>
+
+    <label>البريد الإلكتروني</label>
+    <input id="authEmail" type="email" placeholder="example@email.com" autocomplete="email">
+
+    <label>كلمة المرور</label>
+    <input id="authPassword" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+
+    <button class="btn" id="authSubmit" onclick="handleAuth()">تسجيل الدخول</button>
+
+    <div class="switch">
+      <span id="switchText">ليس لديك حساب؟</span>
+      <a onclick="toggleAuth()" id="switchLink">إنشاء حساب جديد</a>
+    </div>
+
+    <div id="authMessage"></div>
   </div>
-
-  <h1 id="authTitle">تسجيل الدخول</h1>
-  <p class="auth-subtitle" id="authSubtitle">أهلاً بك مجدداً، واصل رحلتك نحو التفوق.</p>
-
-  <div id="signupFields" class="hidden">
-   <label>اسم الطالب</label>
-   <input id="signupName" placeholder="اكتب اسمك">
-   <label>الصف الدراسي</label>
-   <input id="signupGrade" value="تانية بكالوريا">
-   <label>تأكيد كلمة المرور</label>
-   <input id="confirmPassword" type="password" placeholder="أعد كتابة كلمة المرور">
-  </div>
-
-  <label>البريد الإلكتروني</label>
-  <input id="authEmail" type="email" placeholder="example@email.com" autocomplete="email">
-
-  <label>كلمة المرور</label>
-  <input id="authPassword" type="password" placeholder="كلمة المرور" autocomplete="current-password">
-
-  <button class="btn" id="authSubmit" onclick="handleAuth()">تسجيل الدخول</button>
-
-  <div class="switch">
-   <span id="switchText">ليس لديك حساب؟</span>
-   <a onclick="toggleAuth()" id="switchLink">إنشاء حساب جديد</a>
-  </div>
-
-  <div id="authMessage"></div>
- </div>
 </div>
 
-<!-- التطبيق -->
 <div id="app" class="hidden">
- <div class="container page">
+  <div class="container page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">ر</div>
+        <div>
+          <h2>رحلة البكالوريا</h2>
+          <small id="welcomeName">أهلاً بك في رحلتك</small>
+        </div>
+      </div>
 
-  <header class="topbar">
-   <div class="brand">
-    <div class="logo">ر</div>
-    <div>
-     <h2>رحلة البكالوريا</h2>
-     <small id="welcomeName">أهلاً بك في رحلتك</small>
-    </div>
-   </div>
+      <div class="top-actions">
+        <button class="icon-btn" onclick="showPage('notifications')">🔔 الإشعارات</button>
+        <button class="icon-btn" onclick="showPage('chat')">💬 الدردشة</button>
+      </div>
+    </header>
 
-   <div class="top-actions">
-    <button class="icon-btn" onclick="showPage('notifications')">🔔 الإشعارات</button>
-    <button class="icon-btn" onclick="showPage('chat')">💬 الدردشة</button>
-   </div>
-  </header>
+    <main id="mainContent"></main>
+  </div>
 
-  <main id="mainContent"></main>
- </div>
-
- <nav class="bottom-nav">
-  <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>🏠</span>الرئيسية</button>
-  <button class="nav-btn" data-page="subjects" onclick="showPage('subjects')"><span>📚</span>المواد</button>
-  <button class="nav-btn" data-page="exams" onclick="showPage('exams')"><span>📝</span>الامتحانات</button>
-  <button class="nav-btn" data-page="progress" onclick="showPage('progress')"><span>📊</span>تقدمي</button>
-  <button class="nav-btn" data-page="chat" onclick="showPage('chat')"><span>💬</span>الدردشة</button>
-  <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><span>👤</span>حسابي</button>
- </nav>
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>🏠</span>الرئيسية</button>
+    <button class="nav-btn" data-page="subjects" onclick="showPage('subjects')"><span>📚</span>المواد</button>
+    <button class="nav-btn" data-page="exams" onclick="showPage('exams')"><span>📝</span>الامتحانات</button>
+    <button class="nav-btn" data-page="progress" onclick="showPage('progress')"><span>📊</span>تقدمي</button>
+    <button class="nav-btn" data-page="chat" onclick="showPage('chat')"><span>💬</span>الدردشة</button>
+    <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><span>👤</span>حسابي</button>
+  </nav>
 </div>
 
 <script>
@@ -294,934 +318,958 @@ let startedUserId = null;
 const $ = id => document.getElementById(id);
 
 function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
 }
 
 function messageBox(text,type="notice"){
- return `<div class="notice ${type}">${escapeHTML(text)}</div>`;
+  return `<div class="notice ${type}">${escapeHTML(text)}</div>`;
 }
 
 function showAuthMessage(text,type="notice"){
- $("authMessage").innerHTML = messageBox(text,type);
+  $("authMessage").innerHTML = messageBox(text,type);
 }
 
 function toggleAuth(){
- authMode = authMode === "login" ? "signup" : "login";
- const signup = authMode === "signup";
+  authMode = authMode === "login" ? "signup" : "login";
+  const signup = authMode === "signup";
 
- $("signupFields").classList.toggle("hidden",!signup);
- $("authTitle").textContent = signup ? "إنشاء حساب جديد" : "تسجيل الدخول";
- $("authSubtitle").textContent = signup
-  ? "أنشئ حسابك وابدأ رحلتك الدراسية."
-  : "أهلاً بك مجدداً، واصل رحلتك نحو التفوق.";
+  $("signupFields").classList.toggle("hidden",!signup);
+  $("authTitle").textContent = signup ? "إنشاء حساب جديد" : "تسجيل الدخول";
+  $("authSubtitle").textContent = signup
+    ? "أنشئ حسابك وابدأ رحلتك الدراسية."
+    : "أهلاً بك مجدداً، واصل رحلتك نحو التفوق.";
 
- $("authSubmit").textContent = signup ? "إنشاء الحساب" : "تسجيل الدخول";
- $("switchText").textContent = signup ? "لديك حساب بالفعل؟" : "ليس لديك حساب؟";
- $("switchLink").textContent = signup ? "تسجيل الدخول" : "إنشاء حساب جديد";
- $("authPassword").autocomplete = signup ? "new-password" : "current-password";
- $("authMessage").innerHTML = "";
+  $("authSubmit").textContent = signup ? "إنشاء الحساب" : "تسجيل الدخول";
+  $("switchText").textContent = signup ? "لديك حساب بالفعل؟" : "ليس لديك حساب؟";
+  $("switchLink").textContent = signup ? "تسجيل الدخول" : "إنشاء حساب جديد";
+  $("authPassword").autocomplete = signup ? "new-password" : "current-password";
+  $("authMessage").innerHTML = "";
 }
 
 async function handleAuth(){
- const email = $("authEmail").value.trim();
- const password = $("authPassword").value;
- const signup = authMode === "signup";
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+  const signup = authMode === "signup";
 
- if(!email || !password){
-  showAuthMessage("اكتب البريد الإلكتروني وكلمة المرور أولاً.","error");
-  return;
- }
-
- if(password.length < 6){
-  showAuthMessage("كلمة المرور يجب ألا تقل عن 6 أحرف.","error");
-  return;
- }
-
- if(signup){
-  const name = $("signupName").value.trim();
-  const confirm = $("confirmPassword").value;
-
-  if(!name){
-   showAuthMessage("اكتب اسم الطالب.","error");
-   return;
+  if(!email || !password){
+    showAuthMessage("اكتب البريد الإلكتروني وكلمة المرور أولاً.","error");
+    return;
   }
 
-  if(password !== confirm){
-   showAuthMessage("كلمتا المرور غير متطابقتين.","error");
-   return;
+  if(password.length < 6){
+    showAuthMessage("كلمة المرور يجب ألا تقل عن 6 أحرف.","error");
+    return;
   }
- }
-
- const button = $("authSubmit");
- button.disabled = true;
- button.textContent = "جاري التنفيذ...";
-
- try{
-  let result;
 
   if(signup){
-   const displayName = $("signupName").value.trim();
-   const grade = $("signupGrade").value.trim() || "تانية بكالوريا";
+    const name = $("signupName").value.trim();
+    const confirm = $("confirmPassword").value;
 
-   result = await db.auth.signUp({
-    email,
-    password,
-    options:{
-     data:{
-      display_name:displayName,
-      grade:grade
-     }
+    if(!name){
+      showAuthMessage("اكتب اسم الطالب.","error");
+      return;
     }
-   });
 
-   if(result.error) throw result.error;
-
-   if(!result.data.session){
-    showAuthMessage(
-     "تم إنشاء الحساب. راجع بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.",
-     "success"
-    );
-   }else{
-    showAuthMessage("تم إنشاء الحساب بنجاح.","success");
-   }
-
-  }else{
-   result = await db.auth.signInWithPassword({email,password});
-   if(result.error) throw result.error;
-   showAuthMessage("تم تسجيل الدخول بنجاح.","success");
+    if(password !== confirm){
+      showAuthMessage("كلمتا المرور غير متطابقتين.","error");
+      return;
+    }
   }
 
- }catch(error){
-  showAuthMessage(error.message || "حدث خطأ أثناء تنفيذ العملية.","error");
- }finally{
-  button.disabled = false;
-  button.textContent = signup ? "إنشاء الحساب" : "تسجيل الدخول";
- }
+  const button = $("authSubmit");
+  button.disabled = true;
+  button.textContent = "جاري التنفيذ...";
+
+  try{
+    let result;
+
+    if(signup){
+      const displayName = $("signupName").value.trim();
+      const grade = $("signupGrade").value.trim() || "تانية بكالوريا";
+
+      result = await db.auth.signUp({
+        email,
+        password,
+        options:{
+          data:{
+            display_name:displayName,
+            grade:grade
+          }
+        }
+      });
+
+      if(result.error) throw result.error;
+
+      if(!result.data.session){
+        showAuthMessage(
+          "تم إنشاء الحساب. راجع بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.",
+          "success"
+        );
+      }else{
+        showAuthMessage("تم إنشاء الحساب بنجاح.","success");
+      }
+
+    }else{
+      result = await db.auth.signInWithPassword({email,password});
+      if(result.error) throw result.error;
+      showAuthMessage("تم تسجيل الدخول بنجاح.","success");
+    }
+
+  }catch(error){
+    showAuthMessage(error.message || "حدث خطأ أثناء تنفيذ العملية.","error");
+  }finally{
+    button.disabled = false;
+    button.textContent = signup ? "إنشاء الحساب" : "تسجيل الدخول";
+  }
 }
 
-/* تشغيل التطبيق مرة واحدة */
+/* تشغيل التطبيق */
 async function startApp(user){
- if(!user) return;
+  if(!user) return;
+  if(startedUserId === user.id || appStarting) return;
 
- if(startedUserId === user.id || appStarting) return;
+  appStarting = true;
+  startedUserId = user.id;
+  currentUser = user;
 
- appStarting = true;
- startedUserId = user.id;
- currentUser = user;
+  try{
+    $("authScreen").classList.add("hidden");
+    $("app").classList.remove("hidden");
 
- try{
-  $("authScreen").classList.add("hidden");
-  $("app").classList.remove("hidden");
+    await loadProfile();
 
-  await loadProfile();
-  await checkAdmin();
-  showPage("home");
+    if(!currentUser || currentUser.id !== user.id) return;
 
- }catch(error){
-  console.error(error);
-  showAuthMessage("حدث خطأ أثناء فتح المنصة: "+error.message,"error");
-  $("app").classList.add("hidden");
-  $("authScreen").classList.remove("hidden");
-  startedUserId = null;
-  currentUser = null;
- }finally{
-  appStarting = false;
- }
+    await checkAdmin();
+    showPage("home");
+
+  }catch(error){
+    console.error(error);
+    showAuthMessage("حدث خطأ أثناء فتح المنصة: "+error.message,"error");
+    $("app").classList.add("hidden");
+    $("authScreen").classList.remove("hidden");
+    startedUserId = null;
+    currentUser = null;
+  }finally{
+    appStarting = false;
+  }
 }
 
 async function loadProfile(){
- const {data,error} = await db.from("profiles")
-  .select("id,display_name,grade,avatar_url,is_suspended")
-  .eq("id",currentUser.id)
-  .maybeSingle();
+  const {data,error} = await db.from("profiles")
+    .select("id,display_name,grade,avatar_url,is_suspended")
+    .eq("id",currentUser.id)
+    .maybeSingle();
 
- if(error){
-  console.error("Profile:",error);
-  profile = null;
- }else{
-  profile = data;
- }
+  if(error){
+    console.error("Profile:",error);
+    profile = null;
+  }else{
+    profile = data;
+  }
 
- const name = profile?.display_name ||
-  currentUser.user_metadata?.display_name ||
-  currentUser.email?.split("@")[0] || "طالب";
+  const name = profile?.display_name ||
+    currentUser.user_metadata?.display_name ||
+    currentUser.email?.split("@")[0] || "طالب";
 
- $("welcomeName").textContent = "أهلاً "+name;
+  $("welcomeName").textContent = "أهلاً "+name;
 
- if(profile?.is_suspended){
-  await logout();
-  alert("هذا الحساب موقوف حالياً. تواصل مع الإدارة.");
- }
+  if(profile?.is_suspended){
+    alert("هذا الحساب موقوف حالياً. تواصل مع الإدارة.");
+    await logout();
+  }
 }
 
 async function checkAdmin(){
- const {data,error} = await db.from("admin_roles")
-  .select("role")
-  .eq("user_id",currentUser.id)
-  .maybeSingle();
+  const {data,error} = await db.from("admin_roles")
+    .select("role")
+    .eq("user_id",currentUser.id)
+    .maybeSingle();
 
- if(error){
-  console.warn("Admin role:",error.message);
-  isAdmin = false;
-  return;
- }
+  if(error){
+    console.warn("Admin role:",error.message);
+    isAdmin = false;
+    return;
+  }
 
- isAdmin = ["owner","admin","moderator"].includes(data?.role);
+  isAdmin = ["owner","admin","moderator"].includes(data?.role);
 }
 
 /* التنقل */
 function showPage(page){
- currentPage = page;
+  currentPage = page;
 
- document.querySelectorAll(".nav-btn").forEach(button=>{
-  button.classList.toggle("active",button.dataset.page === page);
- });
+  document.querySelectorAll(".nav-btn").forEach(button=>{
+    button.classList.toggle("active",button.dataset.page === page);
+  });
 
- const pages = {
-  home:homePage,
-  subjects:subjectsPage,
-  lessons:lessonsPage,
-  exams:examsPage,
-  progress:progressPage,
-  chat:chatPage,
-  notifications:notificationsPage,
-  profile:profilePage,
-  resources:resourcesPage,
-  timer:timerPage,
-  friends:friendsPage,
-  admin:adminPage
- };
+  const pages = {
+    home:homePage,
+    subjects:subjectsPage,
+    lessons:lessonsPage,
+    exams:examsPage,
+    progress:progressPage,
+    chat:chatPage,
+    notifications:notificationsPage,
+    profile:profilePage,
+    resources:resourcesPage,
+    timer:timerPage,
+    friends:friendsPage,
+    admin:adminPage
+  };
 
- if(pages[page]) pages[page]();
- else $("mainContent").innerHTML = messageBox("القسم غير متاح حالياً.","error");
+  if(pages[page]) pages[page]();
+  else $("mainContent").innerHTML = messageBox("القسم غير متاح حالياً.","error");
 
- window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 /* الرئيسية */
 function homePage(){
- $("mainContent").innerHTML = `
- <section class="hero">
-  <h1>رحلتك نحو التفوق تبدأ هنا ✨</h1>
-  <p>نظّم مذاكرتك، تابع تقدمك، واستعد لامتحاناتك.</p>
-  <button class="btn" onclick="showPage('subjects')">ابدأ المذاكرة ←</button>
- </section>
+  $("mainContent").innerHTML = `
+  <section class="hero">
+    <h1>رحلتك نحو التفوق تبدأ هنا ✨</h1>
+    <p>نظّم مذاكرتك، تابع تقدمك، واستعد لامتحاناتك.</p>
+    <button class="btn" onclick="showPage('subjects')">ابدأ المذاكرة ←</button>
+  </section>
 
- <div class="grid">
-  <div class="card">
-   <div class="card-icon">📚</div>
-   <h3>المواد الدراسية</h3>
-   <p>كل موادك ودروسك في مكان واحد.</p>
-   <button class="btn secondary" onclick="showPage('subjects')">دخول المواد</button>
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">📚</div>
+      <h3>المواد الدراسية</h3>
+      <p>كل موادك ودروسك في مكان واحد.</p>
+      <button class="btn secondary" onclick="showPage('subjects')">دخول المواد</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📝</div>
+      <h3>الامتحانات</h3>
+      <p>تابع الامتحانات المتاحة.</p>
+      <button class="btn secondary" onclick="showPage('exams')">عرض الامتحانات</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">⏱️</div>
+      <h3>مؤقت المذاكرة</h3>
+      <p>25 دقيقة مذاكرة و5 دقائق راحة.</p>
+      <button class="btn secondary" onclick="showPage('timer')">ابدأ المؤقت</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <h3>متابعة التقدم</h3>
+      <p>شاهد الدروس التي أنجزتها.</p>
+      <button class="btn secondary" onclick="showPage('progress')">متابعة تقدمي</button>
+    </div>
   </div>
 
-  <div class="card">
-   <div class="card-icon">📝</div>
-   <h3>الامتحانات</h3>
-   <p>تابع الامتحانات المتاحة.</p>
-   <button class="btn secondary" onclick="showPage('exams')">عرض الامتحانات</button>
+  <div class="section-head"><h2>⚡ الوصول السريع</h2></div>
+
+  <div class="grid">
+    <div class="card" onclick="showPage('resources')" style="cursor:pointer">
+      <div class="card-icon">📖</div><h3>الملازم والمصادر</h3>
+    </div>
+    <div class="card" onclick="showPage('chat')" style="cursor:pointer">
+      <div class="card-icon">💬</div><h3>الدردشة</h3>
+    </div>
+    <div class="card" onclick="showPage('friends')" style="cursor:pointer">
+      <div class="card-icon">👥</div><h3>الأصدقاء</h3>
+    </div>
+    <div class="card" onclick="showPage('notifications')" style="cursor:pointer">
+      <div class="card-icon">🔔</div><h3>الإشعارات</h3>
+    </div>
   </div>
 
-  <div class="card">
-   <div class="card-icon">⏱️</div>
-   <h3>مؤقت المذاكرة</h3>
-   <p>25 دقيقة مذاكرة و5 دقائق راحة.</p>
-   <button class="btn secondary" onclick="showPage('timer')">ابدأ المؤقت</button>
-  </div>
-
-  <div class="card">
-   <div class="card-icon">📈</div>
-   <h3>متابعة التقدم</h3>
-   <p>شاهد الدروس التي أنجزتها.</p>
-   <button class="btn secondary" onclick="showPage('progress')">متابعة تقدمي</button>
-  </div>
- </div>
-
- <div class="section-head"><h2>⚡ الوصول السريع</h2></div>
-
- <div class="grid">
-  <div class="card" onclick="showPage('resources')" style="cursor:pointer">
-   <div class="card-icon">📖</div><h3>الملازم والمصادر</h3>
-  </div>
-  <div class="card" onclick="showPage('chat')" style="cursor:pointer">
-   <div class="card-icon">💬</div><h3>الدردشة</h3>
-  </div>
-  <div class="card" onclick="showPage('friends')" style="cursor:pointer">
-   <div class="card-icon">👥</div><h3>الأصدقاء</h3>
-  </div>
-  <div class="card" onclick="showPage('notifications')" style="cursor:pointer">
-   <div class="card-icon">🔔</div><h3>الإشعارات</h3>
-  </div>
- </div>
-
- ${isAdmin?`
- <div class="section-head">
-  <h2>🛡️ الإدارة</h2>
-  <button class="btn purple" onclick="showPage('admin')">لوحة الإدارة</button>
- </div>`:""}
- `;
+  ${isAdmin?`
+  <div class="section-head">
+    <h2>🛡️ الإدارة</h2>
+    <button class="btn purple" onclick="showPage('admin')">لوحة الإدارة</button>
+  </div>`:""}
+  `;
 }
 
 /* المواد */
 async function subjectsPage(){
- $("mainContent").innerHTML = `
- <div class="section-head"><h2>📚 المواد الدراسية</h2></div>
- <div id="subjectList" class="grid">${loading()}</div>`;
+  $("mainContent").innerHTML = `
+  <div class="section-head"><h2>📚 المواد الدراسية</h2></div>
+  <div id="subjectList" class="grid">${loading()}</div>`;
 
- const {data,error} = await db.from("subjects").select("*").order("name");
+  const {data,error} = await db.from("subjects").select("*").order("name");
 
- if(error){
-  $("subjectList").innerHTML = messageBox(error.message,"error");
-  return;
- }
+  if(error){
+    $("subjectList").innerHTML = messageBox(error.message,"error");
+    return;
+  }
 
- if(!data?.length){
-  $("subjectList").innerHTML = empty("لا توجد مواد مضافة حتى الآن.");
-  return;
- }
+  if(!data?.length){
+    $("subjectList").innerHTML = empty("لا توجد مواد مضافة حتى الآن.");
+    return;
+  }
 
- $("subjectList").innerHTML = data.map(s=>`
-  <div class="card">
-   <div class="card-icon">📘</div>
-   <h3>${escapeHTML(s.name)}</h3>
-   <p>${escapeHTML(s.code || "")}</p>
-   <button class="btn" onclick="openSubject('${s.id}')">عرض الدروس</button>
-  </div>
- `).join("");
+  $("subjectList").innerHTML = data.map(s=>`
+    <div class="card">
+      <div class="card-icon">📘</div>
+      <h3>${escapeHTML(s.name)}</h3>
+      <p>${escapeHTML(s.code || "")}</p>
+      <button class="btn" onclick="openSubject('${s.id}')">عرض الدروس</button>
+    </div>
+  `).join("");
 }
 
 async function openSubject(id){
- $("mainContent").innerHTML = `
- <div class="section-head">
-  <h2>📘 دروس المادة</h2>
-  <button class="btn secondary" onclick="showPage('subjects')">رجوع</button>
- </div>
- <div id="lessonList" class="list">${loading()}</div>`;
+  $("mainContent").innerHTML = `
+  <div class="section-head">
+    <h2>📘 دروس المادة</h2>
+    <button class="btn secondary" onclick="showPage('subjects')">رجوع</button>
+  </div>
+  <div id="lessonList" class="list">${loading()}</div>`;
 
- await loadLessons(id);
+  await loadLessons(id);
 }
 
 async function lessonsPage(){
- $("mainContent").innerHTML = `
- <div class="section-head"><h2>📖 الدروس</h2></div>
- <div id="lessonList" class="list">${loading()}</div>`;
- await loadLessons();
+  $("mainContent").innerHTML = `
+  <div class="section-head"><h2>📖 الدروس</h2></div>
+  <div id="lessonList" class="list">${loading()}</div>`;
+  await loadLessons();
 }
 
 async function loadLessons(subjectId=null){
- let query = db.from("lessons").select("*")
-  .eq("is_published",true).order("lesson_order");
+  let query = db.from("lessons").select("*")
+    .eq("is_published",true).order("lesson_order");
 
- if(subjectId) query = query.eq("subject_id",subjectId);
+  if(subjectId) query = query.eq("subject_id",subjectId);
 
- const {data,error} = await query;
- const target = $("lessonList");
- if(!target) return;
+  const {data,error} = await query;
+  const target = $("lessonList");
+  if(!target) return;
 
- if(error){
-  target.innerHTML = messageBox(error.message,"error");
-  return;
- }
+  if(error){
+    target.innerHTML = messageBox(error.message,"error");
+    return;
+  }
 
- if(!data?.length){
-  target.innerHTML = empty("لا توجد دروس منشورة حالياً.");
-  return;
- }
+  if(!data?.length){
+    target.innerHTML = empty("لا توجد دروس منشورة حالياً.");
+    return;
+  }
 
- target.innerHTML = data.map(l=>`
-  <div class="row-card">
-   <div>
-    <h3>${escapeHTML(l.title)}</h3>
-    <p>${escapeHTML(l.description || "درس دراسي")}</p>
-   </div>
-   <button class="btn secondary" onclick="openLesson('${l.id}')">فتح الدرس</button>
-  </div>
- `).join("");
+  target.innerHTML = data.map(l=>`
+    <div class="row-card">
+      <div>
+        <h3>${escapeHTML(l.title)}</h3>
+        <p>${escapeHTML(l.description || "درس دراسي")}</p>
+      </div>
+      <button class="btn secondary" onclick="openLesson('${l.id}')">فتح الدرس</button>
+    </div>
+  `).join("");
 }
 
 async function openLesson(id){
- const {data,error} = await db.from("lessons")
-  .select("*").eq("id",id).single();
+  const {data,error} = await db.from("lessons")
+    .select("*").eq("id",id).single();
 
- if(error){
-  alert(error.message);
-  return;
- }
+  if(error){
+    alert(error.message);
+    return;
+  }
 
- $("mainContent").innerHTML = `
- <div class="section-head">
-  <h2>${escapeHTML(data.title)}</h2>
-  <button class="btn secondary" onclick="showPage('lessons')">رجوع</button>
- </div>
+  $("mainContent").innerHTML = `
+  <div class="section-head">
+    <h2>${escapeHTML(data.title)}</h2>
+    <button class="btn secondary" onclick="showPage('lessons')">رجوع</button>
+  </div>
 
- <div class="card">
-  <p>${escapeHTML(data.description || "")}</p>
-  <div style="white-space:pre-wrap;line-height:2">${escapeHTML(data.content || "لا يوجد محتوى نصي لهذا الدرس.")}</div>
-  <br>
-  <button class="btn" onclick="markLesson('${data.id}')">✓ تسجيل الدرس كمكتمل</button>
- </div>
+  <div class="card">
+    <p>${escapeHTML(data.description || "")}</p>
+    <div style="white-space:pre-wrap;line-height:2">${escapeHTML(data.content || "لا يوجد محتوى نصي لهذا الدرس.")}</div>
+    <br>
+    <button class="btn" onclick="markLesson('${data.id}')">✓ تسجيل الدرس كمكتمل</button>
+  </div>
 
- <div class="section-head"><h2>مصادر الدرس</h2></div>
- <div id="lessonResources" class="list">${loading()}</div>`;
+  <div class="section-head"><h2>مصادر الدرس</h2></div>
+  <div id="lessonResources" class="list">${loading()}</div>`;
 
- await loadResources(data.id);
+  await loadResources(data.id);
 }
 
 async function markLesson(lessonId){
- const {error} = await db.from("progress").upsert({
-  student_id:currentUser.id,
-  lesson_id:lessonId,
-  completed:true,
-  updated_at:new Date().toISOString()
- },{onConflict:"student_id,lesson_id"});
+  const {error} = await db.from("progress").upsert({
+    student_id:currentUser.id,
+    lesson_id:lessonId,
+    completed:true,
+    updated_at:new Date().toISOString()
+  },{onConflict:"student_id,lesson_id"});
 
- if(error){
-  alert("تعذر حفظ التقدم: "+error.message);
-  return;
- }
+  if(error){
+    alert("تعذر حفظ التقدم: "+error.message);
+    return;
+  }
 
- alert("تم تسجيل الدرس في تقدمك.");
+  alert("تم تسجيل الدرس في تقدمك.");
 }
 
 /* المصادر */
 function safeURL(url){
- try{
-  const u = new URL(url);
-  return ["https:","http:"].includes(u.protocol) ? u.href : "#";
- }catch{
-  return "#";
- }
+  try{
+    const u = new URL(url);
+    return ["https:","http:"].includes(u.protocol) ? u.href : "#";
+  }catch{
+    return "#";
+  }
 }
 
 async function loadResources(lessonId=null){
- let query = db.from("resources").select("*");
+  let query = db.from("resources").select("*");
 
- if(lessonId) query = query.eq("lesson_id",lessonId);
- else query = query.is("lesson_id",null);
+  if(lessonId) query = query.eq("lesson_id",lessonId);
+  else query = query.is("lesson_id",null);
 
- const {data,error} = await query.order("created_at",{ascending:false});
+  const {data,error} = await query.order("created_at",{ascending:false});
 
- const target = $("lessonResources") || $("resourceList");
- if(!target) return;
+  const target = $("lessonResources") || $("resourceList");
+  if(!target) return;
 
- if(error){
-  target.innerHTML = messageBox(error.message,"error");
-  return;
- }
+  if(error){
+    target.innerHTML = messageBox(error.message,"error");
+    return;
+  }
 
- if(!data?.length){
-  target.innerHTML = empty("لا توجد مصادر مضافة.");
-  return;
- }
+  if(!data?.length){
+    target.innerHTML = empty("لا توجد مصادر مضافة.");
+    return;
+  }
 
- target.innerHTML = data.map(r=>`
-  <div class="row-card">
-   <div>
-    <h3>${escapeHTML(r.title)}</h3>
-    <p>${escapeHTML(r.resource_type)}</p>
-   </div>
-   <a class="btn secondary" href="${escapeHTML(safeURL(r.external_url))}" target="_blank" rel="noopener">فتح المصدر ↗</a>
-  </div>
- `).join("");
+  target.innerHTML = data.map(r=>`
+    <div class="row-card">
+      <div>
+        <h3>${escapeHTML(r.title)}</h3>
+        <p>${escapeHTML(r.resource_type)}</p>
+      </div>
+      <a class="btn secondary" href="${escapeHTML(safeURL(r.external_url))}" target="_blank" rel="noopener">فتح المصدر ↗</a>
+    </div>
+  `).join("");
 }
 
 async function resourcesPage(){
- $("mainContent").innerHTML = `
- <div class="section-head"><h2>📖 الملازم والمصادر</h2></div>
- <div id="resourceList" class="list">${loading()}</div>`;
- await loadResources();
+  $("mainContent").innerHTML = `
+  <div class="section-head"><h2>📖 الملازم والمصادر</h2></div>
+  <div id="resourceList" class="list">${loading()}</div>`;
+  await loadResources();
 }
 
-/* الامتحانات - عرض فقط */
+/* الامتحانات - معاينة الأسئلة */
 async function examsPage(){
- $("mainContent").innerHTML = `
- <div class="section-head"><h2>📝 الامتحانات</h2></div>
- <div id="examList" class="list">${loading()}</div>`;
+  $("mainContent").innerHTML = `
+  <div class="section-head"><h2>📝 الامتحانات</h2></div>
+  <div id="examList" class="list">${loading()}</div>`;
 
- const {data,error} = await db.from("exams").select("*")
-  .eq("is_published",true).order("created_at",{ascending:false});
+  const {data,error} = await db.from("exams").select("*")
+    .eq("is_published",true).order("created_at",{ascending:false});
 
- if(error){
-  $("examList").innerHTML = messageBox(error.message,"error");
-  return;
- }
+  if(error){
+    $("examList").innerHTML = messageBox(error.message,"error");
+    return;
+  }
 
- if(!data?.length){
-  $("examList").innerHTML = empty("لا توجد امتحانات منشورة حالياً.");
-  return;
- }
+  if(!data?.length){
+    $("examList").innerHTML = empty("لا توجد امتحانات منشورة حالياً.");
+    return;
+  }
 
- $("examList").innerHTML = data.map(e=>`
-  <div class="row-card">
-   <div>
-    <h3>${escapeHTML(e.title)}</h3>
-    <p>${escapeHTML(e.description || "")}</p>
-    <p>المدة: ${e.duration_minutes} دقيقة · الدرجة: ${e.total_points}</p>
-   </div>
-   <button class="btn" onclick="openExam('${e.id}')">عرض الأسئلة</button>
-  </div>
- `).join("");
+  $("examList").innerHTML = data.map(e=>`
+    <div class="row-card">
+      <div>
+        <h3>${escapeHTML(e.title)}</h3>
+        <p>${escapeHTML(e.description || "")}</p>
+        <p>المدة: ${e.duration_minutes} دقيقة · الدرجة: ${e.total_points}</p>
+      </div>
+      <button class="btn" onclick="openExam('${e.id}')">عرض الأسئلة</button>
+    </div>
+  `).join("");
 }
 
 async function openExam(id){
- const {data:exam,error} = await db.from("exams")
-  .select("*").eq("id",id).single();
+  const {data:exam,error} = await db.from("exams")
+    .select("*").eq("id",id).single();
 
- if(error){
-  alert(error.message);
-  return;
- }
+  if(error){
+    alert(error.message);
+    return;
+  }
 
- const {data:questions,error:qError} = await db.from("questions")
-  .select("id,question_text,points,question_order,question_choices(id,choice_text,choice_order)")
-  .eq("exam_id",id).order("question_order");
+  const {data:questions,error:qError} = await db.from("questions")
+    .select("id,question_text,points,question_order,question_choices(id,choice_text,choice_order)")
+    .eq("exam_id",id).order("question_order");
 
- if(qError){
-  alert(qError.message);
-  return;
- }
+  if(qError){
+    alert(qError.message);
+    return;
+  }
 
- $("mainContent").innerHTML = `
- <div class="section-head">
-  <h2>${escapeHTML(exam.title)}</h2>
-  <button class="btn secondary" onclick="showPage('exams')">رجوع</button>
- </div>
-
- <div class="notice">هذه معاينة للأسئلة والاختيارات فقط. لم يتم تفعيل التسليم والتصحيح بعد.</div>
-
- <div class="list">
- ${(questions||[]).map((q,i)=>`
-  <div class="card">
-   <h3>${i+1}. ${escapeHTML(q.question_text)}</h3>
-   <p>الدرجة: ${q.points}</p>
-   ${(q.question_choices||[]).sort((a,b)=>a.choice_order-b.choice_order).map(c=>`
-    <div class="row-card"><span>${escapeHTML(c.choice_text)}</span></div>
-   `).join("")}
+  $("mainContent").innerHTML = `
+  <div class="section-head">
+    <h2>${escapeHTML(exam.title)}</h2>
+    <button class="btn secondary" onclick="showPage('exams')">رجوع</button>
   </div>
- `).join("") || empty("لا توجد أسئلة لهذا الامتحان.")}
- </div>`;
+
+  <div class="notice">هذه معاينة للأسئلة والاختيارات فقط. لم يتم تفعيل التسليم والتصحيح بعد.</div>
+
+  <div class="list">
+  ${(questions||[]).map((q,i)=>`
+    <div class="card">
+      <h3>${i+1}. ${escapeHTML(q.question_text)}</h3>
+      <p>الدرجة: ${q.points}</p>
+      ${(q.question_choices||[]).sort((a,b)=>a.choice_order-b.choice_order).map(c=>`
+        <div class="row-card"><span>${escapeHTML(c.choice_text)}</span></div>
+      `).join("")}
+    </div>
+  `).join("") || empty("لا توجد أسئلة لهذا الامتحان.")}
+  </div>`;
 }
 
 /* التقدم */
 async function progressPage(){
- $("mainContent").innerHTML = `
- <div class="section-head"><h2>📊 تقدمي الدراسي</h2></div>
- <div id="progressStats" class="grid">${loading()}</div>
- <div class="section-head"><h2>الدروس المكتملة</h2></div>
- <div id="progressList" class="list">${loading()}</div>`;
+  $("mainContent").innerHTML = `
+  <div class="section-head"><h2>📊 تقدمي الدراسي</h2></div>
+  <div id="progressStats" class="grid">${loading()}</div>
+  <div class="section-head"><h2>الدروس المكتملة</h2></div>
+  <div id="progressList" class="list">${loading()}</div>`;
 
- const {data,error} = await db.from("progress")
-  .select("lesson_id,completed,updated_at,lessons(title)")
-  .eq("student_id",currentUser.id).eq("completed",true);
+  const {data,error} = await db.from("progress")
+    .select("lesson_id,completed,updated_at,lessons(title)")
+    .eq("student_id",currentUser.id).eq("completed",true);
 
- if(error){
-  $("progressStats").innerHTML = messageBox(error.message,"error");
-  return;
- }
+  if(error){
+    $("progressStats").innerHTML = messageBox(error.message,"error");
+    return;
+  }
 
- const count = data?.length || 0;
+  const count = data?.length || 0;
 
- $("progressStats").innerHTML = `
-  <div class="card"><p>الدروس المكتملة</p><div class="stat">${count}</div></div>
-  <div class="card"><p>هدفك القادم</p><div class="stat">${count+1}</div></div>`;
+  $("progressStats").innerHTML = `
+    <div class="card"><p>الدروس المكتملة</p><div class="stat">${count}</div></div>
+    <div class="card"><p>هدفك القادم</p><div class="stat">${count+1}</div></div>`;
 
- $("progressList").innerHTML = count ? data.map(x=>`
-  <div class="row-card">
-   <div><h3>✓ ${escapeHTML(x.lessons?.title || "درس")}</h3><p>تم الإنجاز</p></div>
-   <span class="tag">مكتمل</span>
-  </div>
- `).join("") : empty("لم تسجل أي درس مكتمل بعد.");
+  $("progressList").innerHTML = count ? data.map(x=>`
+    <div class="row-card">
+      <div><h3>✓ ${escapeHTML(x.lessons?.title || "درس")}</h3><p>تم الإنجاز</p></div>
+      <span class="tag">مكتمل</span>
+    </div>
+  `).join("") : empty("لم تسجل أي درس مكتمل بعد.");
 }
 
 /* الإشعارات */
 async function notificationsPage(){
- $("mainContent").innerHTML = `
- <div class="section-head"><h2>🔔 الإشعارات</h2></div>
- <div id="notificationList" class="list">${loading()}</div>`;
+  $("mainContent").innerHTML = `
+  <div class="section-head"><h2>🔔 الإشعارات</h2></div>
+  <div id="notificationList" class="list">${loading()}</div>`;
 
- const {data,error} = await db.from("notifications").select("*")
-  .eq("user_id",currentUser.id)
-  .order("created_at",{ascending:false}).limit(50);
+  const {data,error} = await db.from("notifications").select("*")
+    .eq("user_id",currentUser.id)
+    .order("created_at",{ascending:false}).limit(50);
 
- if(error){
-  $("notificationList").innerHTML = messageBox(error.message,"error");
-  return;
- }
+  if(error){
+    $("notificationList").innerHTML = messageBox(error.message,"error");
+    return;
+  }
 
- if(!data?.length){
-  $("notificationList").innerHTML = empty("لا توجد إشعارات.");
-  return;
- }
+  if(!data?.length){
+    $("notificationList").innerHTML = empty("لا توجد إشعارات.");
+    return;
+  }
 
- $("notificationList").innerHTML = data.map(n=>`
-  <div class="row-card">
-   <div><h3>${escapeHTML(n.title)}</h3><p>${escapeHTML(n.body)}</p></div>
-   ${n.is_read
-    ? `<span class="tag">مقروء</span>`
-    : `<button class="btn secondary" onclick="readNotification('${n.id}')">تحديد كمقروء</button>`}
-  </div>
- `).join("");
+  $("notificationList").innerHTML = data.map(n=>`
+    <div class="row-card">
+      <div><h3>${escapeHTML(n.title)}</h3><p>${escapeHTML(n.body)}</p></div>
+      ${n.is_read
+        ? `<span class="tag">مقروء</span>`
+        : `<button class="btn secondary" onclick="readNotification('${n.id}')">تحديد كمقروء</button>`}
+    </div>
+  `).join("");
 }
 
 async function readNotification(id){
- const {error} = await db.from("notifications")
-  .update({is_read:true}).eq("id",id).eq("user_id",currentUser.id);
+  const {error} = await db.from("notifications")
+    .update({is_read:true}).eq("id",id).eq("user_id",currentUser.id);
 
- if(error){
-  alert(error.message);
-  return;
- }
- notificationsPage();
+  if(error){
+    alert(error.message);
+    return;
+  }
+  notificationsPage();
 }
 
 /* الدردشة */
 async function chatPage(){
- currentConversation = null;
+  currentConversation = null;
 
- $("mainContent").innerHTML = `
- <div class="section-head"><h2>💬 الدردشة</h2></div>
- <div class="notice">الدردشة النصية فقط. الحد الأقصى للرسالة 6000 حرف.</div>
+  $("mainContent").innerHTML = `
+  <div class="section-head"><h2>💬 الدردشة</h2></div>
+  <div class="notice">الدردشة النصية فقط. الحد الأقصى للرسالة 6000 حرف.</div>
 
- <div class="chat-layout">
-  <div class="chat-list">
-   <h3>محادثاتي</h3>
-   <div id="conversationList">${loading()}</div>
-  </div>
+  <div class="chat-layout">
+    <div class="chat-list">
+      <h3>محادثاتي</h3>
+      <div id="conversationList">${loading()}</div>
+    </div>
 
-  <div class="chat-box">
-   <h3 id="chatTitle">اختر محادثة</h3>
-   <div class="messages" id="messages">
-    <div class="empty">اختر محادثة من القائمة لعرض الرسائل.</div>
-   </div>
-   <div class="chat-send">
-    <input id="messageInput" maxlength="6000" placeholder="اكتب رسالتك..." disabled>
-    <button class="btn" id="sendMessageBtn" onclick="sendMessage()" disabled>إرسال</button>
-   </div>
-  </div>
- </div>`;
+    <div class="chat-box">
+      <h3 id="chatTitle">اختر محادثة</h3>
+      <div class="messages" id="messages">
+        <div class="empty">اختر محادثة من القائمة لعرض الرسائل.</div>
+      </div>
+      <div class="chat-send">
+        <input id="messageInput" maxlength="6000" placeholder="اكتب رسالتك..." disabled>
+        <button class="btn" id="sendMessageBtn" onclick="sendMessage()" disabled>إرسال</button>
+      </div>
+    </div>
+  </div>`;
 
- const {data:members,error} = await db.from("conversation_members")
-  .select("conversation_id").eq("user_id",currentUser.id);
+  const {data:members,error} = await db.from("conversation_members")
+    .select("conversation_id").eq("user_id",currentUser.id);
 
- if(error){
-  $("conversationList").innerHTML = messageBox(error.message,"error");
-  return;
- }
+  if(error){
+    $("conversationList").innerHTML = messageBox(error.message,"error");
+    return;
+  }
 
- const ids = [...new Set((members||[]).map(x=>x.conversation_id))];
+  const ids = [...new Set((members||[]).map(x=>x.conversation_id))];
 
- if(!ids.length){
-  $("conversationList").innerHTML = empty("لا توجد محادثات متاحة لحسابك.");
-  return;
- }
+  if(!ids.length){
+    $("conversationList").innerHTML = empty("لا توجد محادثات متاحة لحسابك.");
+    return;
+  }
 
- const {data:convs,error:cError} = await db.from("conversations")
-  .select("id,conversation_type,created_at").in("id",ids);
+  const {data:convs,error:cError} = await db.from("conversations")
+    .select("id,conversation_type,created_at").in("id",ids);
 
- if(cError){
-  $("conversationList").innerHTML = messageBox(cError.message,"error");
-  return;
- }
+  if(cError){
+    $("conversationList").innerHTML = messageBox(cError.message,"error");
+    return;
+  }
 
- $("conversationList").innerHTML = (convs||[]).map(c=>`
-  <div class="chat-item" id="conv-${c.id}" onclick="openConversation('${c.id}')">
-   💬 ${escapeHTML(c.conversation_type || "محادثة")}
-  </div>
- `).join("");
+  $("conversationList").innerHTML = (convs||[]).map(c=>`
+    <div class="chat-item" id="conv-${c.id}" onclick="openConversation('${c.id}')">
+      💬 ${escapeHTML(c.conversation_type || "محادثة")}
+    </div>
+  `).join("");
 }
 
 async function openConversation(id){
- currentConversation = id;
+  currentConversation = id;
 
- document.querySelectorAll(".chat-item").forEach(x=>x.classList.remove("active"));
- $("conv-"+id)?.classList.add("active");
+  document.querySelectorAll(".chat-item").forEach(x=>x.classList.remove("active"));
+  $("conv-"+id)?.classList.add("active");
 
- $("chatTitle").textContent = "المحادثة";
- $("messageInput").disabled = false;
- $("sendMessageBtn").disabled = false;
+  $("chatTitle").textContent = "المحادثة";
+  $("messageInput").disabled = false;
+  $("sendMessageBtn").disabled = false;
 
- await loadMessages();
+  await loadMessages();
 }
 
 async function loadMessages(){
- if(!currentConversation) return;
+  if(!currentConversation) return;
 
- const {data,error} = await db.from("messages")
-  .select("id,sender_id,content,created_at")
-  .eq("conversation_id",currentConversation)
-  .order("created_at",{ascending:true}).limit(100);
+  const {data,error} = await db.from("messages")
+    .select("id,sender_id,content,created_at")
+    .eq("conversation_id",currentConversation)
+    .order("created_at",{ascending:true}).limit(100);
 
- if(error){
-  $("messages").innerHTML = messageBox(error.message,"error");
-  return;
- }
+  if(error){
+    $("messages").innerHTML = messageBox(error.message,"error");
+    return;
+  }
 
- $("messages").innerHTML = (data||[]).map(m=>`
-  <div class="message ${m.sender_id===currentUser.id?"mine":""}">
-   ${escapeHTML(m.content)}
-   <small>${new Date(m.created_at).toLocaleString("ar-EG")}</small>
-  </div>
- `).join("") || `<div class="empty">لا توجد رسائل بعد.</div>`;
+  $("messages").innerHTML = (data||[]).map(m=>`
+    <div class="message ${m.sender_id===currentUser.id?"mine":""}">
+      ${escapeHTML(m.content)}
+      <small>${new Date(m.created_at).toLocaleString("ar-EG")}</small>
+    </div>
+  `).join("") || `<div class="empty">لا توجد رسائل بعد.</div>`;
 
- $("messages").scrollTop = $("messages").scrollHeight;
+  $("messages").scrollTop = $("messages").scrollHeight;
 }
 
 async function sendMessage(){
- const input = $("messageInput");
- const content = input.value.trim();
+  const input = $("messageInput");
+  const content = input.value.trim();
 
- if(!content || !currentConversation) return;
+  if(!content || !currentConversation) return;
 
- if(content.length>6000){
-  alert("الرسالة أطول من 6000 حرف.");
-  return;
- }
+  if(content.length>6000){
+    alert("الرسالة أطول من 6000 حرف.");
+    return;
+  }
 
- $("sendMessageBtn").disabled = true;
+  $("sendMessageBtn").disabled = true;
 
- const {error} = await db.from("messages").insert({
-  sender_id:currentUser.id,
-  conversation_id:currentConversation,
-  content
- });
+  try{
+    const {error} = await db.from("messages").insert({
+      sender_id:currentUser.id,
+      conversation_id:currentConversation,
+      content
+    });
 
- $("sendMessageBtn").disabled = false;
+    if(error) throw error;
 
- if(error){
-  alert("لم يتم إرسال الرسالة: "+error.message);
-  return;
- }
+    input.value = "";
+    await loadMessages();
 
- input.value = "";
- await loadMessages();
+  }catch(error){
+    alert("لم يتم إرسال الرسالة: "+error.message);
+  }finally{
+    $("sendMessageBtn").disabled = false;
+  }
 }
 
 /* الأصدقاء */
 async function friendsPage(){
- $("mainContent").innerHTML = `
- <div class="section-head"><h2>👥 الأصدقاء</h2></div>
- <div class="notice">عرض طلبات الصداقة الموجودة. إرسال الطلبات وقبولها يحتاجان عمليات آمنة مخصصة في قاعدة البيانات.</div>
- <div id="friendList" class="list">${loading()}</div>`;
+  $("mainContent").innerHTML = `
+  <div class="section-head"><h2>👥 الأصدقاء</h2></div>
+  <div class="notice">عرض طلبات الصداقة الموجودة. إرسال الطلبات وقبولها يحتاجان عمليات آمنة مخصصة في قاعدة البيانات.</div>
+  <div id="friendList" class="list">${loading()}</div>`;
 
- const {data,error} = await db.from("friendships").select("*")
-  .or(`requester_id.eq.${currentUser.id},addressee_id.eq.${currentUser.id}`)
-  .order("created_at",{ascending:false});
+  const {data,error} = await db.from("friendships").select("*")
+    .or(`requester_id.eq.${currentUser.id},addressee_id.eq.${currentUser.id}`)
+    .order("created_at",{ascending:false});
 
- if(error){
-  $("friendList").innerHTML = messageBox(error.message,"error");
-  return;
- }
+  if(error){
+    $("friendList").innerHTML = messageBox(error.message,"error");
+    return;
+  }
 
- if(!data?.length){
-  $("friendList").innerHTML = empty("لا توجد طلبات صداقة حالياً.");
-  return;
- }
+  if(!data?.length){
+    $("friendList").innerHTML = empty("لا توجد طلبات صداقة حالياً.");
+    return;
+  }
 
- $("friendList").innerHTML = data.map(f=>`
-  <div class="row-card">
-   <div><h3>طلب صداقة</h3><p>الحالة: ${escapeHTML(f.status)}</p></div>
-   <span class="tag">${f.requester_id===currentUser.id?"أرسلته":"وصلك"}</span>
-  </div>
- `).join("");
+  $("friendList").innerHTML = data.map(f=>`
+    <div class="row-card">
+      <div><h3>طلب صداقة</h3><p>الحالة: ${escapeHTML(f.status)}</p></div>
+      <span class="tag">${f.requester_id===currentUser.id?"أرسلته":"وصلك"}</span>
+    </div>
+  `).join("");
 }
 
 /* الحساب */
 function profilePage(){
- const displayName = profile?.display_name ||
-  currentUser.user_metadata?.display_name ||
-  currentUser.email;
+  const displayName = profile?.display_name ||
+    currentUser.user_metadata?.display_name ||
+    currentUser.email;
 
- $("mainContent").innerHTML = `
- <div class="section-head"><h2>👤 حسابي</h2></div>
- <div class="card">
-  <h3>${escapeHTML(displayName)}</h3>
-  <p>${escapeHTML(currentUser.email)}</p>
-  <p>الصف الدراسي: ${escapeHTML(profile?.grade || currentUser.user_metadata?.grade || "غير محدد")}</p>
-  <p>نوع الحساب: ${isAdmin?"إدارة":"طالب"}</p>
-  <hr>
-  <label>اسم العرض</label>
-  <input id="profileName" value="${escapeHTML(displayName)}">
-  <button class="btn" onclick="saveProfile()">حفظ التعديلات</button>
-  <br><br>
-  <button class="btn danger" onclick="logout()">تسجيل الخروج</button>
- </div>`;
+  $("mainContent").innerHTML = `
+  <div class="section-head"><h2>👤 حسابي</h2></div>
+  <div class="card">
+    <h3>${escapeHTML(displayName)}</h3>
+    <p>${escapeHTML(currentUser.email)}</p>
+    <p>الصف الدراسي: ${escapeHTML(profile?.grade || currentUser.user_metadata?.grade || "غير محدد")}</p>
+    <p>نوع الحساب: ${isAdmin?"إدارة":"طالب"}</p>
+    <hr>
+    <label>اسم العرض</label>
+    <input id="profileName" value="${escapeHTML(displayName)}">
+    <button class="btn" onclick="saveProfile()">حفظ التعديلات</button>
+    <br><br>
+    <button class="btn danger" onclick="logout()">تسجيل الخروج</button>
+  </div>`;
 }
 
 async function saveProfile(){
- const name = $("profileName").value.trim();
+  const name = $("profileName").value.trim();
 
- if(!name){
-  alert("اكتب اسم العرض.");
-  return;
- }
+  if(!name){
+    alert("اكتب اسم العرض.");
+    return;
+  }
 
- const {error} = await db.from("profiles")
-  .update({display_name:name}).eq("id",currentUser.id);
+  const {error} = await db.from("profiles")
+    .update({display_name:name}).eq("id",currentUser.id);
 
- if(error){
-  alert("تعذر الحفظ: "+error.message);
-  return;
- }
+  if(error){
+    alert("تعذر الحفظ: "+error.message);
+    return;
+  }
 
- await loadProfile();
- alert("تم تحديث الاسم.");
- profilePage();
+  await loadProfile();
+  alert("تم تحديث الاسم.");
+  profilePage();
 }
 
 /* الإدارة */
 function adminPage(){
- if(!isAdmin){
-  $("mainContent").innerHTML = messageBox("ليس لديك صلاحية دخول لوحة الإدارة.","error");
-  return;
- }
+  if(!isAdmin){
+    $("mainContent").innerHTML = messageBox("ليس لديك صلاحية دخول لوحة الإدارة.","error");
+    return;
+  }
 
- $("mainContent").innerHTML = `
- <div class="section-head"><h2>🛡️ لوحة الإدارة</h2></div>
+  $("mainContent").innerHTML = `
+  <div class="section-head"><h2>🛡️ لوحة الإدارة</h2></div>
 
- <div class="grid">
-  <div class="card">
-   <div class="card-icon">📚</div>
-   <h3>إدارة الدروس</h3>
-   <p>إضافة الدروس ونشرها تتم من لوحة Supabase حالياً.</p>
-   <button class="btn secondary" onclick="showPage('subjects')">عرض المواد</button>
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">📚</div>
+      <h3>إدارة الدروس</h3>
+      <p>إضافة الدروس ونشرها تتم من لوحة Supabase حالياً.</p>
+      <button class="btn secondary" onclick="showPage('subjects')">عرض المواد</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📝</div>
+      <h3>الامتحانات</h3>
+      <p>إدارة الامتحانات من قاعدة البيانات حالياً.</p>
+      <button class="btn secondary" onclick="showPage('exams')">عرض الامتحانات</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🔔</div>
+      <h3>الإشعارات</h3>
+      <p>عرض الإشعارات الخاصة بحسابك.</p>
+      <button class="btn secondary" onclick="showPage('notifications')">عرض الإشعارات</button>
+    </div>
   </div>
 
-  <div class="card">
-   <div class="card-icon">📝</div>
-   <h3>الامتحانات</h3>
-   <p>إدارة الامتحانات من قاعدة البيانات حالياً.</p>
-   <button class="btn secondary" onclick="showPage('exams')">عرض الامتحانات</button>
-  </div>
-
-  <div class="card">
-   <div class="card-icon">🔔</div>
-   <h3>الإشعارات</h3>
-   <p>عرض الإشعارات الخاصة بحسابك.</p>
-   <button class="btn secondary" onclick="showPage('notifications')">عرض الإشعارات</button>
-  </div>
- </div>
-
- <div class="notice">لوحة الإدارة الكاملة وإدارة المستخدمين والبلاغات والجروبات تحتاج عمليات آمنة مخصصة قبل تفعيلها.</div>`;
+  <div class="notice">لوحة الإدارة الكاملة وإدارة المستخدمين والبلاغات والجروبات تحتاج عمليات آمنة مخصصة قبل تفعيلها.</div>`;
 }
 
 /* مؤقت بومودورو */
 function timerPage(){
- $("mainContent").innerHTML = `
- <div class="card timer">
-  <h2>⏱️ مؤقت المذاكرة</h2>
-  <p class="muted" id="timerModeLabel"></p>
-  <div class="timer-number" id="timerDisplay">${formatTime(timerSeconds)}</div>
-  <div class="progress-track">
-   <div class="progress-fill" id="timerProgress"></div>
-  </div>
-  <br>
-  <button class="btn" id="timerStart" onclick="startTimer()">ابدأ</button>
-  <button class="btn secondary" onclick="pauseTimer()">إيقاف مؤقت</button>
-  <button class="btn purple" onclick="resetTimer()">إعادة</button>
-  <p class="muted">25 دقيقة مذاكرة ثم 5 دقائق راحة.</p>
- </div>`;
+  $("mainContent").innerHTML = `
+  <div class="card timer">
+    <h2>⏱️ مؤقت المذاكرة</h2>
+    <p class="muted" id="timerModeLabel"></p>
+    <div class="timer-number" id="timerDisplay">${formatTime(timerSeconds)}</div>
+    <div class="progress-track">
+      <div class="progress-fill" id="timerProgress"></div>
+    </div>
+    <br>
+    <button class="btn" id="timerStart" onclick="startTimer()">ابدأ</button>
+    <button class="btn secondary" onclick="pauseTimer()">إيقاف مؤقت</button>
+    <button class="btn purple" onclick="resetTimer()">إعادة</button>
+    <p class="muted">25 دقيقة مذاكرة ثم 5 دقائق راحة.</p>
+  </div>`;
 
- updateTimerUI();
+  updateTimerUI();
 }
 
 function formatTime(seconds){
- return String(Math.floor(seconds/60)).padStart(2,"0")+":"+
-  String(seconds%60).padStart(2,"0");
+  return String(Math.floor(seconds/60)).padStart(2,"0")+":"+
+    String(seconds%60).padStart(2,"0");
 }
 
 function updateTimerUI(){
- if(!$("timerDisplay")) return;
+  if(!$("timerDisplay")) return;
 
- $("timerDisplay").textContent = formatTime(timerSeconds);
- $("timerModeLabel").textContent =
-  timerMode==="study"?"وقت المذاكرة":"وقت الراحة";
+  $("timerDisplay").textContent = formatTime(timerSeconds);
+  $("timerModeLabel").textContent =
+    timerMode==="study"?"وقت المذاكرة":"وقت الراحة";
 
- const total = timerMode==="study"?1500:300;
- $("timerProgress").style.width =
-  ((total-timerSeconds)/total*100)+"%";
+  const total = timerMode==="study"?1500:300;
+  $("timerProgress").style.width =
+    ((total-timerSeconds)/total*100)+"%";
 }
 
 function startTimer(){
- if(timerInterval) return;
+  if(timerInterval) return;
 
- $("timerStart").textContent = "يعمل الآن";
+  $("timerStart").textContent = "يعمل الآن";
 
- timerInterval = setInterval(()=>{
-  timerSeconds--;
-  updateTimerUI();
+  timerInterval = setInterval(()=>{
+    timerSeconds--;
+    updateTimerUI();
 
-  if(timerSeconds<=0){
-   pauseTimer();
+    if(timerSeconds<=0){
+      pauseTimer();
 
-   alert(timerMode==="study"
-    ?"انتهت جلسة المذاكرة! خذ راحة 5 دقائق."
-    :"انتهت الراحة! حان وقت المذاكرة.");
+      alert(timerMode==="study"
+        ?"انتهت جلسة المذاكرة! خذ راحة 5 دقائق."
+        :"انتهت الراحة! حان وقت المذاكرة.");
 
-   timerMode = timerMode==="study"?"break":"study";
-   timerSeconds = timerMode==="study"?1500:300;
+      timerMode = timerMode==="study"?"break":"study";
+      timerSeconds = timerMode==="study"?1500:300;
 
-   updateTimerUI();
-   if($("timerStart")) $("timerStart").textContent="ابدأ";
-  }
- },1000);
+      updateTimerUI();
+      if($("timerStart")) $("timerStart").textContent="ابدأ";
+    }
+  },1000);
 }
 
 function pauseTimer(){
- clearInterval(timerInterval);
- timerInterval = null;
- if($("timerStart")) $("timerStart").textContent="استكمال";
+  clearInterval(timerInterval);
+  timerInterval = null;
+  if($("timerStart")) $("timerStart").textContent="استكمال";
 }
 
 function resetTimer(){
- pauseTimer();
- timerMode = "study";
- timerSeconds = 1500;
- updateTimerUI();
- if($("timerStart")) $("timerStart").textContent="ابدأ";
+  pauseTimer();
+  timerMode = "study";
+  timerSeconds = 1500;
+  updateTimerUI();
+  if($("timerStart")) $("timerStart").textContent="ابدأ";
 }
 
 function loading(){
- return `<div class="empty">⏳ جاري التحميل...</div>`;
+  return `<div class="empty">⏳ جاري التحميل...</div>`;
 }
 
 function empty(text){
- return `<div class="empty">${escapeHTML(text)}</div>`;
+  return `<div class="empty">${escapeHTML(text)}</div>`;
 }
 
 /* تسجيل الخروج */
 async function logout(){
- pauseTimer();
- await db.auth.signOut();
+  pauseTimer();
 
- currentUser = null;
- profile = null;
- isAdmin = false;
- currentConversation = null;
- startedUserId = null;
+  try{
+    await db.auth.signOut();
+  }catch(error){
+    console.error(error);
+  }
 
- $("app").classList.add("hidden");
- $("authScreen").classList.remove("hidden");
- $("authMessage").innerHTML = "";
-}
-
-/* استعادة الجلسة */
-db.auth.onAuthStateChange((event,session)=>{
- if(event==="SIGNED_IN" && session?.user){
-  setTimeout(()=>startApp(session.user),0);
- }
-
- if(event==="SIGNED_OUT"){
   currentUser = null;
   profile = null;
   isAdmin = false;
+  currentConversation = null;
   startedUserId = null;
 
   $("app").classList.add("hidden");
   $("authScreen").classList.remove("hidden");
- }
+  $("authMessage").innerHTML = "";
+}
+
+/* استعادة الجلسة ومتابعة حالة الدخول */
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_IN" && session?.user){
+    setTimeout(()=>startApp(session.user),0);
+  }
+
+  if(event==="SIGNED_OUT"){
+    currentUser = null;
+    profile = null;
+    isAdmin = false;
+    startedUserId = null;
+
+    $("app").classList.add("hidden");
+    $("authScreen").classList.remove("hidden");
+  }
 });
+
+/* استعادة الجلسة الموجودة عند فتح الصفحة */
+(async function restoreSession(){
+  try{
+    const {data,error} = await db.auth.getSession();
+    if(error) throw error;
+
+    if(data.session?.user){
+      await startApp(data.session.user);
+    }
+  }catch(error){
+    console.error("Session restore:",error);
+    showAuthMessage("تعذر استعادة الجلسة. حاول تسجيل الدخول مرة أخرى.","error");
+  }
+})();
 </script>
 
 </body>
