@@ -115,7 +115,151 @@ html{background:#07111f}body{background:radial-gradient(ellipse at 12% 0%,#1a294
 @media(max-width:850px){.main{padding:17px 13px 95px}.hero-royal{min-height:250px;padding:25px 22px}.hero-copy{max-width:78%}.hero-art{left:-40px;opacity:.35}.home-shortcuts{gap:10px}.shortcut{padding:13px;grid-template-columns:42px 1fr 14px;gap:0 9px}.shortcut-icon{width:42px;height:42px;font-size:23px}.shortcut b{font-size:13px}.shortcut small{font-size:10px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.chat-shell{grid-template-columns:1fr}.progress-panel{gap:10px;padding:13px}.progress-copy{min-width:85px}}
 @media(max-width:520px){.auth-card{padding:24px 18px}.hero-royal{min-height:260px}.hero-copy{max-width:100%}.hero-art{left:-95px;opacity:.18}.home-shortcuts{grid-template-columns:1fr}.shortcut{min-height:82px}.stats{gap:9px}.stat{padding:13px}.progress-emblem,.progress-medal{font-size:25px}.progress-copy strong{font-size:19px}.focus-card{justify-content:center;text-align:center}.focus-card>div:first-child{width:100%}}
 
+
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:22px}.admin-tile{min-height:135px;padding:22px;border-radius:19px;border:1px solid #b58b4966;display:flex;flex-direction:column;gap:9px;cursor:pointer;background:linear-gradient(145deg,#172943,#0c1728);color:#f4ead5;transition:.2s}.admin-tile:hover{transform:translateY(-4px);border-color:#e2c47e;box-shadow:0 14px 32px #0006}.admin-tile>span{font-size:27px;color:#e8c77c}.admin-tile b{font-size:16px}.chat-head-person{display:flex;align-items:center;gap:12px}.chat-head-person>div{flex:1}.chat-head-person button{margin-right:auto}
+
+/* Final navigation and administration polish */
+.admin-nav-item{background:linear-gradient(105deg,#f8f0df,#fffaf0);color:#7a5a20;border:1px solid #ead7a8;box-shadow:0 5px 16px #a47a2418}
+.admin-nav-item:hover{background:linear-gradient(105deg,#f2e2bd,#fff7e6);color:#684b16}
+.mobile-nav{overflow-x:auto;gap:4px}.mobile-nav button{min-width:58px}
+.chat-person-info{min-width:0;flex:1;text-align:right}.chat-person-info b,.chat-person-info small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chat-avatar{width:43px;height:43px;display:grid;place-items:center;flex-shrink:0;border-radius:15px;background:linear-gradient(135deg,#172941,#8e713d);color:#f7e6bd}.chat-count{background:#f4e8c9;color:#75551e;border-radius:99px;padding:4px 10px;font-weight:900}
+@media(max-width:520px){.mobile-nav button{font-size:9px;min-width:52px}.chat-shell{grid-template-columns:minmax(0,1fr)}.chat-sidebar{max-height:300px}.chat-people{max-height:185px;overflow:auto}.chat-window{min-height:430px}}
+
+/* رحلة البكالوريا: الهوية اللونية الجديدة */
+:root{--bg:#edf2fb;--card:#ffffff;--ink:#14213d;--muted:#697895;--navy:#101a35;--blue:#2864f0;--cyan:#25c4e5;--purple:#6554c8;--gold:#c69a45;--line:#dfe7f3;--shadow:0 12px 35px #101a3514}
+.topbar{background:#101a35;color:#fff;border-bottom:1px solid #263653}
+.topbar .brand,.topbar .top-actions{color:#fff}
+.topbar .icon-btn{background:#1d2d4c;color:#e9d39d;border:1px solid #344766}
+.sidebar{background:#121f3b;border-left:1px solid #263653}
+.sidebar .nav-label{color:#9eacc5}
+.sidebar .nav-item{color:#c4cee0}
+.sidebar .nav-item:hover{background:#1b3158;color:#62d7f1}
+.sidebar .nav-item.active{background:linear-gradient(100deg,#1d3763,#214c70);color:#fff;box-shadow:inset -3px 0 #d6b46c}
+.mobile-nav{background:#101a35;border-top:1px solid #263653}
+.mobile-nav button{color:#bdc9dd}
+.mobile-nav button.active{color:#62d7f1}
+.lesson-advice{margin-top:16px;background:linear-gradient(135deg,#fff9e9,#fffdf7);border:1px solid #ead6a8;border-right:5px solid #c69a45;box-shadow:0 10px 26px #b58b3b12}
+.lesson-advice h3{margin:0 0 8px;color:#87662b}
+.lesson-advice p{margin:0;white-space:pre-wrap;line-height:2;color:#4f4635}
 </style>
+
+<style>
+/* Chat experience refresh: royal purple, midnight navy and restrained gold */
+.chat-fab{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:14px;color:#fff;background:linear-gradient(120deg,#6941c6,#925cf2);font-weight:900;box-shadow:0 8px 22px #7547d43d;border:1px solid #c8a8ff55}
+.chat-fab:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.chat-shell{grid-template-columns:minmax(260px,305px) minmax(0,1fr) 245px!important;background:#0b1223!important;border:1px solid #8c68d866!important;border-radius:25px!important;overflow:hidden}
+.chat-sidebar{background:linear-gradient(180deg,#17152d,#10172a)!important;border-left:1px solid #57417f!important}
+.chat-sidebar-head{border-bottom:1px solid #ffffff12}
+.chat-count{background:linear-gradient(135deg,#d9bd78,#a77d3b)!important;color:#171528!important}
+.chat-search-wrap input{background:#0c1426!important;color:#f6f0ff!important;border:1px solid #453568!important}
+.chat-filter span.active{background:#56389b!important;color:#fff!important}
+.chat-person:hover,.chat-person.active{background:#292044!important;border-color:#9a73e6!important}
+.chat-person-info b{color:#f4edff!important}
+.chat-person-info small{color:#a8a0bc!important}
+.chat-avatar,.avatar,.group-avatar{background:linear-gradient(145deg,#49326f,#26344f)!important;border:1px solid #ad8ae7!important;color:#f1d99a!important}
+.chat-window{background:#0a1222!important}
+.chat-welcome{background:radial-gradient(circle at 50% 20%,#39275e,#10172a 68%)!important;color:#f5edff!important}
+.welcome-emblem,.info-glyph{background:linear-gradient(145deg,#e3c77f,#a67b3e)!important;color:#20172f!important;box-shadow:0 10px 28px #c7a45a33}
+.chat-active-head{background:#15152c!important;border-bottom:1px solid #49366a!important}
+.chat-head-person b{color:#f6efff!important}
+.chat-head-person small{color:#b6a9d0!important}
+.chat-info-toggle{background:#30234e!important;color:#e9d9ff!important}
+.messages{background:radial-gradient(ellipse at top,#211b39,#0a1221 76%)!important}
+.bubble{background:linear-gradient(145deg,#24213a,#1a2236)!important;border:1px solid #57447c!important;color:#f7f1ff!important}
+.bubble.mine{background:linear-gradient(130deg,#56368f,#7650b5)!important;border:1px solid #b59ae6!important;color:#fff!important}
+.bubble-meta{color:#c4b9d8!important}
+.message-sender{font-size:11px;font-weight:900;color:#e3c77f;margin-bottom:6px}
+.message-tools button{background:#30264b!important;color:#e6d6ff!important;border:1px solid #59457c!important}
+.message-tools button.moderate-tool{color:#ffd5dc!important;border-color:#8f4d68!important}
+.chat-compose{background:#11182b!important;border-top:1px solid #49366a!important}
+.chat-compose input{background:#0a1222!important;color:#fff!important;border-color:#554276!important}
+.compose-plus,.send-message{background:linear-gradient(135deg,#e3c77f,#a67b3e)!important;color:#21182c!important}
+.chat-info-panel{background:linear-gradient(180deg,#17152c,#10182a);border-right:1px solid #49366a;color:#f4edff;display:flex;flex-direction:column;min-width:0}
+.info-placeholder{margin:auto;text-align:center;padding:22px;color:#b8abc9;display:grid;justify-items:center;gap:9px}
+.info-placeholder b{color:#f4edff}
+.info-placeholder small{font-size:11px}
+.info-top{text-align:center;padding:24px 12px 18px;border-bottom:1px solid #ffffff14}
+.info-top .info-glyph{width:58px;height:58px;border-radius:19px;display:grid;place-items:center;font-size:25px;margin:0 auto 12px}
+.info-top h3{margin:0;color:#f6edff;font-size:16px}
+.info-top p{margin:5px 0 12px;color:#b9adca;font-size:11px}
+.info-count{font-size:11px;color:#e6ce8f;background:#3a2c4e;border:1px solid #765b9a;border-radius:30px;padding:5px 10px}
+.info-section{padding:16px 13px;overflow:auto}
+.info-section>b{display:block;margin-bottom:12px;color:#e5d2a0;font-size:12px}
+.info-member{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #ffffff10}
+.info-member .avatar{width:35px;height:35px;border-radius:12px;font-size:17px}
+.info-member b,.info-member small{display:block}
+.info-member b{font-size:11px;color:#f4edff}
+.info-member small{font-size:10px;color:#aaa0ba;margin-top:2px}
+.info-foot{margin-top:auto;padding:13px;color:#a79bb9;font-size:10px;line-height:1.8;border-top:1px solid #ffffff12}
+@media(max-width:1050px){.chat-shell{grid-template-columns:270px minmax(0,1fr)!important}.chat-info-panel{display:none}.chat-info-panel.info-open{display:flex;position:fixed;z-index:55;top:80px;bottom:15px;left:15px;width:min(290px,calc(100vw - 30px));border:1px solid #9a73e6;border-radius:18px;box-shadow:0 20px 60px #0009}.chat-shell{position:relative}}
+@media(max-width:760px){.chat-shell{grid-template-columns:1fr!important}.chat-sidebar{border-bottom:1px solid #59437d!important}.chat-window{min-height:490px}.chat-fab{padding:9px 11px}.chat-fab span{display:none}.chat-info-panel.info-open{top:72px}}
+</style>
+
+
+<style>
+.admin-grid{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
+.admin-tile{cursor:pointer;transition:transform .18s,box-shadow .18s}
+.admin-tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px #6e50b31b}
+.item-main{min-width:0;flex:1}.item-main p{overflow-wrap:anywhere}
+.row.wrap{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.permission-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;font-weight:700}
+.permission-row input{width:18px;height:18px;accent-color:#7650c9}
+</style>
+
+
+<style>
+.app.chat-fullscreen .layout{display:block!important;height:calc(100vh - 72px);min-height:calc(100vh - 72px);overflow:hidden}
+.app.chat-fullscreen .sidebar,.app.chat-fullscreen .mobile-nav{display:none!important}
+.app.chat-fullscreen .main{height:100%;max-height:none;min-height:0;padding:0!important;overflow:hidden}
+.app.chat-fullscreen .page-head{display:none!important}
+.app.chat-fullscreen #main>.chat-shell{height:100%!important;min-height:100%!important;max-height:none!important;width:100%;border:0!important;border-radius:0!important;box-shadow:none!important;grid-template-columns:minmax(270px,360px) minmax(0,1fr) 270px!important}
+.app.chat-fullscreen #main>.chat-shell.chat-list-mode{grid-template-columns:minmax(0,1fr)!important}
+.app.chat-fullscreen .chat-list-mode .chat-window,.app.chat-fullscreen .chat-list-mode .chat-info-panel{display:none!important}
+.app.chat-fullscreen .chat-list-mode .chat-sidebar{width:100%;border:0!important}
+.app.chat-fullscreen .chat-list-mode .chat-people{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;padding:12px}
+.app.chat-fullscreen .chat-list-mode .chat-person{min-height:78px;background:#17253a;border:1px solid #35445b;border-radius:15px}
+.app.chat-fullscreen .chat-sidebar{max-height:none!important;height:100%;overflow:auto}
+.app.chat-fullscreen .chat-window{height:100%;min-height:0}
+.app.chat-fullscreen .messages{min-height:0;height:100%;max-height:none}
+.app.chat-fullscreen .chat-info-panel{height:100%;overflow:auto}
+.app.chat-fullscreen .chat-welcome{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.app.chat-fullscreen .chat-conversation-mode .chat-sidebar{display:none}
+.app.chat-fullscreen .chat-conversation-mode #main>.chat-shell{grid-template-columns:minmax(0,1fr)!important}
+.app.chat-fullscreen .chat-conversation-mode .chat-info-panel{display:none!important}
+.app.chat-fullscreen .chat-conversation-mode .chat-info-panel.info-open{display:flex!important;position:fixed;z-index:120;top:72px;bottom:0;right:0;width:290px;box-shadow:0 0 0 100vmax #0008}
+.chat-back-btn{white-space:nowrap;flex:0 0 auto}
+.chat-head-person{display:flex;align-items:center;gap:12px;min-width:0}
+@media(max-width:850px){
+ .app.chat-fullscreen .layout{height:calc(100dvh - 65px);min-height:calc(100dvh - 65px)}
+ .app.chat-fullscreen #main>.chat-shell,.app.chat-fullscreen #main>.chat-shell.chat-list-mode{grid-template-columns:minmax(0,1fr)!important}
+ .app.chat-fullscreen .chat-shell.chat-list-mode .chat-sidebar{display:block;height:100%;max-height:none}
+ .app.chat-fullscreen .chat-shell.chat-list-mode .chat-window{display:none}
+ .app.chat-fullscreen .chat-conversation-mode .chat-sidebar{display:none}
+ .app.chat-fullscreen .chat-conversation-mode .chat-window{display:flex;height:100%;min-height:0}
+ .app.chat-fullscreen .chat-conversation-mode .chat-info-panel{display:none}
+ .app.chat-fullscreen .chat-conversation-mode .chat-info-panel.info-open{display:flex;position:fixed;z-index:120;top:65px;bottom:0;right:0;width:min(290px,85vw);box-shadow:0 0 0 100vmax #0008}
+ .app.chat-fullscreen .chat-conversation-mode .messages{min-height:0}
+}
+.planner-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:18px;align-items:start}
+.planner-clock-card,.planner-stat-card,.planner-task-card{background:linear-gradient(145deg,#111d31,#17253d);color:#f5edda;border:1px solid #b58c4a66;border-radius:22px;padding:22px;box-shadow:0 16px 38px #0003}
+.planner-topline,.planner-controls,.planner-presets,.planner-custom>div{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.planner-topline{justify-content:space-between;color:#d7c18e;font-size:12px}
+.planner-chip{border:1px solid #c5a56666;background:#3a3024;color:#e9d49c;border-radius:30px;padding:6px 12px;font-size:11px}
+.ice-scene{height:135px;display:flex;align-items:center;justify-content:center;position:relative;margin:8px auto 0}
+.ice-cube{width:76px;height:76px;border-radius:22px;background:linear-gradient(145deg,#dff5ffdd,#80b5d5aa 60%,#fff9);border:1px solid #d7f3ff;box-shadow:inset -9px -10px 20px #3c83aa55,0 0 35px #83c8ed55;display:grid;place-items:center;color:#fff;font-size:35px;transition:all 1s}
+.ice-puddle{position:absolute;bottom:10px;width:105px;height:14px;border-radius:50%;background:#70c5e777;filter:blur(5px)}
+.planner-clock-card .timer-face{font-size:clamp(48px,8vw,76px);text-align:center;color:#f4d995;font-weight:900;letter-spacing:3px;font-variant-numeric:tabular-nums;margin:0 0 12px}
+.timer-progress{height:7px;border-radius:10px;background:#ffffff18;overflow:hidden;margin:0 auto 18px;max-width:520px}.timer-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#80c9e9,#e6c77f);transition:width .4s}
+.planner-presets{margin:17px 0}.planner-presets button{background:#253650;border:1px solid #53617a;color:#f2e6c8;border-radius:12px;padding:9px 13px}
+.planner-custom{max-width:430px;margin:18px auto 0;text-align:center;color:#e8d8b2}.planner-custom>div{margin-top:8px}.planner-custom input,.planner-task-form input{min-width:0;background:#0c1729;border:1px solid #4a5870;color:#fff;border-radius:11px;padding:10px}.planner-custom input{width:100px}
+.planner-pomodoro{margin-top:17px;padding:12px;background:#ffffff0b;border-radius:13px;color:#e8dcbf;text-align:center}.planner-pomodoro small{display:block;color:#b6bdc9;margin-top:5px}
+.planner-side{display:grid;gap:13px}.planner-stat-card{padding:17px;display:grid;gap:6px}.planner-stat-card small{color:#e6cb8b}.planner-stat-card strong{font-size:27px;color:#fff;font-variant-numeric:tabular-nums}.planner-stat-card span{font-size:10px;color:#b8c0cc}
+.planner-task-card h3{margin:0}.planner-task-form{display:grid;gap:9px;margin:14px 0}.planner-task-form .row{display:grid;grid-template-columns:1fr 100px;gap:8px}.planner-task-list{display:grid;gap:8px}
+.planner-task{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;background:#ffffff0b;border:1px solid #ffffff12;border-radius:12px}.planner-task label{display:flex;align-items:center;gap:9px;min-width:0}.planner-task label span{min-width:0}.planner-task b,.planner-task small{display:block;overflow-wrap:anywhere}.planner-task b{font-size:12px}.planner-task small{font-size:10px;color:#b8bdc7;margin-top:3px}.planner-task input{accent-color:#d8b66e}.planner-task>button{background:transparent;color:#e7c985;font-size:20px}.planner-task.done b{text-decoration:line-through;opacity:.55}
+@media(max-width:900px){.planner-grid{grid-template-columns:1fr}.planner-side{grid-template-columns:repeat(2,minmax(0,1fr))}.planner-task-card{grid-column:1/-1}}
+@media(max-width:560px){.planner-side{grid-template-columns:1fr}.planner-clock-card{padding:15px}.planner-controls .btn{flex:1}.planner-custom>div{gap:6px}}
+</style>
+
 </head>
 <body>
 <div id="auth" class="auth-wrap">
@@ -147,7 +291,7 @@ html{background:#07111f}body{background:radial-gradient(ellipse at 12% 0%,#1a294
 <div id="app" class="app hidden">
  <header class="topbar">
   <div class="brand"><div class="brand-mark">✦</div><span>رحلة البكالوريا</span></div>
-  <div class="top-actions"><button class="icon-btn" title="الإشعارات" onclick="openPage('notifications')">♢</button><button class="icon-btn" title="الملف الشخصي" onclick="openPage('profile')" id="topAvatar">👤</button><button class="btn btn-soft" onclick="logout()">خروج</button></div>
+  <div class="top-actions"><button class="chat-fab" title="فتح الدردشة" onclick="openPage('chat')">✉ <span>الدردشة</span></button><button class="icon-btn" title="الإشعارات" onclick="openPage('notifications')">♢</button><button class="icon-btn" title="الملف الشخصي" onclick="openPage('profile')" id="topAvatar">👤</button><button class="btn btn-soft" onclick="logout()">خروج</button></div>
  </header>
  <div class="layout">
   <aside class="sidebar">
@@ -156,6 +300,7 @@ html{background:#07111f}body{background:radial-gradient(ellipse at 12% 0%,#1a294
    <button class="nav-item" data-page="subjects" onclick="openPage('subjects')"><span class="ico">▦</span>المواد الدراسية</button>
    <button class="nav-item" data-page="exams" onclick="openPage('exams')"><span class="ico">✎</span>الامتحانات</button>
    <button class="nav-item" data-page="progress" onclick="openPage('progress')"><span class="ico">◔</span>إنجازاتي</button>
+   <button class="nav-item" data-page="planner" onclick="openPage('planner')"><span class="ico">◷</span>تنظيم الوقت</button>
    <div class="nav-label">المجتمع</div>
    <button class="nav-item" data-page="chat" onclick="openPage('chat')"><span class="ico">▤</span>الدردشة</button>
    <button class="nav-item" data-page="groups" onclick="openPage('groups')"><span class="ico">♧</span>المجموعات</button>
@@ -164,7 +309,7 @@ html{background:#07111f}body{background:radial-gradient(ellipse at 12% 0%,#1a294
    <div class="nav-label">حسابي</div>
    <button class="nav-item" data-page="profile" onclick="openPage('profile')"><span class="ico">◉</span>الملف الشخصي</button>
    <button class="nav-item" data-page="settings" onclick="openPage('settings')"><span class="ico">⚙</span>الإعدادات</button>
-   <div id="adminNav" class="hidden"><div class="nav-label">الإدارة</div><button class="nav-item" data-page="admin" onclick="openPage('admin')"><span class="ico">▣</span>لوحة الإدارة</button></div>
+   <div id="adminNav"><div class="nav-label">مركز التحكم</div><button class="nav-item admin-nav-item" data-page="admin" onclick="openPage('admin')"><span class="ico">▣</span>لوحة الإدارة</button></div>
   </aside>
   <main class="main" id="main"></main>
  </div>
@@ -173,7 +318,7 @@ html{background:#07111f}body{background:radial-gradient(ellipse at 12% 0%,#1a294
   <button data-page="subjects" onclick="openPage('subjects')"><span>▦</span>المواد</button>
   <button data-page="chat" onclick="openPage('chat')"><span>▤</span>الدردشة</button>
   <button data-page="groups" onclick="openPage('groups')"><span>♧</span>المجموعات</button>
-  <button data-page="profile" onclick="openPage('profile')"><span>◉</span>حسابي</button>
+  <button data-page="profile" onclick="openPage('profile')"><span>◉</span>حسابي</button><button data-page="admin" onclick="openPage('admin')"><span>▣</span>الإدارة</button>
  </nav>
 </div>
 <div id="modalRoot"></div><div id="toastRoot"></div>
@@ -181,7 +326,7 @@ html{background:#07111f}body{background:radial-gradient(ellipse at 12% 0%,#1a294
 const SUPABASE_URL='https://bsyodnlrbidwpdkfzxan.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_uCBhXMA5C3g9Qd2KheFsXQ_h15imKUa';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let user=null, profile=null, adminRole=null, currentPage='home', currentConversation=null, chatChannel=null, presenceChannel=null, currentGroup=null, examCache=[], currentReplyTo=null, messageCache=[];
+let user=null, profile=null, adminRole=null, adminRoleError=null, currentPage='home', currentConversation=null, chatChannel=null, presenceChannel=null, chatPollTimer=null, currentGroup=null, examCache=[], currentReplyTo=null, messageCache=[];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const palette=['linear-gradient(135deg,#101a35,#263b65)','linear-gradient(135deg,#172544,#9a7434)','linear-gradient(135deg,#26334e,#6f7890)','linear-gradient(135deg,#3a2e25,#b58a48)'];
@@ -195,20 +340,38 @@ $('signupForm').addEventListener('submit',e=>{e.preventDefault();busy($('signupB
 async function resendConfirmation(){let email=$('loginEmail').value.trim();if(!email){toast('اكتب بريدك الإلكتروني أولًا في خانة تسجيل الدخول.',true);return}let {error}=await db.auth.resend({type:'signup',email,options:{emailRedirectTo:location.origin+location.pathname}});if(error){toast(friendlyAuthError(error.message),true);return}toast('تم طلب إعادة إرسال رسالة التأكيد. افحص البريد الوارد والرسائل غير المرغوب فيها.')}
 async function resetPassword(){let email=$('loginEmail').value.trim();if(!email){toast('اكتب بريدك الإلكتروني أولًا في خانة تسجيل الدخول.',true);return}let {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error){toast(friendlyAuthError(error.message),true);return}toast('لو البريد مسجل، هتوصلك رسالة لاستعادة كلمة المرور.')}
 
-async function logout(){if(chatChannel)await db.removeChannel(chatChannel);if(presenceChannel)await db.removeChannel(presenceChannel);await db.auth.signOut();user=null;profile=null;adminRole=null;$('app').classList.add('hidden');$('auth').classList.remove('hidden');showAuth('login')}
+async function logout(){if(chatPollTimer){clearInterval(chatPollTimer);chatPollTimer=null}if(chatChannel)await db.removeChannel(chatChannel);if(presenceChannel)await db.removeChannel(presenceChannel);await db.auth.signOut();user=null;profile=null;adminRole=null;$('app').classList.add('hidden');$('auth').classList.remove('hidden');showAuth('login')}
 async function boot(){let {data:{user:u}}=await db.auth.getUser();if(!u){$('app').classList.add('hidden');$('auth').classList.remove('hidden');return}user=u;$('auth').classList.add('hidden');$('app').classList.remove('hidden');await loadProfile();await loadRole();await startPresence();openPage('home')}
 async function loadProfile(){let {data,error}=await db.from('profiles').select('id,display_name,grade,avatar_id,avatar_url,is_suspended,online_visibility').eq('id',user.id).maybeSingle();if(error)console.warn(error);profile=data||{id:user.id,display_name:user.user_metadata?.display_name||'طالب',grade:user.user_metadata?.grade||''};if(profile.is_suspended){await db.auth.signOut();throw new Error('الحساب موقوف. تواصل مع الإدارة.')}$('topAvatar').innerHTML=avatar(profile.avatar_id)}
-async function loadRole(){let {data,error}=await db.rpc('get_my_admin_role');if(!error){adminRole=data;$('adminNav').classList.toggle('hidden',!data)}}
+function normalizeRole(data){let v=Array.isArray(data)?data[0]:data;if(v&&typeof v==='object')v=v.role??v.get_my_admin_role??v.admin_role??null;let role=String(v??'').toLowerCase().trim();return ['owner','moderator'].includes(role)?role:null}
+async function loadRole(){
+ adminRole=null;adminRoleError=null;
+ try{
+  let {data,error}=await db.rpc('get_my_admin_role');
+  if(!error)adminRole=normalizeRole(data); else adminRoleError=error.message;
+  if(!adminRole){
+   const own=await db.from('admin_roles').select('role').eq('user_id',user.id).maybeSingle();
+   if(!own.error&&own.data)adminRole=normalizeRole(own.data.role);
+   else if(own.error&&!adminRoleError)adminRoleError=own.error.message;
+  }
+ }catch(e){adminRoleError=e.message||'تعذر التحقق من صلاحيات الإدارة'}
+ $('adminNav').classList.remove('hidden');
+}
 function avatar(id){let n=Number(String(id||'avatar-001').split('-')[1])||1;let skin=['#f3c9a8','#dba77e','#b97958','#f0c5a0'][(n-1)%4],hair=['#171923','#493326','#7b4a2b','#252b3b'][(n-1)%4],shirt=['#c7a15a','#263653','#8a94a8','#6b536e'][(n-1)%4];let style=n%2;return `<svg class="cartoon-avatar" viewBox="0 0 64 64" role="img" aria-label="شخصية كرتونية"><defs><linearGradient id="av${n}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8e7c2"/><stop offset="1" stop-color="#b58b48"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="url(#av${n})"/><path d="M9 64c2-13 11-20 23-20s21 7 23 20" fill="${shirt}"/><ellipse cx="32" cy="29" rx="16" ry="19" fill="${skin}"/><path d="M16 29c-2-15 5-23 17-23 12 0 19 8 16 23l-4-9c-7 2-15 0-22-4-1 5-3 9-7 13" fill="${hair}"/><circle cx="26" cy="30" r="1.7" fill="#24212a"/><circle cx="38" cy="30" r="1.7" fill="#24212a"/><path d="M27 38q5 4 10 0" fill="none" stroke="#995c4c" stroke-width="1.8" stroke-linecap="round"/><path d="M22 48l10 7 10-7" fill="none" stroke="#f4e4c5" stroke-width="2"/>${style?'<path d="M18 20q14-17 29-2" fill="none" stroke="#d7b66e" stroke-width="3"/>':''}</svg>`}
 async function startPresence(){try{let vis=profile?.online_visibility||'friends';presenceChannel=db.channel('presence-'+user.id,{config:{presence:{key:user.id}}});presenceChannel.on('presence',{event:'sync'},()=>{}).subscribe(async status=>{if(status==='SUBSCRIBED')await presenceChannel.track({online_at:new Date().toISOString(),visibility:vis})})}catch(e){console.warn('Presence unavailable',e)}}
-function openPage(page){currentPage=page;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let fn=pages[page]||pages.home;fn()}
-const pages={home:renderHome,subjects:renderSubjects,exams:renderExams,progress:renderProgress,chat:renderChat,groups:renderGroups,friends:renderFriends,students:renderStudents,profile:renderProfile,settings:renderSettings,notifications:renderNotifications,admin:renderAdmin};
+function openPage(page){
+ currentPage=page;
+ $('app').classList.toggle('chat-fullscreen',page==='chat');
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ let fn=pages[page]||pages.home;fn();
+}
+const pages={home:renderHome,subjects:renderSubjects,exams:renderExams,progress:renderProgress,planner:renderPlanner,chat:renderChat,groups:renderGroups,friends:renderFriends,students:renderStudents,profile:renderProfile,settings:renderSettings,notifications:renderNotifications,admin:renderAdmin};
 function head(title,sub,action=''){return `<div class="page-head"><div><h1>${title}</h1><p>${sub||''}</p></div>${action}</div>`}
 function loading(){return '<div class="empty"><span class="loader" style="border-color:#d8e2ff;border-top-color:#3568f5"></span><p>جاري تحميل البيانات...</p></div>'}
 async function renderHome(){ $('main').innerHTML=loading();let [{data:subjects},{data:progress}] = await Promise.all([db.from('subjects').select('id,name,code').order('name').limit(8),db.rpc('get_my_learning_progress')]);let p=progress||{};let count=Array.isArray(subjects)?subjects.length:0;$('main').innerHTML=`<section class="hero"><div><h2>أهلاً ${esc(profile?.display_name||'بك')} 👋</h2><p>كل خطوة صغيرة بتقربك من هدفك. مستعد تكمل رحلتك؟</p><div class="row" style="margin-top:18px"><span class="pill" style="background:#ffffff26;color:white">${esc(profile?.grade||'طالب رحلة البكالوريا')}</span></div></div><button class="btn" onclick="openPage('subjects')">ابدأ المذاكرة ←</button></section><div class="grid stats"><div class="stat"><div class="stat-ico" style="background:#eaf0ff">📚</div><div><strong>${count}</strong><small>مواد متاحة</small></div></div><div class="stat"><div class="stat-ico" style="background:#e6fbf5">✓</div><div><strong>${p.completed_lessons||0}</strong><small>دروس مكتملة</small></div></div><div class="stat"><div class="stat-ico" style="background:#fff3e6">🎯</div><div><strong>${p.total_lessons||0}</strong><small>إجمالي الدروس</small></div></div><div class="stat"><div class="stat-ico" style="background:#f3edff">🏆</div><div><strong>${p.total_lessons?Math.round((p.completed_lessons||0)/p.total_lessons*100):0}%</strong><small>نسبة الإنجاز</small></div></div></div><div class="section-title"><h2>المواد الدراسية</h2><button class="text-btn" onclick="openPage('subjects')">عرض الكل</button></div><div class="grid subject-grid">${(subjects||[]).map((s,i)=>`<div class="subject" style="background:${palette[i%palette.length]}" onclick="openSubject('${s.id}','${esc(s.name)}')"><div class="symbol">${icons[i%icons.length]}</div><h3>${esc(s.name)}</h3><small>اضغط لعرض الدروس والموارد</small></div>`).join('')||'<div class="empty">لا توجد مواد مضافة حتى الآن.</div>'}</div><div class="section-title"><h2>مساحة التركيز</h2></div><div class="card"><h3 style="margin-top:0">مؤقت المذاكرة 25 / 5</h3><div id="timer" style="font-size:42px;font-weight:900;text-align:center;margin:10px">25:00</div><div class="row" style="justify-content:center"><button class="btn btn-primary" onclick="timerStart()">ابدأ</button><button class="btn btn-soft" onclick="timerReset()">إعادة</button></div></div>`}
 async function renderSubjects(){ $('main').innerHTML=loading();let {data,error}=await db.from('subjects').select('id,name,code').order('name');if(error){$('main').innerHTML=`${head('المواد الدراسية','تعذر تحميل المواد')}<div class="empty">${esc(error.message)}</div>`;return}$('main').innerHTML=head('المواد الدراسية','اختر المادة لعرض الدروس والموارد')+`<div class="grid subject-grid">${(data||[]).map((s,i)=>`<div class="subject" style="background:${palette[i%palette.length]}" onclick="openSubject('${s.id}','${esc(s.name)}')"><div class="symbol">${icons[i%icons.length]}</div><h3>${esc(s.name)}</h3><small>عرض محتوى المادة ←</small></div>`).join('')||'<div class="empty">لا توجد مواد متاحة حاليًا.</div>'}</div>`}
 async function openSubject(id,name){$('main').innerHTML=loading();let {data,error}=await db.from('lessons').select('id,title,description,lesson_order,is_published').eq('subject_id',id).eq('is_published',true).order('lesson_order');if(error){toast(error.message,true);return}$('main').innerHTML=head(esc(name),'الدروس المتاحة في المادة',`<button class="btn btn-soft" onclick="openPage('subjects')">رجوع للمواد</button>`)+`<div class="list">${(data||[]).map((l,i)=>`<div class="list-item"><div><h3>${i+1}. ${esc(l.title)}</h3><p>${esc(l.description||'درس من المنهج الدراسي')}</p></div><button class="btn btn-primary" onclick="openLesson('${l.id}')">افتح الدرس</button></div>`).join('')||'<div class="empty">لا توجد دروس منشورة في هذه المادة بعد.</div>'}</div>`}
-async function openLesson(id){let [{data:l,error},{data:r}]=await Promise.all([db.from('lessons').select('id,title,content,description,subject_id').eq('id',id).single(),db.from('resources').select('id,title,resource_type,external_url').eq('lesson_id',id)]);if(error){toast(error.message,true);return}let {data:done}=await db.from('progress').select('completed').eq('student_id',user.id).eq('lesson_id',id).maybeSingle();$('main').innerHTML=head(esc(l.title),'محتوى الدرس')+`<article class="card" style="line-height:2.1;white-space:pre-wrap">${esc(l.content||l.description||'لم تتم إضافة محتوى لهذا الدرس بعد.')}</article><div class="section-title"><h2>المرفقات والموارد</h2></div><div class="list">${(r||[]).map(x=>`<div class="list-item"><b>${esc(x.title)}</b><a class="btn btn-soft" href="${safeUrl(x.external_url)}" target="_blank" rel="noopener">فتح المورد</a></div>`).join('')||'<div class="empty">لا توجد موارد مرفقة.</div>'}</div><button class="btn btn-primary" style="margin-top:18px" onclick="completeLesson('${id}')">${done?.completed?'تم إنجاز الدرس ✓':'تحديد الدرس كمكتمل'}</button>`}
+async function openLesson(id){let [{data:l,error},{data:r}]=await Promise.all([db.from('lessons').select('id,title,content,description,advice,subject_id').eq('id',id).single(),db.from('resources').select('id,title,resource_type,external_url').eq('lesson_id',id)]);if(error){toast(error.message,true);return}let {data:done}=await db.from('progress').select('completed').eq('student_id',user.id).eq('lesson_id',id).maybeSingle();$('main').innerHTML=head(esc(l.title),'محتوى الدرس')+`<article class="card" style="line-height:2.1;white-space:pre-wrap"><h3 style="margin-top:0;color:var(--blue)">📖 شرح الدرس</h3>${esc(l.content||l.description||'لم تتم إضافة محتوى لهذا الدرس بعد.')}</article>${l.advice?`<section class="card lesson-advice"><h3>💡 نصيحة الدرس</h3><p>${esc(l.advice)}</p></section>`:''}<div class="section-title"><h2>المرفقات والموارد</h2></div><div class="list">${(r||[]).map(x=>`<div class="list-item"><b>${esc(x.title)}</b><a class="btn btn-soft" href="${safeUrl(x.external_url)}" target="_blank" rel="noopener">فتح المورد</a></div>`).join('')||'<div class="empty">لا توجد موارد مرفقة.</div>'}</div><button class="btn btn-primary" style="margin-top:18px" onclick="completeLesson('${id}')">${done?.completed?'تم إنجاز الدرس ✓':'تحديد الدرس كمكتمل'}</button>`}
 function safeUrl(u){try{let x=new URL(u);return ['https:','http:'].includes(x.protocol)?esc(x.href):'#'}catch{return '#'}}
 async function completeLesson(id){let {error}=await db.from('progress').upsert({student_id:user.id,lesson_id:id,completed:true,updated_at:new Date().toISOString()},{onConflict:'student_id,lesson_id'});if(error){toast('تعذر حفظ التقدم: '+error.message,true);return}toast('تم تسجيل إنجاز الدرس ✓');renderProgress()}
 async function renderProgress(){ $('main').innerHTML=loading();let [{data:p,error},{data:rows}]=await Promise.all([db.rpc('get_my_learning_progress'),db.from('progress').select('lesson_id,completed,updated_at').eq('student_id',user.id).eq('completed',true).order('updated_at',{ascending:false}).limit(20)]);if(error){$('main').innerHTML=head('إنجازاتي','متابعة تقدمك')+`<div class="empty">${esc(error.message)}</div>`;return}$('main').innerHTML=head('إنجازاتي','كل خطوة بتفرق')+`<div class="grid stats"><div class="stat"><div class="stat-ico">✓</div><div><strong>${p?.completed_lessons||0}</strong><small>دروس مكتملة</small></div></div><div class="stat"><div class="stat-ico">📚</div><div><strong>${p?.total_lessons||0}</strong><small>إجمالي الدروس المنشورة</small></div></div></div><div class="card"><h3>نسبة التقدم</h3><div class="track"><i style="width:${p?.total_lessons?Math.min(100,(p.completed_lessons||0)/p.total_lessons*100):0}%"></i></div><p class="muted">${p?.total_lessons?Math.round((p.completed_lessons||0)/p.total_lessons*100):0}% من الدروس</p></div><div class="section-title"><h2>آخر الدروس المكتملة</h2></div><div class="list">${(rows||[]).map(x=>`<div class="list-item"><span>✓ درس مكتمل</span><small class="muted">${new Date(x.updated_at).toLocaleDateString('ar-EG')}</small></div>`).join('')||'<div class="empty">لسه مفيش دروس مكتملة. ابدأ أول درس!</div>'}</div>`}
@@ -224,7 +387,7 @@ async function renderChat(){
    db.from('conversations').select('id,conversation_type,created_at').in('id',ids),
    db.from('groups').select('id,name,conversation_id').in('conversation_id',ids),
    db.from('conversation_members').select('conversation_id,user_id').in('conversation_id',ids),
-   db.from('messages').select('id,conversation_id,sender_id,content,created_at,is_deleted').in('conversation_id',ids).order('created_at',{ascending:false}).limit(250)
+   db.from('messages').select('id,conversation_id,sender_id,content,created_at').in('conversation_id',ids).order('created_at',{ascending:false}).limit(250)
   ]);
   if(cr.error||mr.error){$('main').innerHTML=head('الدردشة','تعذر تحميل المحادثات')+`<div class="empty">${esc(cr.error?.message||mr.error?.message||'حدث خطأ')}</div>`;return}
   convs=cr.data||[];groups=gr.data||[];memberRows=mr.data||[];
@@ -234,27 +397,104 @@ async function renderChat(){
  }
  window.myConvs=convs;window.myGroups=groups;window.chatProfiles=profiles;window.chatMembers=memberRows;
  let ordered=[...convs].sort((a,b)=>new Date(lastMessages[b.id]?.created_at||b.created_at)-new Date(lastMessages[a.id]?.created_at||a.created_at));
- let cards=ordered.map(c=>{let g=groups.find(x=>x.conversation_id===c.id),other=memberRows.find(x=>x.conversation_id===c.id&&x.user_id!==user.id),person=other?profiles[other.user_id]:null,m=lastMessages[c.id];let title=g?.name||person?.display_name||'محادثة خاصة';let preview=!m?'ابدأ محادثة جديدة':m.is_deleted?'تم حذف الرسالة':m.sender_id===user.id?'أنت: '+m.content:m.content;return `<button class="chat-person" data-search="${esc(title.toLowerCase())}" data-conv="${c.id}" onclick="openConversation('${c.id}')"><span class="chat-avatar">${g?'<span class="group-avatar">✧</span>':avatar(person?.avatar_id)}</span><span class="chat-person-info"><b>${esc(title)}</b><small>${esc(preview.slice(0,58))}</small></span><span class="chat-preview-time">${m?new Date(m.created_at).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}):''}</span></button>`}).join('');
- $('main').innerHTML=head('الدردشة','مساحة تجمعك بأصدقائك وزملائك',`<button class="btn btn-soft" onclick="openPage('friends')">إدارة الأصدقاء</button>`)+`<section class="chat-shell"><aside class="chat-sidebar"><div class="chat-sidebar-head"><div><b>رسائلك</b><small>كل محادثاتك في مكان واحد</small></div><span class="chat-count">${convs.length}</span></div><div class="chat-search-wrap"><span>⌕</span><input placeholder="ابحث عن محادثة أو صديق..." oninput="filterChats(this.value)"></div><div class="chat-filter"><span class="active">الكل</span><span onclick="openPage('friends')">الأصدقاء</span><span onclick="openPage('groups')">المجموعات</span></div><div id="chatPeople" class="chat-people">${cards||'<div class="empty chat-empty">لا توجد محادثات حتى الآن. أضف صديقًا وابدأ أول محادثة.</div>'}</div></aside><section class="chat-window"><div id="chatHead" class="chat-welcome"><div class="welcome-emblem">✦</div><h2>مساحتك للتواصل</h2><p>اختار محادثة من القائمة وابدأ كلامك.</p><button class="btn btn-primary" onclick="openPage('friends')">عرض الأصدقاء</button></div><div class="messages hidden" id="messages"></div><div id="replyPreview" class="reply-preview hidden"></div><form class="chat-compose" id="sendForm"><button type="button" class="compose-plus" title="إلغاء الرد" onclick="clearReply()">↶</button><input id="messageInput" placeholder="اكتب رسالة..." maxlength="4000" disabled><button class="send-message" disabled id="sendBtn" title="إرسال">➤</button></form></section></section>`;
+ let cards=ordered.map(c=>{let g=groups.find(x=>x.conversation_id===c.id),other=memberRows.find(x=>x.conversation_id===c.id&&x.user_id!==user.id),person=other?profiles[other.user_id]:null,m=lastMessages[c.id];let title=g?.name||person?.display_name||'محادثة خاصة';let preview=!m?'ابدأ محادثة جديدة':m.sender_id===user.id?'أنت: '+m.content:m.content;return `<button class="chat-person" data-search="${esc(title.toLowerCase())}" data-conv="${c.id}" onclick="openConversation('${c.id}')"><span class="chat-avatar">${g?'<span class="group-avatar">✧</span>':avatar(person?.avatar_id)}</span><span class="chat-person-info"><b>${esc(title)}</b><small>${esc(preview.slice(0,58))}</small></span><span class="chat-preview-time">${m?new Date(m.created_at).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}):''}</span></button>`}).join('');
+ $('main').innerHTML=head('الدردشة','مساحة تجمعك بأصدقائك وزملائك',`<button class="btn btn-soft" onclick="renderChat()">تحديث المحادثات ↻</button> <button class="btn btn-soft" onclick="openPage('friends')">إدارة الأصدقاء</button>`)+`<section class="chat-shell chat-list-mode"><aside class="chat-sidebar"><div class="chat-sidebar-head"><div><b>رسائلك</b><small>كل محادثاتك في مكان واحد</small></div><span class="chat-count">${convs.length}</span></div><div class="chat-search-wrap"><span>⌕</span><input placeholder="ابحث عن محادثة أو صديق..." oninput="filterChats(this.value)"></div><div class="chat-filter"><span class="active">الكل</span><span onclick="openPage('friends')">الأصدقاء</span><span onclick="openPage('groups')">المجموعات</span></div><div id="chatPeople" class="chat-people">${cards||'<div class="empty chat-empty">لا توجد محادثات حتى الآن. أضف صديقًا وابدأ أول محادثة.</div>'}</div></aside><section class="chat-window"><div id="chatHead" class="chat-welcome"><div class="welcome-emblem">✦</div><h2>مساحتك للتواصل</h2><p>اختار محادثة من القائمة وابدأ كلامك.</p><button class="btn btn-primary" onclick="openPage('friends')">عرض الأصدقاء</button></div><div class="messages hidden" id="messages"></div><div id="replyPreview" class="reply-preview hidden"></div><form class="chat-compose" id="sendForm"><button type="button" class="compose-plus" title="إلغاء الرد" onclick="clearReply()">↶</button><input id="messageInput" placeholder="اكتب رسالة..." maxlength="4000" disabled><button class="send-message" disabled id="sendBtn" title="إرسال">➤</button></form></section><aside class="chat-info-panel" id="chatInfo"><div class="info-placeholder"><div class="info-glyph">✧</div><b>تفاصيل المحادثة</b><small>اختار محادثة لعرض بياناتها</small></div></aside></section>`;
  $('sendForm').onsubmit=async e=>{e.preventDefault();await sendMessage()};
 }
 function filterChats(v){document.querySelectorAll('#chatPeople .chat-person').forEach(x=>x.classList.toggle('hidden',!x.dataset.search.includes(v.trim().toLowerCase())))}
 async function openConversation(id){
- currentConversation=id;currentReplyTo=null;let g=(window.myGroups||[]).find(x=>x.conversation_id===id),other=(window.chatMembers||[]).find(x=>x.conversation_id===id&&x.user_id!==user.id),person=other?(window.chatProfiles||{})[other.user_id]:null;
+ currentConversation=id;currentReplyTo=null;
+ document.querySelector('.chat-shell')?.classList.remove('chat-list-mode');document.querySelector('.chat-shell')?.classList.add('chat-conversation-mode');
+ let g=(window.myGroups||[]).find(x=>x.conversation_id===id),other=(window.chatMembers||[]).find(x=>x.conversation_id===id&&x.user_id!==user.id),person=other?(window.chatProfiles||{})[other.user_id]:null;
  document.querySelectorAll('.chat-person').forEach(x=>x.classList.toggle('active',x.dataset.conv===id));
- $('messages').classList.remove('hidden');$('chatHead').className='chat-active-head';$('chatHead').innerHTML=`<div class="chat-head-person">${g?'<span class="group-avatar large">♧</span>':avatar(person?.avatar_id)}<div><b>${esc(g?.name||person?.display_name||'محادثة خاصة')}</b><small>${g?'مجموعة طلابية':'محادثة خاصة'}</small></div><span class="chat-head-actions">⋯</span></div>`;
- $('messageInput').disabled=false;$('sendBtn').disabled=false;clearReply();await loadMessages();
- if(chatChannel)await db.removeChannel(chatChannel);
- chatChannel=db.channel('messages-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+id},payload=>appendMessage(payload.new)).on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages',filter:'conversation_id=eq.'+id},()=>loadMessages()).subscribe();
+ $('messages').classList.remove('hidden');$('chatHead').className='chat-active-head';
+ $('chatHead').innerHTML=`<div class="chat-head-person"><button class="btn btn-soft chat-back-btn" onclick="backToConversations()">← المحادثات</button>${g?'<span class="group-avatar large">♧</span>':avatar(person?.avatar_id)}<div><b>${esc(g?.name||person?.display_name||'محادثة خاصة')}</b><small>${g?'مجموعة طلابية':'محادثة خاصة'}</small></div><div class="row"><button class="btn btn-soft chat-info-toggle" onclick="toggleChatInfo()">ⓘ التفاصيل</button><button class="btn btn-soft" onclick="loadMessages()">تحديث ↻</button></div></div>`;
+ $('messageInput').disabled=false;$('sendBtn').disabled=false;clearReply();
+ renderChatInfo(id,g,person);
+ await loadMessages();
+ if(chatChannel){await db.removeChannel(chatChannel);chatChannel=null;}
+ if(chatPollTimer){clearInterval(chatPollTimer);chatPollTimer=null;}
+ chatChannel=db.channel('messages-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+id},payload=>{if(currentConversation===id)appendMessage(payload.new)}).subscribe(status=>{
+  if(['CHANNEL_ERROR','TIMED_OUT','CLOSED'].includes(status))console.warn('Realtime unavailable; polling remains active:',status);
+ });
+ // Polling keeps the chat usable even if Realtime publication is not enabled.
+ chatPollTimer=setInterval(()=>{if(currentConversation===id&&document.visibilityState!=='hidden')loadMessages(true)},4500);
 }
-async function loadMessages(){let {data,error}=await db.from('messages').select('id,sender_id,content,created_at,edited_at,is_deleted,reply_to_id').eq('conversation_id',currentConversation).order('created_at',{ascending:true}).limit(150);if(error){$('messages').innerHTML=`<div class="empty">${esc(error.message)}</div>`;return}messageCache=data||[];let byId=Object.fromEntries(messageCache.map(m=>[m.id,m]));$('messages').innerHTML=messageCache.map(m=>messageHtml(m,byId)).join('')||'<div class="empty">ابدأ المحادثة برسالة لطيفة.</div>';$('messages').scrollTop=$('messages').scrollHeight}
-function messageHtml(m,byId={}){let mine=m.sender_id===user.id,parent=m.reply_to_id?byId[m.reply_to_id]:null;let quote=parent?`<div class="quoted-message">${esc(parent.is_deleted?'رسالة محذوفة':parent.content.slice(0,110))}</div>`:'';return `<article class="message-row ${mine?'mine':''}" data-id="${m.id}"><div class="bubble ${mine?'mine':''}">${quote}<div class="bubble-text">${m.is_deleted?'تم حذف هذه الرسالة':esc(m.content)}</div><div class="bubble-meta">${m.edited_at?'معدّلة · ':''}${new Date(m.created_at).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</div><div class="message-tools"><button onclick="replyMessage('${m.id}')">رد</button>${mine&&!m.is_deleted?`<button onclick="editMessage('${m.id}','${encodeURIComponent(m.content)}')">تعديل</button><button onclick="deleteMessage('${m.id}')">حذف</button>`:''}</div></div></article>`}
+
+
+function backToConversations(){
+ currentConversation=null;currentReplyTo=null;messageCache=[];
+ if(chatPollTimer){clearInterval(chatPollTimer);chatPollTimer=null}
+ if(chatChannel){db.removeChannel(chatChannel);chatChannel=null}
+ document.querySelector('.chat-shell')?.classList.remove('chat-conversation-mode');
+ document.querySelector('.chat-shell')?.classList.add('chat-list-mode');
+ $('chatHead').className='chat-welcome';
+ $('chatHead').innerHTML=`<div class="welcome-emblem">✦</div><h2>كل محادثاتك في مكان واحد</h2><p>اختار محادثة لفتحها بملء الشاشة.</p><button class="btn btn-primary" onclick="openPage('friends')">عرض الأصدقاء</button>`;
+ $('messages').classList.add('hidden');$('messages').innerHTML='';
+ $('messageInput').disabled=true;$('sendBtn').disabled=true;clearReply();
+ document.querySelectorAll('.chat-person').forEach(x=>x.classList.remove('active'));
+}
+
+async function loadMessages(silent=false){
+ if(!currentConversation)return;
+ let {data,error}=await db.from('messages').select('id,sender_id,content,created_at').eq('conversation_id',currentConversation).order('created_at',{ascending:true}).limit(150);
+ if(error){if(!silent)$('messages').innerHTML=`<div class="empty">تعذر تحميل الرسائل: ${esc(error.message)}</div>`;return}
+ const incoming=data||[],oldIds=new Set(messageCache.map(m=>m.id)),oldLength=messageCache.length;
+ const senderIds=[...new Set(incoming.map(m=>m.sender_id).filter(Boolean))];
+ window.messageSenders={};
+ if(senderIds.length){
+  const sr=await db.from('profiles').select('id,display_name,avatar_id').in('id',senderIds);
+  (sr.data||[]).forEach(p=>window.messageSenders[p.id]=p);
+ }
+ messageCache=incoming.map(m=>({...m,is_deleted:false,edited_at:null,reply_to_id:null}));
+ let byId=Object.fromEntries(messageCache.map(m=>[m.id,m]));
+ if(!silent||incoming.some(m=>!oldIds.has(m.id))||incoming.length!==oldLength){$('messages').innerHTML=messageCache.map(m=>messageHtml(m,byId)).join('')||'<div class="empty">ابدأ المحادثة برسالة لطيفة.</div>';$('messages').scrollTop=$('messages').scrollHeight}
+}
+
+function messageHtml(m,byId={}){
+ let mine=m.sender_id===user.id,parent=m.reply_to_id?byId[m.reply_to_id]:null;
+ let sender=window.messageSenders?.[m.sender_id],senderLabel=mine?'أنت':(sender?.display_name||'طالب');
+ let quote=parent?`<div class="quoted-message">${esc(parent.is_deleted?'رسالة محذوفة':parent.content.slice(0,110))}</div>`:'';
+ let tools=`<button onclick="replyMessage('${m.id}')">رد</button>`;
+ if(mine&&!m.is_deleted)tools+=`<button onclick="editMessage('${m.id}','${encodeURIComponent(m.content)}')">تعديل</button><button onclick="deleteMessage('${m.id}')">حذف</button>`;
+ if(!mine&&!m.is_deleted)tools+=`<button onclick="reportMessage('${m.id}')">إبلاغ</button>`;
+ if(adminRole&&!m.is_deleted)tools+=`<button class="moderate-tool" onclick="adminDeleteChatMessage('${m.id}')">حذف إداري</button>`;
+ return `<article class="message-row ${mine?'mine':''}" data-id="${m.id}"><div class="bubble ${mine?'mine':''}">${!mine&&currentConversation&&window.myGroups?.some(g=>g.conversation_id===currentConversation)?`<div class="message-sender">${esc(senderLabel)}</div>`:''}${quote}<div class="bubble-text">${m.is_deleted?'تم حذف هذه الرسالة':esc(m.content)}</div><div class="bubble-meta">${m.edited_at?'معدّلة · ':''}${new Date(m.created_at).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</div><div class="message-tools">${tools}</div></div></article>`
+}
 function appendMessage(m){if($('messages').querySelector(`[data-id="${m.id}"]`))return;messageCache.push(m);let byId=Object.fromEntries(messageCache.map(x=>[x.id,x]));$('messages').insertAdjacentHTML('beforeend',messageHtml(m,byId));$('messages').scrollTop=$('messages').scrollHeight}
 function replyMessage(id){let m=messageCache.find(x=>x.id===id);if(!m)return;currentReplyTo=id;$('replyPreview').classList.remove('hidden');$('replyPreview').innerHTML=`<span>الرد على: ${esc((m.content||'').slice(0,90))}</span><button type="button" onclick="clearReply()">✕</button>`;$('messageInput').focus()}
 function clearReply(){currentReplyTo=null;let p=$('replyPreview');if(p){p.classList.add('hidden');p.innerHTML=''}}
-async function sendMessage(){let input=$('messageInput'),content=input.value.trim();if(!content||!currentConversation)return;let btn=$('sendBtn');btn.disabled=true;let row={conversation_id:currentConversation,sender_id:user.id,content};if(currentReplyTo)row.reply_to_id=currentReplyTo;let {error}=await db.from('messages').insert(row);btn.disabled=false;if(error){toast(error.message,true);return}input.value='';clearReply()}
+async function sendMessage(){let input=$('messageInput'),content=input.value.trim();if(!content||!currentConversation)return;let btn=$('sendBtn');btn.disabled=true;let row={conversation_id:currentConversation,sender_id:user.id,content};let {error}=await db.from('messages').insert(row);btn.disabled=false;if(error){toast(error.message,true);return}input.value='';clearReply();await loadMessages(true);toast('تم إرسال الرسالة')}
 async function editMessage(id,old){let val=prompt('تعديل الرسالة',decodeURIComponent(old));if(val===null||!val.trim())return;let {error}=await db.rpc('edit_my_message',{p_message_id:id,p_content:val.trim()});if(error){toast(error.message,true);return}await loadMessages()}
 async function deleteMessage(id){if(!confirm('هل تريد حذف الرسالة؟'))return;let {error}=await db.rpc('delete_my_message',{p_message_id:id});if(error){toast(error.message,true);return}await loadMessages()}
+async function reportMessage(id){
+ let reason=prompt('سبب البلاغ: إساءة / تنمر / محتوى غير مناسب / تهديد أو انتحال / إزعاج / أخرى');
+ if(!reason?.trim())return;
+ let details=prompt('تفاصيل إضافية (اختياري)')||'';
+ let {error}=await db.rpc('report_chat_message',{p_message_id:id,p_reason:reason.trim(),p_details:details.trim()});
+ if(error){toast(error.message,true);return}
+ toast('تم إرسال البلاغ للإدارة للمراجعة');
+}
+async function adminDeleteChatMessage(id){
+ if(!adminRole){toast('الصلاحية غير متاحة',true);return}
+ if(!confirm('حذف الرسالة إداريًا؟'))return;
+ let {error}=await db.rpc('admin_delete_message',{p_message_id:id});
+ if(error){toast(error.message,true);return}
+ toast('تم تنفيذ طلب الحذف الإداري');
+ await loadMessages();
+}
+function renderChatInfo(id,g,person){
+ const panel=$('chatInfo');if(!panel)return;
+ const members=(window.chatMembers||[]).filter(x=>x.conversation_id===id);
+ const profiles=window.chatProfiles||{};
+ const memberCards=members.map(m=>{
+  const p=m.user_id===user.id?profile:(profiles[m.user_id]||{});
+  return `<div class="info-member"><span class="avatar">${avatar(p.avatar_id)}</span><span><b>${esc(p.display_name||(m.user_id===user.id?'أنت':'طالب'))}</b><small>${m.user_id===user.id?'حسابك':'عضو'}</small></span></div>`;
+ }).join('');
+ panel.innerHTML=`<div class="info-top"><div class="info-glyph">${g?'♧':'✦'}</div><h3>${esc(g?.name||person?.display_name||'محادثة خاصة')}</h3><p>${g?'مجموعة طلابية':'محادثة خاصة بينك وبين صديق'}</p><span class="info-count">${members.length} ${g?'أعضاء':'مشاركين'}</span></div><div class="info-section"><b>الأعضاء</b>${memberCards||'<small>لا توجد بيانات أعضاء متاحة.</small>'}</div><div class="info-foot">احترم الآخرين وحافظ على خصوصية المحادثة.</div>`;
+}
+function toggleChatInfo(){const panel=$('chatInfo');if(panel)panel.classList.toggle('info-open')}
+
 async function renderGroups(){$('main').innerHTML=loading();let {data,error}=await db.rpc('get_available_groups');let groups=data||[];$('main').innerHTML=head('المجموعات','اكتشف مجموعات الطلاب وانضم للمناقشة')+`<div class="list">${groups.map(g=>`<div class="list-item"><div><h3>👥 ${esc(g.name)}</h3><p>مجموعة طلابية</p></div><div class="row"><button class="btn btn-soft" onclick="groupDetails('${g.id}')">التفاصيل</button><button class="btn btn-primary" onclick="joinGroup('${esc(g.invite_code||'')}')">انضمام</button></div></div>`).join('')||`<div class="empty">${error?esc(error.message):'لا توجد مجموعات متاحة حاليًا.'}</div>`}</div>`}
 async function groupDetails(id){let {data,error}=await db.rpc('get_group_members',{p_group_id:id});if(error){toast(error.message,true);return}showModal(`<h2>أعضاء المجموعة</h2><div class="list" style="margin-top:15px">${(data||[]).map(x=>`<div class="list-item"><b>${esc(x.display_name||'طالب')}</b><span class="pill">عضو</span></div>`).join('')||'<div class="empty">لا توجد بيانات أعضاء متاحة.</div>'}</div>`)}
 async function joinGroup(code){if(!code){toast('رابط الدعوة غير متاح لهذه المجموعة',true);return}let {error}=await db.rpc('join_group_by_invite',{p_invite_code:code});if(error){toast(error.message,true);return}toast('تم الانضمام للمجموعة');renderGroups()}
@@ -272,11 +512,147 @@ async function chooseAvatar(n){let id='avatar-'+String(n).padStart(3,'0');let {e
 async function renderSettings(){$('main').innerHTML=head('الإعدادات','الخصوصية والتحكم في ظهورك')+`<div class="card" style="max-width:650px"><h3>حالة الاتصال</h3><p class="muted">اختر من يستطيع رؤية أنك متصل.</p><div class="field"><select id="visibility"><option value="everyone">الكل</option><option value="friends">الأصدقاء فقط</option><option value="nobody">لا أحد</option></select></div><button class="btn btn-primary" onclick="saveVisibility()">حفظ الإعداد</button><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h3>خصوصية الحساب</h3><p class="muted">لا تشارك كلمة المرور أو بيانات الدخول مع أي شخص.</p></div>`;$('visibility').value=profile?.online_visibility||'friends'}
 async function saveVisibility(){let v=$('visibility').value;let {error}=await db.rpc('set_my_online_visibility',{p_visibility:v});if(error){toast(error.message,true);return}profile.online_visibility=v;toast('تم حفظ إعداد الظهور')}
 async function renderNotifications(){$('main').innerHTML=loading();let {data,error}=await db.from('notifications').select('id,title,body,notification_type,is_read,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(50);$('main').innerHTML=head('الإشعارات','آخر التنبيهات والتحديثات')+`<div class="list">${(data||[]).map(n=>`<div class="list-item"><div><h3>${esc(n.title)}</h3><p>${esc(n.body||'')}</p><small class="muted">${new Date(n.created_at).toLocaleString('ar-EG')}</small></div>${n.is_read?'':'<span class="pill">جديد</span>'}</div>`).join('')||`<div class="empty">${error?esc(error.message):'لا توجد إشعارات حتى الآن.'}</div>`}</div>`}
-async function renderAdmin(){if(!adminRole){$('main').innerHTML=head('لوحة الإدارة','غير مصرح')+'<div class="empty">هذه الصفحة متاحة لفريق الإدارة فقط.</div>';return}$('main').innerHTML=loading();let {data,error}=await db.rpc('admin_dashboard_stats');let s=data||{};$('main').innerHTML=head('مركز الإدارة','إدارة المنصة ومتابعة النشاط')+`<div class="grid stats"><div class="stat"><div class="stat-ico">👥</div><div><strong>${s.students??'—'}</strong><small>الطلاب</small></div></div><div class="stat"><div class="stat-ico">📚</div><div><strong>${s.subjects??'—'}</strong><small>المواد</small></div></div><div class="stat"><div class="stat-ico">✎</div><div><strong>${s.exams??'—'}</strong><small>الامتحانات</small></div></div><div class="stat"><div class="stat-ico">⚑</div><div><strong>${s.reports??'—'}</strong><small>البلاغات</small></div></div></div><div class="grid admin-grid"><div class="admin-tile" onclick="adminStudents()"><span>🎓</span><b>إدارة الطلاب</b><small class="muted">عرض الطلاب وإيقاف الحسابات</small></div><div class="admin-tile" onclick="adminContent('subjects')"><span>📚</span><b>إدارة المواد</b><small class="muted">إضافة المواد وتعديلها</small></div><div class="admin-tile" onclick="adminContent('lessons')"><span>📝</span><b>إدارة الدروس</b><small class="muted">محتوى الدروس ونشرها</small></div><div class="admin-tile" onclick="adminContent('exams')"><span>✎</span><b>إدارة الامتحانات</b><small class="muted">الامتحانات والأسئلة</small></div><div class="admin-tile" onclick="adminReports()"><span>⚑</span><b>البلاغات</b><small class="muted">مراجعة بلاغات الطلاب</small></div><div class="admin-tile" onclick="adminGroups()"><span>👥</span><b>المجموعات</b><small class="muted">إنشاء مجموعات الطلاب</small></div><div class="admin-tile" onclick="adminNotifications()"><span>🔔</span><b>إرسال إشعار</b><small class="muted">تنبيه الطلاب أو صف محدد</small></div><div class="admin-tile" onclick="adminModerators()"><span>🛡️</span><b>المشرفون</b><small class="muted">إدارة فريق الإشراف</small></div><div class="admin-tile" onclick="adminLogs()"><span>📋</span><b>سجل الإدارة</b><small class="muted">متابعة الإجراءات الإدارية</small></div></div>${error?`<p class="muted">تعذر تحميل بعض الإحصائيات: ${esc(error.message)}</p>`:''}`}
+async function renderAdmin(){if(!adminRole){$('main').innerHTML=head('لوحة الإدارة','صلاحية المالك أو المشرف مطلوبة')+`<div class="empty">${adminRoleError?'تعذر التحقق من الصلاحية: '+esc(adminRoleError):'حسابك ليس مضافًا إلى فريق الإدارة بعد.'}<br><br>يجب أن يضيف مالك المنصة حسابك إلى جدول admin_roles بصلاحية owner أو moderator من لوحة Supabase.</div>`;return}$('main').innerHTML=loading();let {data,error}=await db.rpc('admin_dashboard_stats');let s=data||{};$('main').innerHTML=head('مركز الإدارة','إدارة المنصة ومتابعة النشاط')+`<div class="grid stats"><div class="stat"><div class="stat-ico">👥</div><div><strong>${s.students??'—'}</strong><small>الطلاب</small></div></div><div class="stat"><div class="stat-ico">📚</div><div><strong>${s.subjects??'—'}</strong><small>المواد</small></div></div><div class="stat"><div class="stat-ico">✎</div><div><strong>${s.exams??'—'}</strong><small>الامتحانات</small></div></div><div class="stat"><div class="stat-ico">⚑</div><div><strong>${s.reports??'—'}</strong><small>البلاغات</small></div></div></div><div class="grid admin-grid"><div class="admin-tile" onclick="adminStudents()"><span>🎓</span><b>إدارة الطلاب</b><small class="muted">عرض الطلاب وإيقاف الحسابات</small></div><div class="admin-tile" onclick="adminContent('subjects')"><span>📚</span><b>إدارة المواد</b><small class="muted">إضافة المواد وتعديلها</small></div><div class="admin-tile" onclick="adminContent('lessons')"><span>📝</span><b>إدارة الدروس</b><small class="muted">محتوى الدروس ونشرها</small></div><div class="admin-tile" onclick="adminContent('exams')"><span>✎</span><b>إدارة الامتحانات</b><small class="muted">الامتحانات والأسئلة</small></div><div class="admin-tile" onclick="adminReports()"><span>⚑</span><b>البلاغات</b><small class="muted">مراجعة بلاغات الطلاب</small></div><div class="admin-tile" onclick="adminGroups()"><span>👥</span><b>المجموعات</b><small class="muted">إنشاء مجموعات الطلاب</small></div><div class="admin-tile" onclick="adminNotifications()"><span>🔔</span><b>إرسال إشعار</b><small class="muted">تنبيه الطلاب أو صف محدد</small></div><div class="admin-tile" onclick="adminModerators()"><span>🛡️</span><b>المشرفون</b><small class="muted">إدارة فريق الإشراف</small></div><div class="admin-tile" onclick="adminLogs()"><span>📋</span><b>سجل الإدارة</b><small class="muted">متابعة الإجراءات الإدارية</small></div>
+<div class="admin-tile" onclick="adminContent('resources')"><span>🔗</span><b>موارد الدروس</b><small class="muted">إضافة روابط خارجية للدروس</small></div>
+<div class="admin-tile" onclick="adminExamResults()"><span>🧾</span><b>نتائج الامتحانات</b><small class="muted">متابعة تسليمات ودرجات الطلاب</small></div>
+<div class="admin-tile" onclick="adminCoursePayments()"><span>💳</span><b>طلبات الكورسات</b><small class="muted">مراجعة سجلات طلبات الدفع</small></div>
+<div class="admin-tile" onclick="adminTracks()"><span>🧭</span><b>المسارات الدراسية</b><small class="muted">عرض المسارات والمواد المرتبطة</small></div>
+<div class="admin-tile" onclick="adminPermissionManager()"><span>🛡️</span><b>صلاحيات المشرفين</b><small class="muted">تحديد صلاحيات كل مشرف</small></div></div>${error?`<p class="muted">تعذر تحميل بعض الإحصائيات: ${esc(error.message)}</p>`:''}`}
 async function adminStudents(){let {data,error}=await db.rpc('admin_list_students',{p_search:'',p_limit:100,p_offset:0});$('main').innerHTML=head('إدارة الطلاب','عرض الحسابات والتحكم في حالتها',`<button class="btn btn-soft" onclick="renderAdmin()">رجوع</button>`)+`<div class="list">${(data||[]).map(x=>`<div class="list-item"><div><h3>${esc(x.display_name||'طالب')}</h3><p>${esc(x.grade||'')} • ${x.is_suspended?'موقوف':'نشط'}</p></div><button class="btn ${x.is_suspended?'btn-primary':'btn-danger'}" onclick="suspendStudent('${x.student_id}',${!x.is_suspended})">${x.is_suspended?'إلغاء الإيقاف':'إيقاف الحساب'}</button></div>`).join('')||`<div class="empty">${error?esc(error.message):'لا يوجد طلاب.'}</div>`}</div>`}
 async function suspendStudent(id,suspend){if(!confirm(suspend?'إيقاف هذا الحساب؟':'إعادة تفعيل هذا الحساب؟'))return;let {error}=await db.rpc('admin_set_student_suspension',{p_user_id:id,p_suspend:suspend});if(error){toast(error.message,true);return}toast('تم تحديث حالة الحساب');adminStudents()}
-async function adminContent(table){let cfg={subjects:{title:'المواد',fields:['name','code'],cols:'id,name,code'},lessons:{title:'الدروس',fields:['subject_id','title','description','content','lesson_order'],cols:'id,subject_id,title,description,lesson_order,is_published'},exams:{title:'الامتحانات',fields:['subject_id','title','description','duration_minutes','total_points'],cols:'id,subject_id,title,description,duration_minutes,total_points,is_published'}}[table];let {data,error}=await db.from(table).select(cfg.cols).order('id',{ascending:false}).limit(100);$('main').innerHTML=head('إدارة '+cfg.title,'إضافة المحتوى وتحديثه',`<button class="btn btn-soft" onclick="renderAdmin()">رجوع</button><button class="btn btn-primary" onclick="contentForm('${table}')">إضافة جديد +</button>`)+`<div class="list">${(data||[]).map(x=>`<div class="list-item"><div><h3>${esc(x.title||x.name||'عنصر')}</h3><p>${esc(x.description||x.code||x.id)}</p></div><span class="pill">${x.is_published===false?'مسودة':'متاح'}</span></div>`).join('')||`<div class="empty">${error?esc(error.message):'لا يوجد محتوى.'}</div>`}</div>`}
-async function contentForm(table){let fields={subjects:[['name','اسم المادة'],['code','كود المادة']],lessons:[['subject_id','معرف المادة'],['title','عنوان الدرس'],['description','الوصف'],['content','المحتوى'],['lesson_order','ترتيب الدرس']],exams:[['subject_id','معرف المادة'],['title','عنوان الامتحان'],['description','الوصف'],['duration_minutes','المدة بالدقائق'],['total_points','الدرجة الكلية']]}[table];showModal(`<h2>إضافة ${table==='subjects'?'مادة':table==='lessons'?'درس':'امتحان'}</h2><form id="contentForm">${fields.map(([k,l])=>`<div class="field"><label>${l}</label><input name="${k}" ${['lesson_order','duration_minutes','total_points'].includes(k)?'type="number"':''} ${['name','title','subject_id'].includes(k)?'required':''}></div>`).join('')}<button class="btn btn-primary btn-block">حفظ</button></form>`);$('contentForm').onsubmit=async e=>{e.preventDefault();let obj=Object.fromEntries(new FormData(e.target));for(let k of ['lesson_order','duration_minutes','total_points'])if(obj[k]!==undefined)obj[k]=Number(obj[k]);if(table==='lessons')obj.is_published=false;if(table==='exams')obj.is_published=false;let {error}=await db.from(table).insert(obj);if(error){toast(error.message,true);return}closeModal();toast('تمت الإضافة');adminContent(table)}}
+async function adminContent(table){
+ const cfg={
+  subjects:{title:'المواد',cols:'id,name,code'},
+  lessons:{title:'الدروس',cols:'id,subject_id,title,description,lesson_order,is_published'},
+  exams:{title:'الامتحانات',cols:'id,subject_id,title,description,duration_minutes,total_points,is_published,starts_at,ends_at'},
+  resources:{title:'موارد الدروس',cols:'id,lesson_id,subject_id,title,resource_type,external_url,created_at'}
+ }[table];
+ if(!cfg){toast('القسم غير معروف',true);return}
+ $('main').innerHTML=loading();
+ let q=db.from(table).select(cfg.cols);
+ if(table==='lessons')q=q.order('lesson_order',{ascending:true});
+ else if(table==='subjects')q=q.order('name',{ascending:true});
+ else q=q.order('created_at',{ascending:false});
+ let {data,error}=await q.limit(150);
+ $('main').innerHTML=head('إدارة '+cfg.title,'إضافة وتعديل ونشر المحتوى',`<button class="btn btn-soft" onclick="renderAdmin()">رجوع</button><button class="btn btn-primary" onclick="contentForm('${table}')">إضافة جديد +</button>`)+
+ `<div class="list">${(data||[]).map(x=>{
+  let title=x.title||x.name||'عنصر';
+  let detail=table==='resources'?(x.resource_type||'رابط')+' • '+(x.external_url||''):table==='lessons'?(x.description||'')+' • ترتيب '+(x.lesson_order??'—'):table==='exams'?(x.description||'')+' • '+(x.duration_minutes||0)+' دقيقة':(x.code||'');
+  let state=x.is_published===false?'مسودة':'منشور';
+  return `<div class="list-item"><div class="item-main"><h3>${esc(title)}</h3><p>${esc(detail)}</p><small class="muted">${esc(x.id)}</small></div><div class="row wrap">${table==='lessons'||table==='exams'?`<button class="btn btn-soft" onclick="togglePublish('${table}','${x.id}',${x.is_published!==false})">${x.is_published===false?'نشر':'إخفاء'}</button>`:''}<button class="btn btn-soft" onclick="editContent('${table}','${x.id}')">تعديل</button><button class="btn btn-danger" onclick="deleteContent('${table}','${x.id}')">حذف</button>${table==='exams'?`<button class="btn btn-primary" onclick="adminQuestions('${x.id}','${esc(title)}')">الأسئلة</button>`:''}</div></div>`
+ }).join('')||`<div class="empty">${error?esc(error.message):'لا يوجد محتوى في هذا القسم بعد.'}</div>`}</div>`;
+ if(error)toast('تعذر تحميل القسم: '+error.message,true);
+}
+async function contentForm(table,record=null){
+ const isEdit=!!record;
+ const fieldMap={
+  subjects:[['name','اسم المادة','text'],['code','كود المادة','text']],
+  lessons:[['subject_id','معرف المادة','text'],['title','عنوان الدرس','text'],['description','وصف مختصر','text'],['content','شرح الدرس النصي','textarea'],['advice','نصيحة الدرس','textarea'],['lesson_order','ترتيب الدرس','number']],
+  exams:[['subject_id','معرف المادة','text'],['title','عنوان الامتحان','text'],['description','وصف الامتحان','text'],['duration_minutes','المدة بالدقائق','number'],['total_points','الدرجة الكلية','number'],['starts_at','موعد الفتح (اختياري)','datetime-local'],['ends_at','موعد الإغلاق (اختياري)','datetime-local']],
+  resources:[['lesson_id','معرف الدرس','text'],['subject_id','معرف المادة','text'],['title','اسم المورد','text'],['resource_type','نوع المورد (PDF / فيديو / رابط)','text'],['external_url','الرابط الخارجي','url']]
+ };
+ const fields=fieldMap[table];if(!fields){toast('نوع محتوى غير مدعوم',true);return}
+ let current={...(record||{})};
+ if(!record&&table==='lessons')current.lesson_order=1;
+ showModal(`<h2>${isEdit?'تعديل':'إضافة'} ${table==='subjects'?'مادة':table==='lessons'?'درس':table==='exams'?'امتحان':'مورد'}</h2>
+ <form id="contentForm">${fields.map(([k,label,type])=>`<div class="field"><label>${label}</label>${type==='textarea'?`<textarea name="${k}" rows="6">${esc(current[k]||'')}</textarea>`:`<input name="${k}" type="${type}" value="${type==='datetime-local'&&current[k]?new Date(current[k]).toISOString().slice(0,16):esc(current[k]??'')}" ${['name','title','subject_id','lesson_id','external_url'].includes(k)?'required':''}>`}</div>`).join('')}
+ <button class="btn btn-primary btn-block">${isEdit?'حفظ التعديلات':'حفظ'}</button></form>`);
+ $('contentForm').onsubmit=async e=>{
+  e.preventDefault();let obj=Object.fromEntries(new FormData(e.target));
+  for(let k of ['lesson_order','duration_minutes','total_points'])if(obj[k]!==undefined&&obj[k]!=='')obj[k]=Number(obj[k]);
+  for(let k of ['starts_at','ends_at'])if(obj[k])obj[k]=new Date(obj[k]).toISOString();else delete obj[k];
+  if(table==='lessons'&&!isEdit)obj.is_published=false;
+  if(table==='exams'&&!isEdit)obj.is_published=false;
+  let result=isEdit?await db.from(table).update(obj).eq('id',record.id):await db.from(table).insert(obj);
+  if(result.error){toast(result.error.message,true);return}
+  closeModal();toast(isEdit?'تم تحديث البيانات':'تمت الإضافة بنجاح');adminContent(table);
+ };
+}
+async function editContent(table,id){
+ let {data,error}=await db.from(table).select('*').eq('id',id).single();
+ if(error){toast(error.message,true);return}contentForm(table,data);
+}
+async function togglePublish(table,id,current){
+ let {error}=await db.from(table).update({is_published:!current}).eq('id',id);
+ if(error){toast(error.message,true);return}
+ toast(!current?'تم نشر المحتوى':'تم إخفاء المحتوى');adminContent(table);
+}
+async function deleteContent(table,id){
+ if(!confirm('تأكيد حذف هذا العنصر؟ قد تتأثر العناصر المرتبطة به.'))return;
+ let {error}=await db.from(table).delete().eq('id',id);
+ if(error){toast(error.message,true);return}
+ toast('تم الحذف');adminContent(table);
+}
+async function adminQuestions(examId,examTitle){
+ let {data,error}=await db.from('questions').select('id,question_text,points,question_order,question_choices(id,choice_text,choice_order)').eq('exam_id',examId).order('question_order');
+ $('main').innerHTML=head('أسئلة: '+examTitle,'إدارة الأسئلة والاختيارات',`<button class="btn btn-soft" onclick="adminContent('exams')">رجوع</button><button class="btn btn-primary" onclick="questionForm('${examId}')">إضافة سؤال +</button>`)+
+ `<div class="list">${(data||[]).map((q,i)=>`<div class="list-item"><div><b>${i+1}. ${esc(q.question_text)}</b><p>${q.points||0} درجة • ${(q.question_choices||[]).length} اختيارات</p><small>${(q.question_choices||[]).sort((a,b)=>a.choice_order-b.choice_order).map(c=>esc(c.choice_text)).join(' | ')}</small></div><button class="btn btn-danger" onclick="deleteQuestion('${q.id}','${examId}')">حذف السؤال</button></div>`).join('')||`<div class="empty">${error?esc(error.message):'لم تتم إضافة أسئلة بعد.'}</div>`}</div>`;
+ if(error)toast(error.message,true);
+}
+function questionForm(examId){
+ showModal(`<h2>إضافة سؤال اختيار من متعدد</h2><form id="questionForm">
+ <div class="field"><label>نص السؤال</label><textarea name="question_text" rows="3" required></textarea></div>
+ <div class="field"><label>الدرجة</label><input name="points" type="number" min="1" value="1" required></div>
+ <div class="field"><label>ترتيب السؤال</label><input name="question_order" type="number" min="1" value="1" required></div>
+ <div class="field"><label>الاختيار الأول</label><input name="c1" required></div><div class="field"><label>الاختيار الثاني</label><input name="c2" required></div><div class="field"><label>الاختيار الثالث</label><input name="c3"></div><div class="field"><label>الاختيار الرابع</label><input name="c4"></div>
+ <p class="muted">تنبيه: حفظ الاختيارات هنا لا يحدد مفتاح الإجابة؛ ربط الإجابة الصحيحة يعتمد على بنية جدول answer_keys وسياسة التصحيح الحالية.</p>
+ <button class="btn btn-primary btn-block">حفظ السؤال</button></form>`);
+ $('questionForm').onsubmit=async e=>{
+  e.preventDefault();let f=Object.fromEntries(new FormData(e.target));
+  let {data:q,error}=await db.from('questions').insert({exam_id:examId,question_text:f.question_text,points:Number(f.points),question_order:Number(f.question_order)}).select('id').single();
+  if(error){toast(error.message,true);return}
+  let choices=[f.c1,f.c2,f.c3,f.c4].filter(x=>x?.trim()).map((choice_text,i)=>({question_id:q.id,choice_text:choice_text.trim(),choice_order:i+1}));
+  let result=await db.from('question_choices').insert(choices);
+  if(result.error){toast('تم إنشاء السؤال لكن تعذر حفظ الاختيارات: '+result.error.message,true);return}
+  closeModal();toast('تم حفظ السؤال واختياراته');adminQuestions(examId,'الامتحان');
+ };
+}
+async function deleteQuestion(id,examId){
+ if(!confirm('حذف السؤال واختياراته؟'))return;
+ let {error}=await db.from('questions').delete().eq('id',id);
+ if(error){toast(error.message,true);return}
+ toast('تم حذف السؤال');adminQuestions(examId,'الامتحان');
+}
+async function adminExamResults(){
+ let {data,error}=await db.from('results').select('*').order('created_at',{ascending:false}).limit(200);
+ $('main').innerHTML=head('نتائج الامتحانات','سجل الدرجات والتسليمات',`<button class="btn btn-soft" onclick="renderAdmin()">رجوع</button>`)+
+ `<div class="list">${(data||[]).map(r=>`<div class="list-item"><div><b>طالب: ${esc(r.student_id)}</b><p>امتحان: ${esc(r.exam_id)} • الدرجة: ${esc(r.score)} / ${esc(r.max_score)}</p><small class="muted">${r.created_at?new Date(r.created_at).toLocaleString('ar-EG'):''}</small></div></div>`).join('')||`<div class="empty">${error?esc(error.message):'لا توجد نتائج مسجلة.'}</div>`}</div>`;
+ if(error)toast(error.message,true);
+}
+async function adminCoursePayments(){
+ let {data,error}=await db.from('course_payment_audit').select('*').order('created_at',{ascending:false}).limit(150);
+ $('main').innerHTML=head('طلبات الكورسات','مراجعة سجل عمليات الدفع',`<button class="btn btn-soft" onclick="renderAdmin()">رجوع</button>`)+
+ `<p class="muted">هذه الصفحة تعرض السجلات الموجودة. اعتماد الدفع وفتح الكورس يجب أن يتمّا من خلال إجراء الخادم المرتبط بجدول الاشتراكات الفعلي، وليس بتغيير حالة الطلب من المتصفح فقط.</p>
+ <div class="list">${(data||[]).map(r=>`<div class="list-item"><div><b>طلب دفع #${esc(r.id||'—')}</b><p>طالب: ${esc(r.student_id||'—')} • كورس: ${esc(r.course_id||'—')}</p><small>الحالة: ${esc(r.status||r.payment_status||'غير محددة')} • المبلغ: ${esc(r.amount??'—')}</small><small class="muted">${r.created_at?new Date(r.created_at).toLocaleString('ar-EG'):''}</small></div></div>`).join('')||`<div class="empty">${error?esc(error.message):'لا توجد طلبات دفع مسجلة.'}</div>`}</div>`;
+ if(error)toast('تعذر قراءة سجل الدفع: '+error.message,true);
+}
+async function adminTracks(){
+ let [tr,links]=await Promise.all([db.from('study_tracks').select('*').limit(100),db.from('track_subjects').select('*').limit(300)]);
+ $('main').innerHTML=head('المسارات الدراسية','المسارات والمواد المرتبطة بها',`<button class="btn btn-soft" onclick="renderAdmin()">رجوع</button>`)+
+ `<div class="list">${(tr.data||[]).map(t=>{let related=(links.data||[]).filter(x=>x.track_id===t.id);return `<div class="list-item"><div><b>${esc(t.name||t.title||t.code||t.id)}</b><p>${esc(t.description||'')}</p><small>${related.length} ربط مادة</small></div></div>`}).join('')||`<div class="empty">${tr.error?esc(tr.error.message):'لا توجد مسارات في جدول study_tracks.'}</div>`}</div>
+ <p class="muted">إدارة اختيار الطالب وسجل تغييره موجودان في جداول المسارات، لكن تعديل العلاقات من هنا يحتاج مراجعة أعمدة الجدولين وسياسات RLS الفعلية.</p>`;
+ if(tr.error||links.error)toast((tr.error||links.error).message,true);
+}
+async function adminPermissionManager(){
+ if(adminRole!=='owner'){toast('إدارة الصلاحيات متاحة للمالك فقط',true);return}
+ let {data:mods,error}=await db.rpc('owner_list_moderators');
+ if(error){toast(error.message,true);return}
+ $('main').innerHTML=head('صلاحيات المشرفين','حدد ما يستطيع كل مشرف إدارته',`<button class="btn btn-soft" onclick="renderAdmin()">رجوع</button>`)+
+ `<div class="list">${(mods||[]).map(m=>`<div class="list-item"><div><b>${esc(m.display_name||m.user_id)}</b><small class="muted">${esc(m.user_id)}</small></div><button class="btn btn-primary" onclick="editModeratorPermissions('${m.user_id}','${esc(m.display_name||'المشرف')}')">تحديد الصلاحيات</button></div>`).join('')||'<div class="empty">لا يوجد مشرفون.</div>'}</div>`;
+}
+async function editModeratorPermissions(id,name){
+ let {data,error}=await db.rpc('owner_get_admin_permissions',{p_user_id:id});
+ if(error){toast(error.message,true);return}
+ const keys=['manage_students','manage_content','manage_exams','manage_reports','manage_groups','manage_notifications','view_admin_logs','manage_support','manage_messages'];
+ const labels={manage_students:'إدارة الطلاب',manage_content:'إدارة المواد والدروس',manage_exams:'إدارة الامتحانات',manage_reports:'مراجعة البلاغات',manage_groups:'إدارة المجموعات',manage_notifications:'إرسال الإشعارات',view_admin_logs:'عرض سجل الإدارة',manage_support:'إدارة الدعم والمدفوعات',manage_messages:'حذف الرسائل'};
+ let enabled={};(data||[]).forEach(x=>enabled[x.permission_key]=x.is_enabled);
+ showModal(`<h2>صلاحيات ${name}</h2><form id="permissionsForm">${keys.map(k=>`<label class="permission-row"><input type="checkbox" name="${k}" ${enabled[k]?'checked':''}> ${labels[k]}</label>`).join('')}<button class="btn btn-primary btn-block">حفظ الصلاحيات</button></form>`);
+ $('permissionsForm').onsubmit=async e=>{
+  e.preventDefault();let fd=new FormData(e.target);
+  for(const k of keys){let {error}=await db.rpc('owner_set_admin_permission',{p_user_id:id,p_permission:k,p_enabled:fd.has(k)});if(error){toast('توقف حفظ الصلاحيات: '+error.message,true);return}}
+  closeModal();toast('تم تحديث صلاحيات المشرف');adminPermissionManager();
+ };
+}
 async function adminReports(){let {data,error}=await db.rpc('admin_list_reports');$('main').innerHTML=head('البلاغات','مراجعة بلاغات المستخدمين',`<button class="btn btn-soft" onclick="renderAdmin()">رجوع</button>`)+`<div class="list">${(data||[]).map(r=>`<div class="list-item"><div><h3>${esc(r.reason||'بلاغ')}</h3><p>${esc(r.details||r.message_snapshot||'')} • ${esc(r.status||'pending')}</p></div><span class="pill">${esc(r.status||'pending')}</span></div>`).join('')||`<div class="empty">${error?esc(error.message):'لا توجد بلاغات.'}</div>`}</div>`}
 async function adminGroups(){$('main').innerHTML=head('إدارة المجموعات','إنشاء مجموعات للطلاب',`<button class="btn btn-soft" onclick="renderAdmin()">رجوع</button><button class="btn btn-primary" onclick="createGroup()">إنشاء مجموعة +</button>`)+loading();let {data,error}=await db.rpc('admin_list_groups');$('main').innerHTML=head('إدارة المجموعات','إنشاء مجموعات للطلاب',`<button class="btn btn-soft" onclick="renderAdmin()">رجوع</button><button class="btn btn-primary" onclick="createGroup()">إنشاء مجموعة +</button>`)+`<div class="list">${(data||[]).map(g=>`<div class="list-item"><b>👥 ${esc(g.name)}</b><span class="pill">مجموعة</span></div>`).join('')||`<div class="empty">${error?esc(error.message):'لا توجد مجموعات.'}</div>`}</div>`}
 async function createGroup(){let name=prompt('اسم المجموعة');if(!name?.trim())return;let {error}=await db.rpc('owner_create_group',{p_name:name.trim()});if(error){toast(error.message,true);return}toast('تم إنشاء المجموعة');adminGroups()}
@@ -287,10 +663,44 @@ async function removeModerator(id){if(!confirm('إزالة المشرف؟'))retu
 async function adminLogs(){let {data,error}=await db.rpc('admin_read_action_logs');$('main').innerHTML=head('سجل الإدارة','تاريخ الإجراءات',`<button class="btn btn-soft" onclick="renderAdmin()">رجوع</button>`)+`<div class="list">${(data||[]).map(x=>`<div class="list-item"><div><b>${esc(x.action)}</b><p>${esc(x.details||'')}</p></div><small class="muted">${x.created_at?new Date(x.created_at).toLocaleString('ar-EG'):''}</small></div>`).join('')||`<div class="empty">${error?esc(error.message):'لا توجد سجلات.'}</div>`}</div>`}
 function showModal(html){$('modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><span></span><button class="close" onclick="closeModal()">✕</button></div>${html}</div></div>`}
 function closeModal(){$('modalRoot').innerHTML=''}
-let timerInterval=null,timerSeconds=1500;
-function timerPaint(){let el=$('timer');if(el)el.textContent=String(Math.floor(timerSeconds/60)).padStart(2,'0')+':'+String(timerSeconds%60).padStart(2,'0')}
-function timerStart(){if(timerInterval)return;timerInterval=setInterval(()=>{if(timerSeconds>0){timerSeconds--;timerPaint()}else{clearInterval(timerInterval);timerInterval=null;toast('انتهت جلسة التركيز! خذ استراحة قصيرة.')}},1000)}
-function timerReset(){clearInterval(timerInterval);timerInterval=null;timerSeconds=1500;timerPaint()}
+let timerInterval=null,timerSeconds=1500,timerMode='focus',timerRunning=false;
+let timerInitialSeconds=1500;
+let studyStats=JSON.parse(localStorage.getItem('rb_study_stats')||'{"seconds":0,"sessions":0,"days":{},"sessionsByDay":{}}');
+let plannerTasks=JSON.parse(localStorage.getItem('rb_planner_tasks')||'[]');
+function saveStudyStats(){localStorage.setItem('rb_study_stats',JSON.stringify(studyStats))}
+function savePlannerTasks(){localStorage.setItem('rb_planner_tasks',JSON.stringify(plannerTasks))}
+function todayKey(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fmtDuration(sec){sec=Math.max(0,Number(sec)||0);let h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60);return h?`${h} ساعة ${m} دقيقة`:`${m} دقيقة`}
+function renderPlanner(){
+ let today=todayKey(),todaySeconds=studyStats.days[today]||0;
+ $('main').innerHTML=head('تنظيم الوقت والمذاكرة','خطط يومك، اختار مدة الجلسة، وتابع وقت تركيزك')+
+ `<div class="planner-grid"><section class="planner-main"><div class="planner-clock-card">
+ <div class="planner-topline"><span class="planner-chip">مساحة التركيز</span><span id="timerModeLabel">جلسة مذاكرة</span></div>
+ <div class="ice-scene"><div class="ice-cube" id="iceCube"><span>❄</span></div><div class="ice-puddle"></div></div>
+ <div class="timer-face" id="timer">25:00</div><div class="timer-progress"><i id="timerProgress"></i></div>
+ <div class="planner-controls"><button class="btn btn-primary" onclick="timerStart()">ابدأ التركيز</button><button class="btn btn-soft" onclick="timerPause()">إيقاف مؤقت</button><button class="btn btn-soft" onclick="timerReset()">إعادة</button></div>
+ <div class="planner-presets"><button onclick="setTimerDuration(15)">15 دقيقة</button><button onclick="setTimerDuration(25)">25 دقيقة</button><button onclick="setTimerDuration(45)">45 دقيقة</button><button onclick="setTimerDuration(60)">ساعة</button></div>
+ <div class="planner-custom"><label>اختار المدة اللي تناسبك</label><div><input id="customMinutes" type="number" min="1" max="360" value="25"><span>دقيقة</span><button class="btn btn-soft" onclick="applyCustomDuration()">تطبيق</button></div></div>
+ <div class="planner-pomodoro"><label><input type="checkbox" id="pomodoroMode"> تفعيل نظام 25 دقيقة مذاكرة + 5 دقائق راحة</label><small>تقدر تستخدم مدة حرة أو نظام 25/5.</small></div>
+ </div></section><aside class="planner-side">
+ <div class="planner-stat-card"><small>وقت مذاكرتك اليوم</small><strong id="todayStudyTime">${fmtDuration(todaySeconds)}</strong><span>الوقت المسجل على هذا الجهاز</span></div>
+ <div class="planner-stat-card"><small>جلسات مكتملة اليوم</small><strong id="todaySessions">${(studyStats.sessionsByDay||{})[todayKey()]||0}</strong><span>عدد الجلسات المنتهية</span></div>
+ <div class="planner-task-card"><div class="row between"><h3>خطة مهام اليوم</h3><span class="planner-chip">مهامي</span></div>
+ <form id="plannerTaskForm" class="planner-task-form"><input name="title" placeholder="مثلاً: مذاكرة درس الحركة" required maxlength="100"><div class="row"><input name="subject" placeholder="المادة (اختياري)" maxlength="50"><input name="minutes" type="number" min="1" max="600" placeholder="الدقائق"></div><button class="btn btn-primary btn-block">إضافة للمخطط +</button></form><div id="plannerTaskList" class="planner-task-list"></div></div>
+ </aside></div>`;
+ renderPlannerTasks();$('plannerTaskForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),title=String(f.get('title')||'').trim();if(!title)return;plannerTasks.unshift({id:Date.now(),title,subject:String(f.get('subject')||''),minutes:Number(f.get('minutes')||0),done:false,day:todayKey()});savePlannerTasks();e.target.reset();renderPlannerTasks()};timerPaint();
+}
+function renderPlannerTasks(){let el=$('plannerTaskList');if(!el)return;let rows=plannerTasks.filter(t=>t.day===todayKey());el.innerHTML=rows.map(t=>`<div class="planner-task ${t.done?'done':''}"><label><input type="checkbox" ${t.done?'checked':''} onchange="togglePlannerTask(${t.id},this.checked)"><span><b>${esc(t.title)}</b><small>${esc(t.subject||'بدون تحديد مادة')} ${t.minutes?' • '+t.minutes+' دقيقة':''}</small></span></label><button onclick="deletePlannerTask(${t.id})">×</button></div>`).join('')||'<div class="empty">لسه مفيش مهام لليوم. أضف أول مهمة وابدأ.</div>'}
+function togglePlannerTask(id,done){let t=plannerTasks.find(x=>x.id===id);if(t){t.done=done;savePlannerTasks();renderPlannerTasks()}}
+function deletePlannerTask(id){plannerTasks=plannerTasks.filter(x=>x.id!==id);savePlannerTasks();renderPlannerTasks()}
+function setTimerDuration(minutes){timerPause();timerMode='focus';timerSeconds=timerInitialSeconds=minutes*60;timerPaint();let c=$('customMinutes');if(c)c.value=minutes}
+function applyCustomDuration(){let n=Number($('customMinutes')?.value);if(!Number.isInteger(n)||n<1||n>360){toast('اختار مدة من دقيقة إلى 360 دقيقة',true);return}setTimerDuration(n)}
+function timerPaint(){let el=$('timer');if(el)el.textContent=String(Math.floor(timerSeconds/60)).padStart(2,'0')+':'+String(timerSeconds%60).padStart(2,'0');let prog=$('timerProgress');if(prog)prog.style.width=(timerInitialSeconds?Math.max(0,100-timerSeconds/timerInitialSeconds*100):0)+'%';let ice=$('iceCube');if(ice){let m=timerInitialSeconds?1-timerSeconds/timerInitialSeconds:0;ice.style.transform=`translateY(${m*18}px) scale(${1-m*.22})`;ice.style.opacity=String(1-m*.45)}let label=$('timerModeLabel');if(label)label.textContent=timerMode==='break'?'وقت الراحة':'جلسة مذاكرة'}
+function updatePlannerStats(){let a=$('todayStudyTime'),b=$('todaySessions');if(a)a.textContent=fmtDuration(studyStats.days[todayKey()]||0);if(b)b.textContent=(studyStats.sessionsByDay||{})[todayKey()]||0}
+function timerStart(){if(timerInterval)return;timerInterval=setInterval(()=>{if(timerSeconds>0){timerSeconds--;if(timerMode==='focus'){let k=todayKey();studyStats.seconds=(studyStats.seconds||0)+1;studyStats.days[k]=(studyStats.days[k]||0)+1;saveStudyStats()}timerPaint();updatePlannerStats()}else{clearInterval(timerInterval);timerInterval=null;if(timerMode==='focus'){studyStats.sessions=(studyStats.sessions||0)+1;studyStats.sessionsToday=((studyStats.sessionsByDay||{})[todayKey()]||0)+1;saveStudyStats();toast('أحسنت! خلصت جلسة المذاكرة.');if($('pomodoroMode')?.checked){timerMode='break';timerSeconds=timerInitialSeconds=300;timerPaint();toast('بدأت راحة 5 دقائق.')}}else{toast('انتهت الراحة. جاهز لجلسة جديدة؟');timerMode='focus';timerSeconds=timerInitialSeconds=1500;timerPaint()}updatePlannerStats()}},1000)}
+function timerPause(){if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
+function timerReset(){timerPause();timerMode='focus';timerSeconds=timerInitialSeconds;timerPaint()}
+
 db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){user=null;profile=null;adminRole=null}if(event==='PASSWORD_RECOVERY'){setTimeout(async()=>{let next=prompt('اكتب كلمة المرور الجديدة (8 أحرف على الأقل):');if(!next)return;if(next.length<8){toast('كلمة المرور يجب ألا تقل عن 8 أحرف.',true);return}let {error}=await db.auth.updateUser({password:next});if(error)toast(friendlyAuthError(error.message),true);else toast('تم تحديث كلمة المرور بنجاح.')},250)}});
 (async()=>{let {data:{session}}=await db.auth.getSession();if(session)await boot()})();
 </script>
@@ -304,12 +714,12 @@ renderHome = async function(){
  ]);
  let p=progress||{},count=Array.isArray(subjects)?subjects.length:0,completed=Number(p.completed_lessons||0),total=Number(p.total_lessons||0),pct=total?Math.round(completed/total*100):0;
  $('main').innerHTML=`<section class="hero hero-royal"><div class="hero-copy"><span class="hero-kicker">رحلتك نحو التفوق تبدأ بخطوة</span><h2>عافر… حلمك يستاهل</h2><p>أهلاً ${esc(profile?.display_name||'بك')}، كمّل رحلتك التعليمية وقرّب من هدفك.</p><div class="row hero-tags"><span class="pill">${esc(profile?.grade||'طالب رحلة البكالوريا')}</span><span class="hero-live">✦ منصة تعليمية متكاملة</span></div><button class="btn btn-primary" onclick="openPage('subjects')">ابدأ المذاكرة ←</button></div><div class="hero-art" aria-hidden="true"><div class="hero-orbit"></div><div class="hero-book">📖</div><div class="hero-cap">🎓</div><span class="hero-star s1">✦</span><span class="hero-star s2">✧</span></div></section>
- <div class="home-shortcuts"><button class="shortcut shortcut-study" onclick="openPage('subjects')"><span class="shortcut-icon">▤</span><b>المواد الدراسية</b><small>الدروس والموارد</small><i>←</i></button><button class="shortcut shortcut-exam" onclick="openPage('exams')"><span class="shortcut-icon">▣</span><b>الامتحانات</b><small>اختبر مستواك</small><i>←</i></button><button class="shortcut shortcut-achieve" onclick="openPage('progress')"><span class="shortcut-icon">🏆</span><b>الإنجازات</b><small>تابع تقدمك</small><i>←</i></button></div>
+ <div class="home-shortcuts"><button class="shortcut shortcut-study" onclick="openPage('subjects')"><span class="shortcut-icon">▤</span><b>المواد الدراسية</b><small>الدروس والموارد</small><i>←</i></button><button class="shortcut shortcut-exam" onclick="openPage('exams')"><span class="shortcut-icon">▣</span><b>الامتحانات</b><small>اختبر مستواك</small><i>←</i></button><button class="shortcut shortcut-achieve" onclick="openPage('progress')"><span class="shortcut-icon">🏆</span><b>الإنجازات</b><small>تابع تقدمك</small><i>←</i></button><button class="shortcut shortcut-planner" onclick="openPage('planner')"><span class="shortcut-icon">◷</span><b>تنظيم الوقت</b><small>خطتك وجلساتك</small><i>←</i></button></div>
  <div class="grid stats"><div class="stat"><div class="stat-ico">📚</div><div><strong>${count}</strong><small>مواد متاحة</small></div></div><div class="stat"><div class="stat-ico">✓</div><div><strong>${completed}</strong><small>دروس مكتملة</small></div></div><div class="stat"><div class="stat-ico">◷</div><div><strong>${total}</strong><small>إجمالي الدروس</small></div></div><div class="stat"><div class="stat-ico">★</div><div><strong>${pct}%</strong><small>مستوى الإنجاز</small></div></div></div>
  <section class="progress-panel"><div class="progress-emblem">☆</div><div class="progress-copy"><b>مستوى الإنجاز</b><strong>${pct}%</strong></div><div class="track"><i style="width:${pct}%"></i></div><div class="progress-medal">🏅</div></section>
  <div class="section-title"><h2>المواد الدراسية</h2><button class="text-btn" onclick="openPage('subjects')">عرض الكل ←</button></div><div class="grid subject-grid">${(subjects||[]).map((s,i)=>`<div class="subject" onclick="openSubject('${s.id}','${esc(s.name)}')"><div class="symbol">${icons[i%icons.length]}</div><h3>${esc(s.name)}</h3><small>الدروس والموارد التعليمية</small><span class="subject-arrow">←</span></div>`).join('')||'<div class="empty">لا توجد مواد مضافة حتى الآن.</div>'}</div>
  <div class="section-title"><h2>امتحانات متاحة</h2><button class="text-btn" onclick="openPage('exams')">كل الامتحانات ←</button></div><div class="list">${(recentExams||[]).map(x=>`<div class="list-item"><div><h3>${esc(x.title)}</h3><p>${esc(x.description||'')} • ${x.duration_minutes||0} دقيقة • ${x.total_points||0} درجة</p></div><button class="btn btn-primary" onclick="startExam('${x.id}')">ابدأ</button></div>`).join('')||'<div class="empty">لا توجد امتحانات منشورة حاليًا.</div>'}</div>
- <div class="section-title"><h2>مساحة التركيز</h2><span class="pill">25 دقيقة مذاكرة</span></div><div class="card focus-card"><div><h3>مؤقت المذاكرة</h3><p class="muted">جلسة تركيز قصيرة تساعدك تبدأ.</p></div><div id="timer" class="timer-face">25:00</div><div class="row"><button class="btn btn-primary" onclick="timerStart()">ابدأ التركيز</button><button class="btn btn-soft" onclick="timerReset()">إعادة</button></div></div>`;
+ <div class="section-title"><h2>مساحة التركيز</h2><button class="text-btn" onclick="openPage('planner')">تنظيم وقتي ←</button></div><div class="card focus-card"><div><h3>خطط وقتك وابدأ جلسة تركيز</h3><p class="muted">اختار المدة، تابع إنجازك، ونظّم مهام اليوم.</p></div><button class="btn btn-primary" onclick="openPage('planner')">فتح منظم الوقت</button></div>`;
 };
 if (typeof pages !== 'undefined') pages.home = renderHome;
 </script>
